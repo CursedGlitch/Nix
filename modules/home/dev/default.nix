@@ -5,15 +5,15 @@
   # DEVELOPMENT MODULE IMPORTS
   # ==========================
   imports = [
-    ./vscode.nix
+    ./anydesk.nix        
+    ./claude.nix     
     ./docker.nix
-    ./claude.nix
+    ./hermes.nix    
+    ./lmstudio.nix         
     ./opencode.nix
-    ./nvim
-    ./lmstudio.nix
+    ./vscode.nix            
     ./wireshark.nix
-    ./anydesk.nix
-    ./hermes.nix
+    ./nvim
   ];
 
   # ==========================
