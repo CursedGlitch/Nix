@@ -1,0 +1,175 @@
+{
+    // Bar & Layout Settings
+    "layer": "top",
+    "position": "top",
+    "height": 46,
+    "spacing": 8,
+
+    // Modules
+    "modules-left": [
+        "group/stats",
+        "custom/spotify",
+        "custom/lyrics"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "custom/cava",
+        "clock",
+        "pulseaudio",
+        "group/connectivity",
+        "tray",
+        "custom/power"
+    ],
+
+    // System Monitoring Widgets
+    "group/stats": {
+        "orientation": "horizontal",
+        "modules": [
+            "cpu",
+            "memory",
+            "disk"
+        ]
+    },
+
+    // Network & Wireless Connectivity
+    "group/connectivity": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "bluetooth"
+        ]
+    },
+
+    // Active Workspace
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "all-outputs": true,
+        "on-click": "activate",
+        "sort-by-number": true,
+        "format-icons": {
+            "1":"  ",
+            "2":" 󰆍 ",
+            "3":" 󰝚 ",
+            "4":" 󰊴 ",
+            "5":" 󱋊 ",
+            "default": "  "
+        }
+    },
+
+    // CPU 
+    "cpu": {
+        "format": "CPU  {usage}%",
+        "interval": 2
+    },
+
+    // RAM 
+    "memory": {
+        "format": "MEM  {}%",
+        "interval": 5
+    },
+
+    // Root Disk
+    "disk": {
+        "format": "DISK  {percentage_used}%",
+        "interval": 30,
+        "path": "/"
+    },
+
+    // Custom Spotify Media Player 
+    "custom/spotify": {
+        "format": "  {}",
+        "escape": true,
+        "return-type": "json",
+        "exec": "playerctl -p spotify,mpris metadata --format '{\"text\": \"{{ artist }} - {{ title }}\", \"alt\": \"{{ status }}\", \"tooltip\": \"{{ player }} : {{ markup_escape(title) }}\"}'",
+        "on-click": "playerctl -p spotify,mpris play-pause",
+        "max-length": 40,
+        "interval": 2
+    },
+
+    // Audio Visualizer
+    "custom/cava": {
+        "exec": "cava | sed -u 's/0/ /g;s/1/▂/g;s/2/▃/g;s/3/▄/g;s/4/▅/g;s/5/▆/g;s/6/▇/g;s/7/█/g;s/;//g'",
+        "format": "{}",
+        "return-type": "plain"
+    },
+
+    // Clock & Calendar 
+    "clock": {
+        "format": "{:%I:%M %p}",
+        "format-alt": "{:%Y-%m-%d %H:%M:%S}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode"          : "month",
+            "mode-mon-col"  : 3,
+            "weeks-pos"     : "right",
+            "on-scroll"     : 1,
+            "format": {
+                "months": "<span color='#7aa2f7'><b>{}</b></span>",
+                "days": "<span color='#c0caf5'><b>{}</b></span>",
+                "weeks": "<span color='#bb9af7'><b>W{}</b></span>",
+                "weekdays": "<span color='#7dcfff'><b>{}</b></span>",
+                "today": "<span color='#f7768e'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+
+    // Network Manager 
+    "network": {
+        "format-wifi": "   {essid}",
+        "format-ethernet": "󱡶",
+        "format-disconnected": "󰤮   Disconnected",
+        "tooltip-format": "Network: {essid}\nInterface: {ifname}\nIP: {ipaddr}\nSpeed: Up {bandwidthUpBits} Down {bandwidthDownBits}",
+        "on-click": "kitty -e nmtui"
+    },
+
+    // PulseAudio volume control
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+
+    // Bluetooth Manager
+    "bluetooth": {
+        "format": "",
+        "format-connected": " {device_alias}",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "on-click": "blueman-manager"
+    },
+
+    // Battery Status
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂂", "󰁹"]
+    },
+
+    // System tray for background app indicators
+    "tray": {
+        "icon-size": 18,
+        "spacing": 10
+    },
+
+    // Power menu button launcher
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "wlogout",
+        "tooltip": false
+    }
+}
