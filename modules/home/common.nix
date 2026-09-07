@@ -58,6 +58,7 @@
     onlyoffice-desktopeditors
     # System Maintenance & Downloads
     bleachbit
+    yt-dlp
     qbittorrent
   ];
 }
