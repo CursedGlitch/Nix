@@ -1,0 +1,134 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "height": 15,
+    "width": 25,
+    "padding": {
+      "top": 1,
+      "left": 1
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "format": "                     C̶u̶r̶s̶e̶d̶G̶l̶i̶t̶c̶h̶"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m┌──────────────────────Hardware──────────────────────┐"
+    },
+    {
+      "type": "host",
+      "key": "󰌢  PC",
+      "keyColor": "green",
+      "format": "{1}"
+    },
+    {
+      "type": "cpu",
+      "key": "│ ├󰻠 ",
+      "keyColor": "green",
+      "format": "{1}"
+    },
+    {
+      "type": "gpu",
+      "key": "│ ├󰍹 ",
+      "keyColor": "green",
+      "format": "NVIDIA RTX 3060"
+    },
+    {
+      "type": "memory",
+      "key": "│ ├󰑭 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "disk",
+      "key": "└ └󰋊 ",
+      "keyColor": "green",
+      "folders": [
+        "/"
+      ],
+      "format": "{1} / {2} ({3})"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m└────────────────────────────────────────────────────┘"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[90m┌──────────────────────Software──────────────────────┐"
+    },
+    {
+      "type": "os",
+      "key": "  OS",
+      "keyColor": "yellow",
+      "format": "NixOS"
+    },
+    {
+      "type": "kernel",
+      "key": "│ ├󰌽 ",
+      "keyColor": "yellow",
+      "format": "Linux"
+    },
+    {
+      "type": "bios",
+      "key": "│ ├󰖡 ",
+      "keyColor": "yellow",
+      "format": "F37f"
+    },
+    {
+      "type": "packages",
+      "key": "│ ├󰏗 ",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "shell",
+      "key": "└ └󰞷 ",
+      "keyColor": "yellow",
+      "format": "Fish"
+    },
+    "break",
+    {
+      "type": "de",
+      "key": "󰧨  DE",
+      "keyColor": "blue",
+      "format": "{1}"
+    },
+    {
+      "type": "lm",
+      "key": "│ ├󰍁 ",
+      "keyColor": "blue",
+      "format": "{1}"
+    },
+    {
+      "type": "wm",
+      "key": "│ ├󱂬 ",
+      "keyColor": "blue",
+      "format": "Hyprland"
+    },
+    {
+      "type": "wmtheme",
+      "key": "│ ├󰉦 ",
+      "keyColor": "blue",
+      "format": "{1}"
+    },
+    {
+      "type": "terminal",
+      "key": "└ └󰆍 ",
+      "keyColor": "blue",
+      "format": "Kitty"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m└────────────────────────────────────────────────────┘"
+    },
+    "break",
+    {
+      "type": "colors",
+      "paddingLeft": 20,
+      "symbol": "circle"
+    }
+  ]
+}
