@@ -1,13 +1,23 @@
 { pkgs, ... }:
 
 {
+  # ==========================
+  # IMPORT
+  # ==========================
+  imports = [
+    ./thunar.nix
+  ];
+
+  # ==========================
+  # PROGRAM
+  # ==========================
   gtk = {
     enable = true;
 
     # Icon theme configuration
     iconTheme = {
-      name = "Tela-circle-black";
-      package = pkgs.tela-circle-icon-theme.override { colorVariants = [ "black" ]; };
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
     };
 
     # GTK theme configuration
@@ -22,7 +32,7 @@
     # Extra configuration 
     gtk3.extraConfig = {
       "gtk-application-prefer-dark-theme" = 1;
-      "gtk-icon-theme-name" = "Tela-circle-black";
+      "gtk-icon-theme-name" = "Papirus-Dark";
     };
     
     # Extra configuration 
@@ -33,7 +43,7 @@
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
-      icon-theme = "Tela-circle-black";
+      icon-theme = "Papirus-Dark";
     };
   };
 }
