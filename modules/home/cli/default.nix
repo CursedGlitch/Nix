@@ -11,6 +11,7 @@
     delta
     curlie
     procs
+    
     # Utilities & Tools
     eza
     wl-clipboard
