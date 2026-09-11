@@ -1,7 +1,9 @@
 { config, pkgs, ... }:
 
 {
-  # Btop system monitor configuration
+  # ==========================
+  # PROGRAM
+  # ==========================
   programs.btop = {
     enable = true;
     package = pkgs.btop-cuda;
