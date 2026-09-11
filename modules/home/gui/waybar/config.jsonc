@@ -8,8 +8,7 @@
     // Modules
     "modules-left": [
         "group/stats",
-        "custom/spotify",
-        "custom/lyrics"
+        "custom/spotify"
     ],
     "modules-center": [
         "hyprland/workspaces"
