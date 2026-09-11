@@ -5,7 +5,8 @@
   # PACKAGES 
   # ==========================
   home.packages = with pkgs; [
-    # CLI 
+   
+  # CLI 
     duf
     dust
     delta
