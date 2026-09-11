@@ -1,0 +1,28 @@
+{ pkgs, ... }:
+
+{
+  gtk.gtk3.extraCss = ''
+    window.thunar separator {
+        background: transparent;
+        border: none;
+        min-height: 0px;
+        min-width: 0px;
+    }
+    
+    window.thunar toolbar, 
+    window.thunar .toolbar, 
+    window.thunar headerbar, 
+    window.thunar .headerbar {
+        border-bottom: none;
+    }
+    
+    window.thunar .sidebar {
+        border-right: none;
+    }
+    
+    window.thunar statusbar, 
+    window.thunar .statusbar {
+        border-top: none;
+    }
+  '';
+}
