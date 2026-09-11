@@ -2,7 +2,7 @@
 
 {
   # ==========================
-  # IMPORTS
+  # PROGRAM
   # ==========================
   home.packages = with pkgs; [
     docker          # Core Container 
