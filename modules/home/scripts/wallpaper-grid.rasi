@@ -1,0 +1,83 @@
+configuration {
+    show-icons:         true;
+    display-drun:       "";
+    disable-history:    false;
+    sidebar-mode:       false;
+}
+
+/* Global Color Palette */
+* {
+    background:     #1a1b26cc;
+    foreground:     #c0caf5FF;
+    selected:       #33467c80;
+    active:         #7aa2f7FF;
+    comment:        #565f89FF;
+
+    background-color: transparent;
+    text-color:       @foreground;
+    font:             "Hack Nerd Font 10";
+}
+
+/* Main window dimensions and visual properties */
+window {
+    transparency:     "real";
+    background-color: @background;
+    border:           1px;
+    border-color:     #4148684d;
+    border-radius:    16px;
+
+    width:            950px;
+    height:           580px;
+    location:         center;
+    anchor:           center;
+    enabled:          true;
+}
+
+/* Main container padding and layout spacing */
+mainbox {
+    padding:          20px;
+    spacing:          15px;
+    children:         [ listview ];
+}
+
+/* Listview Configuration */
+listview {
+    columns:          3;
+    lines:            3;
+    cycle:            true;
+    dynamic:          true;
+    layout:           vertical;
+    spacing:          15px;
+    flow:             horizontal;
+}
+
+/* Element styling within the grid */
+element {
+    orientation:      vertical;
+    padding:          5px;
+    border-radius:    10px;
+    background-color: #1a1b2633;
+    cursor:           pointer;
+    children:         [ element-icon ];
+}
+
+/* Highlight style */
+element selected.normal {
+    background-color: @selected;
+    border:           2px;
+    border-color:     @active;
+}
+
+/* Image preview icon sizing and alignment */
+element-icon {
+    /* Tamaño equilibrado para que se vean 9 cuadros sin recortar demasiado la imagen */
+    size:             250px;
+    cursor:           inherit;
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+}
+
+/* Disable text display to show only image thumbnails */
+element-text {
+    enabled:          false;
+}
