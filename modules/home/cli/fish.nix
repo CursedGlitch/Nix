@@ -2,7 +2,7 @@
 
 {
   # ==========================
-  # FISH SHELL CONFIGURATION
+  # PROGRAM
   # ==========================
   programs.fish = {
     enable = true;
@@ -50,7 +50,7 @@
   };
 
   # ==========================
-  # ZOXZIDE (Smart CD replacement)
+  # ZOXZIDE 
   # ==========================
   programs.zoxide = {
     enable = true;
@@ -58,7 +58,7 @@
   };
 
   # ==========================
-  # FZF (Fuzzy Finder)
+  # FZF 
   # ==========================
   programs.fzf = {
     enable = true;
