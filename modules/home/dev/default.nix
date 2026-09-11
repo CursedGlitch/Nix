@@ -2,7 +2,7 @@
 
 {
   # ==========================
-  # DEVELOPMENT MODULE IMPORTS
+  # IMPORTS
   # ==========================
   imports = [
     ./anydesk.nix
