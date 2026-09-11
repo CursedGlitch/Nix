@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  # ==========================
+  # PROGRAM
+  # ==========================
   home.packages = with pkgs; [
     thunar                    # File Manager
     thunar-volman             # Volume manager 
