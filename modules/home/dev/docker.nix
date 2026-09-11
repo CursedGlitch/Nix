@@ -1,7 +1,9 @@
 { config, pkgs, ... }:
 
 {
-  # Docker Management Tools
+  # ==========================
+  # IMPORTS
+  # ==========================
   home.packages = with pkgs; [
     docker          # Core Container 
     docker-compose  # Multi-Container Orchestration Tool
