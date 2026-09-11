@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
 WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
-
 ROFI_THEME="$HOME/Nix/modules/home/scripts/wallpaper-grid.rasi"
+CACHE_FILE="$HOME/.cache/current_wallpaper" 
 
 if [ -n "$1" ]; then
     img="$1"
 else
-    selected=$(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) | while>
+    selected=$(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) | while >
         echo -en "$(basename "$file")\0icon\x1f$file\n"
     done | rofi -dmenu -theme "$ROFI_THEME" -show-icons)
 
@@ -16,7 +16,7 @@ else
 fi
 
 if [ ! -f "$img" ]; then
-    notify-send "Error" " ???: $img"
+    notify-send "Error" "No se encuentra: $img"
     exit 1
 fi
 
@@ -28,7 +28,8 @@ fi
 awww img "$img"
 
 if [ $? -eq 0 ]; then
-    notify-send "Wallpaper" "✅ $(basename "$img") "
+    echo "$img" > "$CACHE_FILE" 
+    notify-send "Wallpaper" "✅ $(basename "$img") applied"
 else
-    notify-send "Error" "No se pudo aplicar el wallpaper con awww"
+    notify-send "Error"
 fi
