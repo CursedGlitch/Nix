@@ -1,14 +1,14 @@
 { config, pkgs, ... }:
 
-{
+{ 
   # ==========================
   # CONFIG
   # ==========================
   wayland.windowManager.hyprland.settings = {
     env = [
       # Cursors & Icons
-      "XCURSOR_SIZE, 24"
-      "HYPRCURSOR_SIZE, 24"
+      "XCURSOR_SIZE, 28"
+      "HYPRCURSOR_SIZE, 28"
       "XCURSOR_THEME, catppuccin-mocha-dark-cursors"
       "GTK_ICON_THEME, Tela-circle-black"
 
