@@ -29,10 +29,10 @@
         "layersOut, 1, 3, linear, fade"
         "fadeLayersIn, 1, 3, almostLinear"
         "fadeLayersOut, 1, 3, almostLinear"
-        # Faster & Cleaner Workspace
-        "workspaces, 1, 4, fluent, slide"
-        "workspacesIn, 1, 4, fluent, slide"
-        "workspacesOut, 1, 4, fluent, slide"
+        # Faster & Cleaner Workspace 
+        "workspaces, 1, 4, fluent, slidevert"
+        "workspacesIn, 1, 4, fluent, slidevert"
+        "workspacesOut, 1, 4, fluent, slidevert"
       ];
     };
   };
