@@ -1,6 +1,9 @@
 { config, pkgs, ... }:
 
-{
+{ 
+  # ==========================
+  # CONFIG
+  # ==========================
   wayland.windowManager.hyprland.settings = {
     "$mainMod" = "SUPER";
 
