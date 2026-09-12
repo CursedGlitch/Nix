@@ -43,6 +43,7 @@
               home-manager.extraSpecialArgs = { inherit inputs isLaptop; };
               # Path to the specific host's home-manager user configuration
               home-manager.users.crow = import ./hosts/${hostname}/home.nix;
+              home-manager.users.crowy = import ./hosts/${hostname}/home.nix;
             }
           ];
         };
