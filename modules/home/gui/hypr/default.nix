@@ -1,6 +1,9 @@
 { config, pkgs, isLaptop ? false, ... }:
 
 {
+  # ==========================
+  # IMPORTS
+  # ==========================
   imports = [
     ./animations.nix
     ./binds.nix
