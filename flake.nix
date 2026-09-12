@@ -51,7 +51,7 @@
         # Desktop configuration 
         crow = mkSystem { hostname = "desktop"; isLaptop = false; };
         # Laptop configuration 
-        # crowy = mkSystem { hostname = "laptop"; isLaptop = true; system = "aarch64-linux"; };
+        crowy = mkSystem { hostname = "laptop"; isLaptop = true; system = "x86_64"; };
       };
     };
 }
