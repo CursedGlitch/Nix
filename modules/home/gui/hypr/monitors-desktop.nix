@@ -3,11 +3,11 @@
 {
   wayland.windowManager.hyprland.settings = {
     monitor = [
-      # Monitor Secundario
-      "HDMI-A-2, 1920x1080@60, -1080x0, 1, transform, 1"
-
       # Monitor Principal
       "DP-1, 2560x1440@144, 0x0, 1, bitdepth, 10"
+
+      # Monitor Secundario
+      "HDMI-A-2, 1920x1080@60, -1080x0, 1, transform, 1"
     ];
 
     workspace = [
