@@ -5,14 +5,14 @@
   # PACKAGES 
   # ==========================
   home.packages = with pkgs; [
-   
-  # CLI 
+
+    # CLI 
+    curlie
+    delta
     duf
     dust
-    delta
-    curlie
     procs
-    
+ 
     # Utilities & Tools
     eza
     wl-clipboard
@@ -25,10 +25,10 @@
   imports = [
      ./btop.nix
      ./cava.nix
-     ./fastfetch.nix
      ./fish.nix
      ./git.nix
      ./starship.nix
+     ./fastfetch
      ./yazi
   ];
 }
