@@ -5,27 +5,28 @@
   # PACKAGES
   # ==========================
   home.packages = with pkgs; [
-    waybar
-    dunst
-    rofi
     awww
-    wlogout
+    dunst
     grim
+    hyprlock
+    rofi
     slurp
+    waybar
+    wlogout
   ];
 
   # ==========================
   # IMPORTS 
   # ==========================
   imports = [
-    ./dunst.nix
-    ./kitty.nix
-    ./thunar.nix
-    ./zathura.nix
-    ./gtk/gtk.nix
+    ./gtk
     ./hypr
-    ./rofi/rofi.nix
-    ./wlogout/logout.nix
-    ./zathura.nix
+    ./kitty
+    ./rofi
+    ./thunar
+    ./waybar
+    ./wlogout
+    ./zathura
+    ./dunst.nix
   ];
 }
