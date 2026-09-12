@@ -2,12 +2,13 @@
 
 {
   imports = [
-    ./hyprland.nix
-    ./binds.nix
     ./animations.nix
+    ./binds.nix
     ./envs.nix
     ./execs.nix
     ./general.nix
+    ./hyprland.nix
+    ./hyprlock.nix
     ./input.nix
     ./window-rules.nix
   ] ++ [
