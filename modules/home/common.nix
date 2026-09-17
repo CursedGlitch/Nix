@@ -1,28 +1,19 @@
-{ config, pkgs, ... }:
-
+{ config, pkgs, lib, ... }:
+# ==========================
+# HOME-MANAGER
+# ==========================
 {
-  # ==========================
-  # HOME VERSION
-  # ==========================
+  # State version
   home.stateVersion = "26.05";
   # Enable Home Manager 
   programs.home-manager.enable = true;
 
-  # ==========================
-  # ENVIRONMENT VARIABLES
-  # ==========================
+  # Enviroment Variables
   home.sessionVariables = {
     TERM = "xterm-kitty";
   };
 
-  # ==========================
-  # FONT
-  # ==========================
-  fonts.fontconfig.enable = true;
-
-  # ==========================
-  # CURSOR CONFIGURATION
-  # ==========================
+  # Cursor Config
   home.pointerCursor = {
     name = "catppuccin-mocha-dark-cursors";
     package = pkgs.catppuccin-cursors.mochaDark;
@@ -31,26 +22,23 @@
     x11.enable = true;
     enable = true;
   };
-  # ==========================
-  # XDG USER DIRECTORIES
-  # ==========================
+  
+  # XDG User Directories
   xdg.userDirs = {
     enable = true;
     createDirectories = true; 
   };
 
-  # ==========================
-  # GENERAL SYSTEM PACKAGES
-  # ==========================
+  # System Packages
   home.packages = with pkgs; [
-    # Audio, Network & Bluetooth GUIs
-    blueman
-    networkmanagerapplet
-    pavucontrol
+
+   # Audio, Network & Bluetooth GUIs
+    blueman                # GTK-based Bluetooth manager GUI 
+    networkmanagerapplet   # System tray for managing network connections 
+    pavucontrol            # PulseAudio/PipeWire volume control
     
-    # Typography & Icons
-    nerd-fonts.hack
-    tela-circle-icon-theme
+    # Icons
+    tela-circle-icon-theme   # Colorful circular icon theme
 
     # Communication & Messaging
     discord
@@ -59,12 +47,12 @@
     zoom-us
 
     # Media & Streaming
-    ani-cli
-    ffmpeg
-    gnugrep
-    gnused
-    mpv
-    playerctl
+    ani-cli     # Interface to browse and stream anime content
+    ffmpeg      # Record, Convert & stream audio and video
+    gnugrep     # Implementation of grep text search 
+    gnused      # Stream editor for filtering and transforming text 
+    mpv         # Media player
+    playerctl   # Controller for media players supporting MPRIS
     spotify
 
     # Productivity & Office
@@ -74,7 +62,10 @@
 
     # System Maintenance & Downloads
     bleachbit
+    localsend
+    proton-vpn
     qbittorrent
     yt-dlp
   ];
 }
+   
