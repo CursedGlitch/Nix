@@ -1,0 +1,63 @@
+{
+  # ==========================
+  # FLAKES
+  # ==========================
+  description = "Cursed OS";
+
+  # External dependencies and packages
+  inputs = {
+    # Nixpkgs Unstable branch
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Home-Manager
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Zen browser
+    zen-browser = {
+      url = "github:youwen5/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Hermes agent
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  # ==========================
+  # OUTPUTS
+  # ==========================
+  outputs = inputs@{ self, ... }: {
+    nixosConfigurations = {
+      # Main desktop system configuration
+      crow = inputs.nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          # Path to the specific host's system
+          ./hosts/desktop/configuration.nix
+
+          # Integrate Home Manager
+          inputs.home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            # Path to the specific host's home-manager user configuration
+            home-manager.users.crow = import ./hosts/desktop/home.nix;
+          }
+        ];
+      };
+
+      # Configuración de tu futuro Homelab 
+      # server = inputs.nixpkgs.lib.nixosSystem {
+      #   system = "x86_64-linux";
+      #   specialArgs = { inherit inputs; };
+      #   modules = [
+      #     ./hosts/homelab/configuration.nix
+      #   ];
+      # };
+    };
+  };
+}
