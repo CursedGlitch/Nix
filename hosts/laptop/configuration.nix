@@ -12,7 +12,7 @@
     ./programs-packages.nix
     ./services-security.nix
 
-    # Porgrams 
+    # Programs 
     ./hermes.nix
     ./cisco.nix
   
