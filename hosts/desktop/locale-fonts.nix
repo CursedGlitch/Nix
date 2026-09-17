@@ -1,0 +1,30 @@
+{ config, pkgs, ... }:
+
+{
+  time.timeZone = "America/Caracas";
+  time.hardwareClockInLocalTime = false;
+  services.timesyncd.enable = true;
+
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS        = "es_VE.UTF-8";
+    LC_IDENTIFICATION = "es_VE.UTF-8";
+    LC_MEASUREMENT    = "es_VE.UTF-8";
+    LC_MONETARY       = "en_US.UTF-8";  
+    LC_NAME           = "es_VE.UTF-8";
+    LC_NUMERIC        = "en_US.UTF-8";  
+    LC_PAPER          = "es_VE.UTF-8";
+    LC_TELEPHONE      = "es_VE.UTF-8";
+    LC_TIME           = "es_VE.UTF-8";
+  };
+
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "intl";
+    model = "pc105";
+  };
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.hack
+  ];
+}
