@@ -1,8 +1,8 @@
 {
-  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.j>
   "logo": {
     "type": "file",
-    "source": "/home/crow/Nix/modules/home/cli/fastfetch/logo.txt",
+    "source": "/home/crow/Nix/modules/home/cli/fastfetch/788257.txt",
     "padding": {
       "top": 1,
       "left": 1
@@ -30,7 +30,7 @@
       "keyColor": "green",
       "format": "{1}"
     },
-    {
+        {
       "type": "gpu",
       "key": "│ ├󰍹 ",
       "keyColor": "green",
@@ -123,8 +123,9 @@
     },
     {
       "type": "colors",
-      "paddingLeft": 15,
+      "paddingLeft": 14,
       "symbol": "circle"
     }
   ]
 }
+  
