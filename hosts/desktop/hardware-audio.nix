@@ -1,5 +1,7 @@
 { config, pkgs, ... }:
-
+# ==========================
+# HARDWARE
+# ==========================
 {
   zramSwap = {
     enable = true;
@@ -7,9 +9,11 @@
   }; 
   services.power-profiles-daemon.enable = true;
 
+  # Bluetooth
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
-
+ 
+  # Audio
   services.pulseaudio.enable = false; 
   security.rtkit.enable = true;
   services.pipewire = {
