@@ -10,7 +10,7 @@
 
   # Enviroment Variables
   home.sessionVariables = {
-    TERM = "xterm-kitty";
+    TERM = "xterm-kitty";     # Default terminal emulator variable
   };
 
   # Cursor Config
@@ -29,13 +29,18 @@
     createDirectories = true; 
   };
 
+
   # System Packages
   home.packages = with pkgs; [
 
    # Audio, Network & Bluetooth GUIs
-    blueman                # GTK-based Bluetooth manager GUI 
+    calcurse               # Calendar and scheduling application in text mode
+    bluetui                # Terminal-based Bluetooth manager UI
+    blueman                # GTK-based Bluetooth manager GUI
+    impala                 # Terminal UI for managing Wi-Fi networks
     networkmanagerapplet   # System tray for managing network connections 
     pavucontrol            # PulseAudio/PipeWire volume control
+    qrencode               # Utility to encode data into QR code images
     
     # Icons
     tela-circle-icon-theme   # Colorful circular icon theme
@@ -61,11 +66,11 @@
     qview
 
     # System Maintenance & Downloads
-    bleachbit
-    localsend
+    dua           # Disk usage analyzer
+    bleachbit     # System cleaner to free disk space and privacy manager
+    localsend     # File sharing
     proton-vpn
-    qbittorrent
+    qbittorrent   # Feature-rich BitTorrent client
     yt-dlp
   ];
 }
-   
