@@ -1,5 +1,7 @@
 { config, pkgs, lib, ... }:
-
+# ==========================
+# CISCO 
+# ==========================
 with pkgs;
 
 {
@@ -84,7 +86,7 @@ with pkgs;
         
         mkdir -p $out/bin
         makeWrapper "$PT_BIN" $out/bin/packettracer \
-          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.libc glib zlib dbus nspr nss alsa-lib libdrm mesa libxkbcommon libxdamage libxrandr libxtst libxkbfile mtdev tslib libinput ]}"
+          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.libc glib zlib dbus nspr nss alsa-lib l>
       '';
     })
   ];
