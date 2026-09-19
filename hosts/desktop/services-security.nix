@@ -1,15 +1,20 @@
 { config, pkgs, ... }:
-
+# ==========================
+# SERVICES
+# ==========================
 {
+  # Network
   networking.hostName = "crow";
   networking.networkmanager.enable = false;
   networking.wireless.iwd.enable = true;
 
+  #Firewall
   networking.firewall = {
     enable = true;
     allowPing = true;
   };
 
+  # SSH
   services.openssh = {
     enable = true;
     settings = {
@@ -18,6 +23,7 @@
     };
   };
 
+  # Docker & Postgre
   virtualisation.docker = {
     enable = true;
     autoPrune.enable = true; 
@@ -27,6 +33,7 @@
     package = pkgs.postgresql_15;
   };
 
+  # Printer
   services.printing.enable = true;
   services.avahi = {
     enable = true;
@@ -35,10 +42,12 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true; 
-
+ 
+  # Authentication & Keyrings 
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 
+  # Desktop Portals (XDG)
   xdg.portal = {
     enable = true;
     extraPortals = [
