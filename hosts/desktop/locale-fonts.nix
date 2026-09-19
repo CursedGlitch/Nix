@@ -1,6 +1,9 @@
 { config, pkgs, ... }:
-
+# ==========================
+# LOCALE
+# ==========================
 {
+  # Clock
   time.timeZone = "America/Caracas";
   time.hardwareClockInLocalTime = false;
   services.timesyncd.enable = true;
@@ -18,13 +21,16 @@
     LC_TIME           = "es_VE.UTF-8";
   };
 
+  # Keyboard
   services.xserver.xkb = {
     layout = "us";
     variant = "intl";
     model = "pc105";
   };
-
+ 
+  # Fonts
   fonts.packages = with pkgs; [
     nerd-fonts.hack
+    nerd-fonts.jetbrains-mono
   ];
 }
