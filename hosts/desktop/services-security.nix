@@ -2,7 +2,9 @@
 
 {
   networking.hostName = "crow";
-  networking.networkmanager.enable = true;
+  networking.networkmanager.enable = false;
+  networking.wireless.iwd.enable = true;
+
   networking.firewall = {
     enable = true;
     allowPing = true;
@@ -36,4 +38,12 @@
 
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.xdg-desktop-portal-hyprland
+    ];
+  };
 }
