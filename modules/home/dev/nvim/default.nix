@@ -63,7 +63,9 @@
     jdt-language-server               # Java 
     ccls                              # C/C++    
     lua-language-server               # Lua 
-    typescript-language-server        # TS/JS 
+    typescript-language-server        # TS/JS
+    jq                                # JSON
+    nixd                              # Nix
   ];
 
   xdg.configFile."nvim" = {
