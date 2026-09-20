@@ -3,14 +3,14 @@
 # CISCO 
 # ==========================
 with pkgs;
-
 {
   environment.systemPackages = [
     (stdenv.mkDerivation {
       pname = "cisco-packet-tracer";
       version = "9.0.1";
       src = ./CiscoPacketTracer_901_Ubuntu_64bit.deb;
-      
+
+      # Tools & Hook
       nativeBuildInputs = [
         dpkg
         binutils
@@ -19,7 +19,8 @@ with pkgs;
         makeWrapper
         qt5.wrapQtAppsHook
       ];
-      
+
+      # Dependencies
       buildInputs = [
         stdenv.cc.libc
         glib
@@ -48,6 +49,7 @@ with pkgs;
         qt5.qtmultimedia
       ];
 
+      # Script
       unpackPhase = ''
         ar x $src
         if [ -f data.tar.xz ]; then
