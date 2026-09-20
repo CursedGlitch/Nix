@@ -27,9 +27,14 @@
   # ==========================
   # NIX CONFIG CORE
   # ==========================
+
+  # Allow proprietary/unfree packages
   nixpkgs.config.allowUnfree = true;
+  # Enable Experimental Nix features
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # Automatically optimize the Nix store
   nix.settings.auto-optimise-store = true;
+  # Configure Garbage Collection
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -39,8 +44,11 @@
   # ==========================
   # BOOTLOADER
   # ==========================
+  # Systemd-boot EFI bootloader
   boot.loader.systemd-boot.enable = true;
+  # Allow the bootloader to touch EFI variables
   boot.loader.efi.canTouchEfiVariables = true;
+  # Support additional file systems (NTFS and exFAT)
 
   # ==========================
   # USER CONFIGURATION
