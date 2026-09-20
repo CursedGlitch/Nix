@@ -48,17 +48,18 @@
   boot.loader.systemd-boot.enable = true;
   # Allow the bootloader to touch EFI variables
   boot.loader.efi.canTouchEfiVariables = true;
-  # Support additional file systems (NTFS and exFAT)
 
   # ==========================
   # USER CONFIGURATION
   # ==========================
+  # User Settings crow
   users.users.crow = {
     isNormalUser = true;
     description = "CursedGlitch";
+    # Permission groups
     extraGroups = [ "wheel" "networkmanager" "video" "audio" "storage" "docker" "wireshark" "lp" ];
     shell = pkgs.fish;
-    packages = with pkgs; [ ];
+    packages = with pkgs; [ ];   # Fish Default Shell
   };
 
   # ==========================
