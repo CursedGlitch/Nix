@@ -88,21 +88,20 @@
     # MULTIMEDIA AND BRIGHTNESS KEYS 
     # ==========================================
     bindel = [
-      ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
-      ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-      ", XF86MonBrightnessUp, exec, brightnessctl -e4 -n2 set 5%+"
-      ", XF86MonBrightnessDown, exec, brightnessctl -e4 -n2 set 5%-"
+      ", F3, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+      ", F4, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
+      ", F6, exec, brightnessctl -e4 -n2 set 5%-"
+      ", F7, exec, brightnessctl -e4 -n2 set 5%+"
     ];
 
     # ==========================================
     # MULTIMEDIA KEYS 
     # ==========================================
     bindl = [
-      ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+      ", F2, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+      ", F8, exec, playerctl previous"
+      ", F9, exec, playerctl next"
+      ", F10, exec, playerctl play-pause"
       ", XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-      ", XF86AudioNext, exec, playerctl next"
-      ", XF86AudioPause, exec, playerctl play-pause"
-      ", XF86AudioPlay, exec, playerctl play-pause"
-      ", XF86AudioPrev, exec, playerctl previous"
     ];
   };
