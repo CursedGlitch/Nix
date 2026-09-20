@@ -1,0 +1,114 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 42,
+    "spacing": 8,
+    "modules-left": [ "group/stats", "group/media", "group/clock-cal" ],
+    "modules-center": [ "hyprland/workspaces" ],
+    "modules-right": [ "pulseaudio", "group/connectivity", "tray", "custom/power" ],
+    "group/stats": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory", "disk"]
+    },
+    "group/connectivity": {
+        "orientation": "horizontal",
+        "modules": ["custom/net-icon", "network", "bluetooth"]
+    },
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": ["custom/spotify", "custom/cava"]
+    },
+    "group/clock-cal": {
+        "orientation": "horizontal",
+        "modules": ["custom/calendar", "clock"]
+    },
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "all-outputs": true,
+        "on-click": "activate",
+        "sort-by-number": true,
+        "format-icons": {
+            "1": "",
+            "2": "󰆍",
+            "3": "󰝚",
+            "4": "󰊴",
+            "5": "󱋊",
+            "default": ""
+        }
+    },
+    "cpu": { 
+        "format": " {usage}%", 
+        "interval": 2,
+        "tooltip": true,
+        "on-click": "kitty --class float-btop -e btop"
+    },
+    "memory": { 
+        "format": " {}%", 
+        "interval": 5,
+        "on-click": "kitty --class float-btop -e btop"
+    },
+    "disk": { 
+        "format": " {percentage_used}%", 
+        "interval": 30, 
+        "path": "/",
+        "on-click": "kitty --class float-btop -e btop"
+    },
+    "custom/spotify": {
+        "format": " {}",
+        "escape": true,
+        "return-type": "json",
+        "exec": "playerctl -p spotify,mpris metadata --format '{\"text\": \"{{ artist }} - {{ title }}\", \"alt\": \"{{ status }}\", \"tooltip\": \"{{ player }} : {{ markup_escape(title) }}\"}'",
+        "on-click": "playerctl -p spotify,mpris play-pause",
+        "max-length": 35,
+        "interval": 2
+    },
+    "custom/cava": {
+        "exec": "/home/crow/Nix/modules/home/scripts/cava.sh",
+        "format": "{}",
+        "return-type": "plain",
+        "restart-interval": 1 
+    },
+    "custom/calendar": {
+        "format": "  {}",
+        "exec": "date +'%d %b'",
+        "interval": 60,
+        "on-click": "kitty --class float-calcurse -e calcurse",
+        "tooltip": false
+    },
+    "clock": {
+        "format": "{:%I:%M %p}",
+        "on-click": "kitty --class float-calcurse -e calcurse"
+    },
+    "custom/net-icon": {
+        "format": "",
+        "on-click": "kitty --class float-impala -e impala",
+        "tooltip": false
+    },
+    "network": {
+        "format-wifi": " {bandwidthDownBytes}  {bandwidthUpBytes}",
+        "format-ethernet": " {bandwidthDownBytes}  {bandwidthUpBytes}",
+        "format-disconnected": "Disconnected",
+        "interval": 2,
+        "on-click": "kitty --class float-impala -e impala"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": "  Muted",
+        "format-icons": { "default": ["", ""] },
+        "on-click": "pavucontrol"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-connected": " {device_alias}",
+        "on-click": "pkill bluetui || kitty --class float-bluetui -e bluetui"
+    },
+    "tray": { 
+        "icon-size": 16, 
+        "spacing": 10 
+    },
+    "custom/power": { 
+        "format": "⏻", 
+        "on-click": "wlogout", 
+        "tooltip": false 
+    }
+}

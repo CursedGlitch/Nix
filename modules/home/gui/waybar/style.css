@@ -1,0 +1,170 @@
+/* Global font and height reset */
+* {
+    font-family: "Hack Nerd Font", "Hack", monospace;
+    font-size: 12px;
+    min-height: 0;
+}
+
+/* Main Waybar window container */
+window#waybar {
+    background-color: transparent;
+    color: #c0caf5;
+    border-radius: 0px;
+}
+
+/* Center modules wrapper container */
+.modules-center {
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+}
+
+/* Calendario dentro del grupo (extremo izquierdo de la burbuja) */
+#custom-calendar {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 6px 0 10px;
+    margin: 6px 0px 6px 3px;
+    border-radius: 12px 0px 0px 12px;
+    color: #7aa2f7;
+}
+
+/* Reloj dentro del grupo (extremo derecho de la burbuja) */
+#clock {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 10px 0 6px;
+    margin: 6px 3px 6px 0px;
+    border-radius: 0px 12px 12px 0px;
+    color: #7aa2f7;
+}
+
+/* Pulseaudio standalone pill styling */
+#pulseaudio {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 12px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    color: #7aa2f7;
+}
+
+/* Tray styling */
+#tray {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 12px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    color: #7aa2f7;
+}
+
+/* Left Group (CPU, Memory, Disk) unified with a shared background */
+#cpu {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 4px 0 10px;
+    margin: 6px 0px 6px 3px;
+    border-radius: 12px 0px 0px 12px;
+    color: #7aa2f7;
+}
+
+#memory {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 4px;
+    margin: 6px 0px;
+    border-radius: 0px;
+    color: #7aa2f7;
+}
+
+#disk {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 10px 0 4px;
+    margin: 6px 3px 6px 0px;
+    border-radius: 0px 12px 12px 0px;
+    color: #7aa2f7;
+}
+
+/* Media Group (Spotify + Cava) unified with a shared background */
+#custom-spotify {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 6px 0 10px;
+    margin: 6px 0px 6px 3px;
+    border-radius: 12px 0px 0px 12px;
+    color: #7aa2f7;
+}
+
+#custom-cava {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 4px 0 2px;
+    margin: 6px 3px 6px 0px;
+    border-radius: 0px 12px 12px 0px;
+    color: #7aa2f7;
+    min-width: 30px;
+}
+
+/* Right Group (Connectivity: Net Icon, Network Text, and Bluetooth) unified */
+#custom-net-icon {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 6px 0 10px;
+    margin: 6px 0px 6px 3px;
+    border-radius: 12px 0px 0px 12px;
+    color: #7aa2f7;
+}
+
+#network {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 6px;
+    margin: 6px 0px;
+    border-radius: 0px;
+    color: #7aa2f7;
+}
+
+#bluetooth {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 10px 0 6px;
+    margin: 6px 3px 6px 0px;
+    border-radius: 0px 12px 12px 0px;
+    color: #7aa2f7;
+}
+
+/* Workspace container background wrapper */
+#workspaces {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 6px;
+    margin: 6px 0px;
+    border-radius: 12px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #565f89;
+    padding: 2px 8px;
+    margin: 4px 2px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#workspaces button.active {
+    background-color: #7aa2f7;
+    color: #1a1b26;
+    font-weight: bold;
+}
+
+#workspaces button.visible {
+    color: #c0caf5;
+}
+
+#workspaces button:hover {
+    background-color: rgba(65, 72, 104, 0.5);
+    color: #7aa2f7;
+    border: none;
+}
+
+#custom-power {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 12px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    color: #f7768e;
+}
+
+#custom-power:hover {
+    background-color: #f7768e;
+    color: #1a1b26;
+}
