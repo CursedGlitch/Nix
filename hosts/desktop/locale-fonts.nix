@@ -3,11 +3,13 @@
 # LOCALE
 # ==========================
 {
-  # Clock
+  # Set the system timezone
   time.timeZone = "America/Caracas";
   time.hardwareClockInLocalTime = false;
+  # Clock synchronization
   services.timesyncd.enable = true;
 
+  # System locale
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS        = "es_VE.UTF-8";
@@ -21,7 +23,7 @@
     LC_TIME           = "es_VE.UTF-8";
   };
 
-  # Keyboard
+  # Configure X11 keyboard layout, variant, and model
   services.xserver.xkb = {
     layout = "us";
     variant = "intl";
