@@ -6,17 +6,19 @@
   home.packages = with pkgs; [
 
     # CLI Tools
-    bat
+    bat         # Cat clone with syntax highlighting and git integration
     curlie      # Frontend for curl that adds ease of use
     delta       # Syntax-highlighting pager for git, diff, and grep 
     duf         # Disk usage/free
     dust        # Du written in Rust for disk usage
-    grc
+    glow        # Markdown renderer for the terminal
+    grc         # Generic colorizer for command-line output
     procs       # ps written in Rust
     eza         # ls with icons and colors
 
     # System & Clipboard Utilities
     wl-clipboard   # Command-line copy/paste utilities for Wayland
+    cliphist       # Clipboard history manager
     libnotify      # Library for sending desktop notifications
 
     # Terminal Fun & Visuals
@@ -29,13 +31,17 @@
   # IMPORTS 
   # ==========================
   imports = [
+    
+     # Archive
      ./btop.nix
      ./cava.nix
      ./fish.nix
      ./git.nix
      ./starship.nix
+ 
+     # Folders
      ./fastfetch
+     ./fresh
      ./yazi
-     ./superfile
   ];
 }
