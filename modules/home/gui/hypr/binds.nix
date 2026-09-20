@@ -17,9 +17,9 @@
       # APPLICATIONS AND LAUNCHERS
       # ==========================================
       "$mainMod, T, exec, kitty"
-      "$mainMod, F, exec, thunar"
-      "SUPER, Z, exec, zen"
-      "SUPER, SPACE, exec, rofi -show drun"
+      "$mainMod, E, exec, thunar"
+      "$mainMod, Z, exec, zen"
+      "$mainMod, SPACE, exec, rofi -show drun"
 
       # ==========================================
       # SYSTEM CONTROL & UTILITIES
@@ -27,14 +27,16 @@
       "$mainMod, Q, killactive"
       "$mainMod SHIFT, Q, exit"
       "$mainMod, V, togglefloating"
+      "$mainMod, F, fullscreen, 0"
+      "$mainMod, M, fullscreen, 1"
       "$mainMod, W, exec, $HOME/Nix/modules/home/scripts/wallpaper.sh"
       "$mainMod SHIFT, H, exec, pkill -USR1 waybar"
       "$mainMod, L, exec, hyprlock"
       
-      # Screenshots 
+      # Screenshots
+      "$mainMod, C, exec, if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup -e sh -c 'item=\$(cliphist list | fzf) && echo \"\$item\" | cliphist decode | wl-copy'; fi"
       "$mainMod, J, exec, grim -g \"\$(slurp)\" - | wl-copy"
       "$mainMod SHIFT, J, exec, grim ~/Imágenes/captura_\$(date +'%Y-%m-%d_%H-%M-%S').png"
-      "$mainMod, M, fullscreen, 1"
 
       # ==========================================
       # NAVIGATION AND LAYOUT
@@ -104,4 +106,3 @@
       ", XF86AudioPrev, exec, playerctl previous"
     ];
   };
-}
