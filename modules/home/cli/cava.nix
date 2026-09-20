@@ -1,30 +1,27 @@
 { config, pkgs, ... }:
-
+# ==========================
+# PROGRAM
+# ==========================
 {
-  # ==========================
-  # PROGRAM
-  # ==========================
   programs.cava = {
     enable = true;
     settings = {
       general = {
-        bars = 10;
+        bars = 30;
+        channels = "mono";
         framerate = 60;
         sens = 100;
       };
-  # Audio Input
+      # Audio Input
       input = {
         method = "pulse";
         source = "auto";
       };
-  # Visualizer data output
+      # Visualizer UI output para terminal
       output = {
-        method = "raw";
-        raw_target = "/dev/stdout";
-        data_format = "ascii";
-        ascii_max_range = 7;
+        method = "ncurses";
       };
-  # Frequency
+      # Frequency
       smoothing = {
         monstercat = 1;
         integral = 77;
