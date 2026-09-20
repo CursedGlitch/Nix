@@ -1,4 +1,4 @@
-{ config, pkgs, isLaptop ? false, ... }:
+{ config, pkgs, ... }:
 
 { 
   # ==========================
@@ -14,7 +14,6 @@
     ./hyprlock.nix
     ./input.nix
     ./window-rules.nix
-  ] ++ [
-    (if isLaptop then ./monitors-laptop.nix else ./monitors-desktop.nix)
+    ./monitors-desktop.nix
   ];
 }
