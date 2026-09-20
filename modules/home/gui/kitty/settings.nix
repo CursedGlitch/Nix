@@ -13,6 +13,13 @@
     initial_window_width = 1100;
     initial_window_height = 650;
 
+    # Activar ligaduras tipográficas
+    font_features = "* +liga +calt";
+
+    # Window Split Borders    
+    active_border_color = "#7aa2f7";    
+    inactive_border_color = "#3b4261";
+
     # Tab Bar 
     tab_bar_style = "powerline";
     tab_powerline_style = "slanted";
