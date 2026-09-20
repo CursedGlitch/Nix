@@ -1,0 +1,64 @@
+{
+  "theme": "terminal",
+  "updates": true,
+  "check_for_updates": true,
+  "font_family": "Hack",
+  "mouse_support": true,
+  "status_bar": true,
+  "encoding": "utf-8",
+  "active_keybinding_map": "default",
+  
+  "lsp": {
+    "python": {
+      "command": "pyright-langserver",
+      "args": ["--stdio"]
+    },
+    "cpp": {
+      "command": "ccls"
+    },
+    "c": {
+      "command": "ccls"
+    },
+    "java": {
+      "command": "jdtls"
+    },
+    "nix": {
+      "command": "nixd"
+    },
+    "lua": {
+      "command": "lua-language-server"
+    },
+    "css": {
+      "command": "vscode-css-language-server",
+      "args": ["--stdio"]
+    },
+    "json": {
+      "command": "vscode-json-language-server",
+      "args": ["--stdio"]
+    },
+    "rust": {
+      "command": "rust-analyzer"
+    }
+  },
+
+  "editor": {
+    "tab_size": 4,
+    "insert_spaces": true,
+    "line_numbers": true,
+    "line_wrap": true,
+    "syntax_highlighting": true,
+    "auto_indent": true,
+    "enable_inlay_hints": true,
+    "auto_save_enabled": true,
+    "auto_save_interval_secs": 30,
+    "trim_trailing_whitespace_on_save": true,
+    "cursor_style": "steady_block"
+  },
+  "file_explorer": {
+    "show_hidden": false,
+    "git_ignore": true
+  },
+  "clipboard": {
+    "system_clipboard": true
+  }
+}
