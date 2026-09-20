@@ -1,9 +1,8 @@
 { config, pkgs, ... }:
-
+# ==========================
+# PROGRAM
+# ==========================
 {
-  # ==========================
-  # PROGRAM
-  # ==========================
   programs.neovim = {
     enable = true;
     defaultEditor = true;
@@ -11,6 +10,7 @@
     vimAlias = true;
 
     plugins = with pkgs.vimPlugins; [
+
       # UI 
       tokyonight-nvim
       alpha-nvim
