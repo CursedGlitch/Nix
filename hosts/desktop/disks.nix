@@ -3,6 +3,7 @@
 # DISKS 
 # ==========================
 {
+  # Support additional file systems 
   boot.supportedFilesystems = [ "ntfs" "exfat" ];
 
   # Games
