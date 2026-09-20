@@ -1,9 +1,6 @@
 { config, pkgs, ... }:
 
-{ 
-  # ==========================
-  # CONFIG
-  # ==========================
+{
   wayland.windowManager.hyprland.settings = {
     env = [
       # Cursors & Icons
