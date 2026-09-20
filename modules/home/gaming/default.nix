@@ -13,6 +13,8 @@
   # ==========================
   home.packages = with pkgs; [
     protonup-qt  
-    mangohud      
+    mangohud
+    gamemode
+    gamescope      
   ];
 }
