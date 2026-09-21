@@ -23,7 +23,7 @@
       "code"
       "steam"                       
       "discord"                     
-      "org.telegram-desktop"
+      "Telegram"
     ];
   };
 }
