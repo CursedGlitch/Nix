@@ -39,27 +39,27 @@
       "float on, match:class float-btop"
       "center on, match:class float-btop"
       "size 1200 700, match:class float-btop"
-      "opacity 0.85 override 0.85 override, match:class float-btop"
+      "opacity 0.85 override 0.90 override, match:class float-btop"
       # calcurse 
       "float on, match:class float-calcurse"
       "center on, match:class float-calcurse"
       "size 1200 700, match:class float-calcurse"
-      "opacity 0.85 override 0.85 override, match:class float-calcurse"
+      "opacity 0.85 override 0.90 override, match:class float-calcurse"
       # impala
       "float on, match:class float-impala"
       "center on, match:class float-impala"
       "size 1200 700, match:class float-impala"
-      "opacity 0.85 override 0.85 override, match:class float-impala"
+      "opacity 0.85 override 0.90 override, match:class float-impala"
       # bluetui 
       "float on, match:class float-bluetui"
       "center on, match:class float-bluetui"
       "size 1200 700, match:class float-bluetui"
-      "opacity 0.85 override 0.85 override, match:class float-bluetui"
+      "opacity 0.85 override 0.90 override, match:class float-bluetui"
       # Clipboard History
       "float on, match:class cliphist-popup"
       "center on, match:class cliphist-popup"
       "size 1200 700, match:class cliphist-popup"
-      "opacity 0.85 override 0.85 override, match:class cliphist-popup"
+      "opacity 0.85 override 0.90 override, match:class cliphist-popup"
     ];
 
     layerrule = [
@@ -67,4 +67,4 @@
       "ignore_alpha 0, match:namespace rofi"
     ];
   };
-}	
+}       
