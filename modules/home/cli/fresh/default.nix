@@ -1,17 +1,15 @@
 { pkgs, ... }:
-
+# ========================================================================================================
+# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▀ █▀█ █▀▀ █▀▀ █ █
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      ▓▀  ▓▀▄ ▓▀  ▀▀▓ █▀▓
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀
+# ========================================================================================================
 {
-  home.packages = [
-    pkgs.fresh-editor
-    pkgs.pyright
-    pkgs.ccls
-    pkgs.jdt-language-server
-    pkgs.nixd
-    pkgs.lua-language-server
-    pkgs.vscode-langservers-extracted
+  home.packages = with pkgs; [
+    fresh-editor   # Modern terminal text editor
   ];
 
   home.shellAliases = {
-    fresh = "fresh --config /home/crow/Nix/modules/home/cli/fresh/config.json";
+    fresh = "fresh --config /home/crow/Nix/modules/home/cli/fresh/config.json"; 
   };
 }
