@@ -8,7 +8,7 @@
   home.packages = with pkgs; [
 
     # Programs
-    AnyDesk
+    anydesk
     github-desktop                # Graphical client for GitHub repositories
 
     # Core languages & compilers
