@@ -40,7 +40,6 @@
     impala                 # Terminal UI for managing Wi-Fi networks
     networkmanagerapplet   # System tray for managing network connections 
     pavucontrol            # PulseAudio/PipeWire volume control
-    qrencode               # Utility to encode data into QR code images
     
     # Icons
     tela-circle-icon-theme   # Colorful circular icon theme
