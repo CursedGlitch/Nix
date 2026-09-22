@@ -1,7 +1,5 @@
 {
-  # ==========================
-  # MANAGER UI STYLING
-  # ==========================
+  # Manager UI Styling
   manager = {
     cwd = { fg = "#7aa2f7"; };
     synonyms = { fg = "#bb9af7"; };
@@ -9,10 +7,9 @@
     selected = { bg = "#283457"; };
   };
 
-  # ==========================
-  # STATUS BAR STYLING
-  # ==========================
+  # Status Bar Styling
   status = {
+
     # Foreground and background colors for the opening status separator
     separator_open  = { fg = "#3b4261"; bg = "#1f2335"; };
     separator_close = { fg = "#3b4261"; bg = "#1f2335"; };
@@ -33,9 +30,7 @@
     permissions_s   = { fg = "#565f89"; };
   };
 
-  # ==========================
-  # FILETYPE HIGHLIGHTING RULES
-  # ==========================
+  # Filetype Highlighting      
   filetype = {
     rules = [
       { mime = "image/*"; fg = "#bb9af7"; }
