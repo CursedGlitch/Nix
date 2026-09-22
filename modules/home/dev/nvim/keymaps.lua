@@ -1,6 +1,9 @@
--- ==========================
--- PLUGIN
--- ==========================
+-- ======================================================================================================== 
+-- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█      █ █ █▀▀ ▓ ▓ █▀█▀█ █▀█ █▀█ █▀▀
+-- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓      ▓▀▄ ▓▀  ▀█▀ █   ▓ █▀▓ ▓▀  ▀▀▓
+-- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀ ▀ ▀▀▀  ▀  ▀   ▀ ▀ ▀ ▀   ▀▀▀
+-- ========================================================================================================
+
 local map = vim.keymap.set
 
 -- Leader key
@@ -47,7 +50,7 @@ map("t", "<M-\\>", "<C-\\><C-n><C-w>c", { desc = "Close terminal split", noremap
 
 -- Intelligent Multi-Language Compile & Run Alt + r
 map("n", "<M-r>", function()
-    vim.cmd("w") -- Guarda el archivo actual
+    vim.cmd("w") 
     local ft = vim.bo.filetype
     local file = vim.fn.expand("%:p")
     local filename = vim.fn.expand("%:t:r")
