@@ -6,6 +6,9 @@
 # ========================================================================================================
 {
   home.packages = with pkgs; [
+
+    # Programs
+    AnyDesk
     github-desktop                # Graphical client for GitHub repositories
 
     # Core languages & compilers
@@ -42,7 +45,6 @@
   imports = [
    
     # Archive
-    ./anydesk.nix
     ./claude.nix
     ./docker.nix
     ./hermes.nix
