@@ -1,7 +1,9 @@
 { config, pkgs, lib, ... }:
-# ==========================
-# HOME-MANAGER
-# ==========================
+# ========================================================================================================
+# █ █ █▀█ █▀█▀█ █▀▀ █▀█▀█ █▀█ █▀▄█ █▀█ █▀▀ █▀▀ █▀█
+# █▀▓ █ ▓ █   ▓ ▓▀  █   ▓ █▀▓ █  ▓ █▀▓ ▓░█ ▓▀  ▓▀▄
+# ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀ ▀   ▀ ▀ ▀ ▀  ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀
+# ========================================================================================================
 {
   # State version
   home.stateVersion = "26.05";
@@ -33,9 +35,8 @@
   home.packages = with pkgs; [
 
    # Audio, Network & Bluetooth GUIs
-    calcurse               # Calendar and scheduling application in text mode
-    bluetui                # Terminal-based Bluetooth manager UI
-    blueman                # GTK-based Bluetooth manager GUI
+    calcurse               # Calendar and scheduling application 
+    bluetui                # Terminal-based Bluetooth manager 
     impala                 # Terminal UI for managing Wi-Fi networks
     networkmanagerapplet   # System tray for managing network connections 
     pavucontrol            # PulseAudio/PipeWire volume control
@@ -54,9 +55,9 @@
     ani-cli     # Interface to browse and stream anime content
     ffmpeg      # Record, Convert & stream audio and video
     gnugrep     # Implementation of grep text search 
-    gnused      # Stream editor for filtering and transforming text 
+    gnused      # Stream editor for filtering and transforming 
     mpv         # Media player
-    playerctl   # Controller for media players supporting MPRIS
+    playerctl   # Controller for media players 
     spotify
 
     # Productivity & Office
