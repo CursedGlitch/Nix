@@ -1,13 +1,17 @@
 {
-  # ==========================
-  # FLAKES
-  # ==========================
+  # ========================================================================================================
+  # █▀▀ █   █▀█ █ █ █▀▀ █▀▀
+  # ▓▀  ▓░  █▀▓ ▓▀▄ ▓▀  ▀▀▓
+  # ▀   ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀
+  # ========================================================================================================
   description = "Cursed OS";
 
   # External dependencies and packages
   inputs = {
+
     # Nixpkgs Unstable branch
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     # Home-Manager
     home-manager = {
       url = "github:nix-community/home-manager";
