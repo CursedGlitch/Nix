@@ -1,7 +1,5 @@
 {
-  # ==========================
-  # MANAGER CONFIGURATION
-  # ==========================
+  # Manager Configuration
   manager = {
     show_hidden = true;
     show_symlink = true;
@@ -15,9 +13,7 @@
     linemode = "size";
   };
 
-  # ==========================
-  # PREVIEW CONFIGURATION
-  # ==========================
+  # Preview Configuration
   preview = {
     wrap = "yes";
     tab_size = 2;
@@ -28,17 +24,13 @@
     image_quality = 75;
   };
 
-  # ==========================
-  # SPOT / QUICK VIEW SETTINGS
-  # ==========================
+  # Spot / Quick View 
   spot = {
     tbl_width = 60;
     image_method = "auto";
   };
 
-  # ==========================
-  # OPENERS & ACTIONS
-  # ==========================
+  # Openers & Actions
   opener = { 
     edit = [
       { run = "nvim \"$@\""; block = true; desc = "Editar con Neovim"; }
@@ -49,9 +41,7 @@
     ];
   };
 
-  # ==========================
-  # OPEN RULES
-  # ==========================
+  # Open Rules
   open = {
     rules = [
       { mime = "application/pdf"; use = "open"; }
@@ -64,43 +54,33 @@
     ];
   };
 
-  # ==========================
-  # CONFIRMATION DIALOGS
-  # ==========================
+  # Confirmation Dialogs
   confirm = {
     trash = true;
     quit = false;
   };
 
-  # ==========================
-  # GENERAL SETTINGS
-  # ==========================
+  # General
   general = {
     update_watch = true;
     cleanup_interval = 24;
   };
 
-  # ==========================
-  # BACKGROUND TASKS
-  # ==========================
+  # BACKGROUND Tasks
   tasks = {
     micro_workers = 10;
     macro_workers = 25;
     bizarre_retry = 3;
   };
 
-  # ==========================
-  # WHICH-KEY MENU SETTINGS
-  # ==========================
+  # Which-Key Menu SETTINGS
   which = {
     sort_by = "none";
     sort_sensitive = false;
     sort_reverse = false;
   };
 
-  # ==========================
-  # INPUT PROMPT SETTINGS
-  # ==========================
+  # Input Prompt 
   input = {
     cursor_shape = "block";
   };
