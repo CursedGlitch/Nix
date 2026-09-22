@@ -1,9 +1,10 @@
 { config, pkgs, ... }:
-
+# ========================================================================================================
+# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▀ ▀█▀ █▀▀ █ █
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      ▓▀   ▓░ ▀▀▓ █▀▓
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀   ▀▀▀ ▀▀▀ ▀ ▀
+# ========================================================================================================
 {
-  # ==========================
-  # PROGRAM
-  # ==========================
   programs.fish = {
     enable = true;
 
@@ -31,8 +32,8 @@
       alias diff="delta"
 
       # CLI tool
-      alias rg="rg --smart-case"
-      alias find="fd"
+      alias rg="command rg --smart-case"
+      alias find="command fd"
       alias cat="bat --paging=never"
       alias ps="procs"
       alias top="btop"
@@ -49,17 +50,13 @@
     '';
   };
 
-  # ==========================
-  # ZOXZIDE 
-  # ==========================
+  # Zoxide 
   programs.zoxide = {
     enable = true;
     enableFishIntegration = true; 
   };
 
-  # ==========================
   # FZF 
-  # ==========================
   programs.fzf = {
     enable = true;
     enableFishIntegration = true; 
