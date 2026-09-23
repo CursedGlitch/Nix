@@ -38,7 +38,7 @@
       "$mainMod, L, exec, hyprlock"
       
       # Screenshots
-      "$mainMod, C, exec, if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup -e sh -c 'item=\$(cliphist list | fzf) && echo \"\$item\" | cliphist decode | wl-copy'; fi"
+      "$mainMod, C, exec, if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup sh -c 'win_id=\$(hyprctl activewindow -j | jq -r \".address\"); if cliphist list | fzf | cliphist decode | wl-copy; then :; fi; hyprctl dispatch closewindow address:\$win_id'; fi"
       "$mainMod, J, exec, grim -g \"\$(slurp)\" - | wl-copy"
       "$mainMod SHIFT, J, exec, grim ~/Imágenes/captura_\$(date +'%Y-%m-%d_%H-%M-%S').png"
 
