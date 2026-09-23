@@ -18,7 +18,7 @@
     initial_window_width = 1100;
     initial_window_height = 650;
 
-    # Activar ligaduras tipográficas
+    # Liga
     font_features = "* +liga +calt";
 
     # Window Split Borders    
