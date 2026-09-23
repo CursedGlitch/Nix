@@ -1,5 +1,9 @@
 { config, pkgs, ... }:
-
+# ========================================================================================================
+# █ █ ▓ ▓ █▀█ █▀█ █   █▀█ █▀▄█ █▀▄      █▀█ █▀▄█ ▀█▀ █▀█▀█ █▀█ ▀█▀ ▀█▀ █▀█ █▀▄█ █▀▀
+# █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █▀▓ █  ▓ █ ▓      █▀▓ █  ▓  ▓░ █   ▓ █▀▓  ▓░  ▓░ █ ▓ █  ▓ ▀▀▓
+# ▀ ▀  ▀  ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀  ▀ ▀▀       ▀ ▀ ▀  ▀ ▀▀▀ ▀   ▀ ▀ ▀  ▀  ▀▀▀ ▀▀▀ ▀  ▀ ▀▀▀
+# ========================================================================================================
 {
   wayland.windowManager.hyprland.settings = {
     animations = {
@@ -29,6 +33,7 @@
         "layersOut, 1, 3, linear, fade"
         "fadeLayersIn, 1, 3, almostLinear"
         "fadeLayersOut, 1, 3, almostLinear"
+  
         # Faster & Cleaner Workspace 
         "workspaces, 1, 4, fluent, slidevert"
         "workspacesIn, 1, 4, fluent, slidevert"
