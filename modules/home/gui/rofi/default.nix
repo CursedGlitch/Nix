@@ -6,9 +6,12 @@
 # ========================================================================================================
 {
   programs.rofi = {
-    enable = true;
-    package = pkgs.rofi;
-    font = "Hack Nerd Font 12";
-    theme = ./rofi-style.rasi;
+    enable = true; 
+    package = pkgs.rofi; 
+    theme = ./rofi-style.rasi; 
+
+    settings = {
+      font = "Hack Nerd Font 12"; 
+    };
   };
 }
