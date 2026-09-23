@@ -10,8 +10,8 @@
 
       # Daemons & Background Services
       "awww-daemon &"
-      "sleep 0.5 && if [ -f $HOME/.cache/current_wallpaper ]; then awww img $(cat $HOME/.cache/current_wallpape>
-      "waybar -c /home/crow/Nix/modules/home/gui/waybar/config-hyprland.jsonc -s /home/crow/Nix/modules/home/gu>
+      "sleep 0.5 && if [ -f $HOME/.cache/current_wallpaper ]; then awww img $(cat $HOME/.cache/current_wallpaper); fi"
+      "waybar -c /home/crow/Nix/modules/home/gui/waybar/config-hyprland.jsonc -s /home/crow/Nix/modules/home/gui/waybar/style.css"
       "nm-applet --indicator"
       "dunst"
       
@@ -21,7 +21,7 @@
       
       #Keyring
       "gnome-keyring-daemon --start --components=pkcs11,secrets,ssh"
-      "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GNOME_KEYRING_CONTROL S>
+      "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GNOME_KEYRING_CONTROL"
       
       #Applications
       "spotify"
