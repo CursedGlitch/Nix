@@ -1,12 +1,17 @@
 { config, pkgs, ... }:
-
+# ========================================================================================================
+# █ █ ▓ ▓ █▀█ █▀█ █   █▀█ █▀▄█ █▀▄      █▀▀ ▓░█ █▀▀ █▀▀ █ █ ▀█▀ ▀█▀ █▀▄█ █▀▀
+# █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █▀▓ █  ▓ █ ▓      ▓▀  ▄▀▄ ▓▀  ▓░  █ ▓  ▓░  ▓░ █  ▓ ▓░█
+# ▀ ▀  ▀  ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀  ▀ ▀▀       ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀  ▀  ▀▀▀ ▀  ▀ ▀▀▀
+# ========================================================================================================
 {
   wayland.windowManager.hyprland.settings = {
     exec-once = [
+
       # Daemons & Background Services
       "awww-daemon &"
-      "sleep 0.5 && if [ -f $HOME/.cache/current_wallpaper ]; then awww img $(cat $HOME/.cache/current_wallpaper); else awww img /home/crow/Pictures/Wallpapers/SuA.jpg; fi"
-      "waybar -c /home/crow/Nix/modules/home/gui/waybar/config-hyprland.jsonc -s /home/crow/Nix/modules/home/gui/waybar/style.css"
+      "sleep 0.5 && if [ -f $HOME/.cache/current_wallpaper ]; then awww img $(cat $HOME/.cache/current_wallpape>
+      "waybar -c /home/crow/Nix/modules/home/gui/waybar/config-hyprland.jsonc -s /home/crow/Nix/modules/home/gu>
       "nm-applet --indicator"
       "dunst"
       
@@ -16,7 +21,7 @@
       
       #Keyring
       "gnome-keyring-daemon --start --components=pkcs11,secrets,ssh"
-      "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GNOME_KEYRING_CONTROL SSH_AUTH_SOCK"
+      "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GNOME_KEYRING_CONTROL S>
       
       #Applications
       "spotify"
