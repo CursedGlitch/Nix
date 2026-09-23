@@ -1,5 +1,9 @@
 { config, lib, pkgs, ... }:
-
+# ========================================================================================================
+# █▀▄█ █ █ ▀█▀ █▀▄ ▀█▀ █▀█
+# █  ▓ █ ▓  ▓░ █ ▓  ▓░ █▀▓
+# ▀  ▀ ▀▀  ▀▀▀ ▀▀  ▀▀▀ ▀ ▀
+# ========================================================================================================
 {
   # Allow Proprietary Packages 
   nixpkgs.config.allowUnfree = true;
@@ -19,8 +23,9 @@
   hardware.nvidia = {
     # Modesetting 
     modesetting.enable = true;
+    
     # Power management Configuration 
-    powerManagement.enable = false;
+    powerManagement.enable = true;
     powerManagement.finegrained = false;
 
     # Use Official Proprietary Driver
@@ -36,12 +41,17 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
-  # Essential environment Variables 
+  # Essential environment Variables & Wayland/Gamescope fixes
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "nvidia";          # Video acceleration driver
     XDG_SESSION_TYPE = "wayland";          # Force Wayland session 
     GBM_BACKEND = "nvidia-drm";            # GBM backend for Nvidia buffers
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";  # OpenGL vendor library
-    NIXOS_OZONE_WL = "1";                  # Wayland support 
+    NIXOS_OZONE_WL = "1";                  # Wayland support for Electron apps
+    
+    # Additional Gamescope & Stability 
+    WLR_NO_HARDWARE_CURSORS = "1";         # Avoids Flickering Issues
+    SDL_VIDEODRIVER = "wayland";           # Force Wayland SDL2
+    CLUTTER_BACKEND = "wayland";
   };
 }
