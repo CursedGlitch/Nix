@@ -1,25 +1,26 @@
 { config, pkgs, ... }:
-
+# ========================================================================================================
+# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █ █ ▀█▀ ▀█▀ ▀█▀ ▓ ▓                                     
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      ▓▀▄  ▓░  ▓░  ▓░ ▀█▀
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀ ▀ ▀▀▀  ▀   ▀   ▀ 
+# ========================================================================================================
 {
+  programs.kitty = {
+    enable = true;                                              
+    package = pkgs.kitty;                                     
+
+    font = {
+      name = "JetBrainsMono Nerd Font";                                                      
+      size = 14.0;                                 
+    };
+  };
+
   # ==========================
   # IMPORTS
   # ==========================
-  imports = [
-    ./settings.nix
-    ./colors.nix
-    ./keybindings.nix
+  imports = [ 
+    ./colors.nix                                                    
+    ./keybindings.nix                                            
+    ./settings.nix 
   ];
-
-  # ==========================
-  # PROGRAM
-  # ==========================
-  programs.kitty = {
-    enable = true;
-    package = pkgs.kitty;
-
-    font = {
-      name = "Hack Nerd Font";
-      size = 14.0;
-    };
-  };
 }
