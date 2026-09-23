@@ -7,7 +7,8 @@
 {
   wayland.windowManager.hyprland.settings = {
     monitor = [
-      "eDP-1, preferred, auto, 1"
+      # Monitor Principal
+      "eDP-1, 1920x1080@60, 0x0, 1, bitdepth, 10"
     ];
 
     workspace = [
@@ -16,6 +17,7 @@
       "3, monitor:eDP-1"
       "4, monitor:eDP-1"
       "5, monitor:eDP-1"
+      "6, monitor:eDP-1"
     ];
   };
 }
