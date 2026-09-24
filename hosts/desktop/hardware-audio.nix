@@ -1,33 +1,30 @@
 { config, pkgs, ... }:
-# ==========================
-# HARDWARE
-# ==========================
+# ========================================================================================================
+# █▀▄█ ▀█▀ ▓░█      █ █ █▀█ █▀█ █▀▄ █   █ █▀█ █▀█ █▀▀      █▀█ █ █ █▀▄ ▀█▀ █▀█
+# █  ▓  ▓░ ▄▀▄      █▀▓ █▀▓ ▓▀▄ █ ▓ █ █ ▓ █▀▓ ▓▀▄ ▓▀       █▀▓ █ ▓ █ ▓  ▓░ █ ▓
+# ▀  ▀ ▀▀▀ ▀ ▀      ▀ ▀ ▀ ▀ ▀ ▀ ▀▀  ▀▀▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀      ▀ ▀ ▀▀▀ ▀▀  ▀▀▀ ▀▀▀
+# ========================================================================================================
 {
-  # Configure compressed RAM swap 
   zramSwap = {
     enable = true;
     algorithm = "zstd";
   }; 
-  # Power management
   services.power-profiles-daemon.enable = true;
 
   # Bluetooth
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
  
-  # Disable PulseAudio
+  # Audio
   services.pulseaudio.enable = false; 
-  # Realtime Kit for low-latency audio scheduling
   security.rtkit.enable = true;
-  # PipeWire multimedia server configuration
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = true;    # Support 32-bit ALSA applications
-    pulse.enable = true;         # PulseAudio emulation layer
-    jack.enable = true;          # JACK audio server emulation
-
-    # Low-latency Audio Settings
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true;
+    
     extraConfig.pipewire = {
       "99-low-latency" = {
         "context.properties" = {
