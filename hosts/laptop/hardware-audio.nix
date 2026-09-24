@@ -8,6 +8,7 @@
   # Configure compressed RAM swap (ZRAM)
   zramSwap = {
     enable = true;
+    memoryPercent = 50;
     algorithm = "zstd";
   }; 
 
