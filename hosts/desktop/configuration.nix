@@ -28,6 +28,16 @@
     packages = with pkgs; [ ];
   };
 
+  # System OOMD
+  systemd.oomd = {
+    enable = true;
+    enableRootSlice = true;
+    enableUserSlices = true;
+  };
+
+  # Kernel Memory
+  boot.kernel.sysctl."vm.swappiness" = 100;
+
   # System Misc
   system.stateVersion = "26.05";
 
