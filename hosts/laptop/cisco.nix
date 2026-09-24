@@ -1,7 +1,9 @@
 { config, pkgs, lib, ... }:
-# ==========================
-# CISCO PACKET TRACER
-# ==========================
+# ========================================================================================================
+# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▀ ▀█▀ █▀▀ █▀▀ █▀█
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      ▓░   ▓░ ▀▀▓ ▓░  █ ▓
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
+# ========================================================================================================
 with pkgs;
 {
   environment.systemPackages = [
@@ -9,7 +11,7 @@ with pkgs;
       pname = "cisco-packet-tracer";
       version = "9.0.1";
       src = ./CiscoPacketTracer_901_Ubuntu_64bit.deb;
-      
+
       # Tools & Hook
       nativeBuildInputs = [
         dpkg
@@ -19,7 +21,7 @@ with pkgs;
         makeWrapper
         qt5.wrapQtAppsHook
       ];
-      
+
       # Dependencies
       buildInputs = [
         stdenv.cc.libc
@@ -88,7 +90,7 @@ with pkgs;
         
         mkdir -p $out/bin
         makeWrapper "$PT_BIN" $out/bin/packettracer \
-          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.libc glib zlib dbus nspr nss alsa-lib libdrm mesa libxkbcommon libxdamage libxrandr libxtst libxkbfile mtdev tslib libinput ]}"
+          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.libc glib zlib dbus nspr nss alsa-lib l>
       '';
     })
   ];
