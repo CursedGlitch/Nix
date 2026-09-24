@@ -1,7 +1,9 @@
 { config, pkgs, ... }:
-# ==========================
-# SERVICES
-# ==========================
+# ========================================================================================================
+# █▀▄█ ▀█▀ ▓░█      █▀▀ █▀▀ █▀█ █ █ ▀█▀ █▀▀ █▀▀ █▀▀      █▀▀ █▀▀ █▀▀ █ █ █▀█ ▀█▀ ▀█▀ ▓ ▓
+# █  ▓  ▓░ ▄▀▄      ▀▀▓ ▓▀  ▓▀▄ █ ▓  ▓░ ▓░  ▓▀  ▀▀▓      ▀▀▓ ▓▀  ▓░  █ ▓ ▓▀▄  ▓░  ▓░ ▀█▀
+# ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀      ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀ 
+# ========================================================================================================
 {
   # Network
   networking.hostName = "crow";
@@ -23,16 +25,10 @@
     };
   };
 
-  # Suspend
-  services.logind = {
-    lidSwitch = "suspend";
-    lidSwitchExternalPower = "ignore";
-  };
-
   # Docker & Postgre
   virtualisation.docker = {
     enable = true;
-    autoPrune.enable = true;
+    autoPrune.enable = true; 
   };
   services.postgresql = {
     enable = true;
@@ -47,9 +43,9 @@
   };
   services.gvfs.enable = true;
   services.udisks2.enable = true;
-  services.tumbler.enable = true;
-
-  # Authentication & Keyrings
+  services.tumbler.enable = true; 
+ 
+  # Authentication & Keyrings 
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 
