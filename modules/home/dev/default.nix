@@ -9,6 +9,7 @@
 
     # Programs
     anydesk
+    godot_4
     github-desktop                # Graphical client for GitHub repositories
 
     # Core languages & compilers
