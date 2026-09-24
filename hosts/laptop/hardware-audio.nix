@@ -13,7 +13,17 @@
   }; 
 
   # Power management
-  services.power-profiles-daemon.enable = true;
+  services.power-profiles-daemon.enable = false;
+
+  # TLP
+  services.tlp = {
+    enable = true;
+    settings = {
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+      PLATFORM_PROFILE_ON_AC = "performance";
+    };
+  };
 
   # Bluetooth
   hardware.bluetooth.enable = true;
