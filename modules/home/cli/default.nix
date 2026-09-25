@@ -39,6 +39,7 @@
   imports = [
     
      # Archive
+     ./bat.nix
      ./btop.nix
      ./cava.nix
      ./fish.nix
