@@ -25,7 +25,7 @@
     LC_TIME           = "es_VE.UTF-8";
   };
 
-  # Configure X11 keyboard layout, variant, and model
+  # Keyboard 
   services.xserver.xkb = {
     layout = "us";
     variant = "intl";
