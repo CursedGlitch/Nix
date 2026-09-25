@@ -9,19 +9,26 @@
   # External dependencies and packages
   inputs = {
 
+    # Nix
     # Nixpkgs Unstable branch
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
     # Home-Manager
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Browsers
     # Zen browser
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Helium
+    helium-browser = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+
     # Hermes agent
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
