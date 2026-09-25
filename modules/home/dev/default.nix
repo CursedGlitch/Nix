@@ -11,6 +11,7 @@
     anydesk
     godot_4
     github-desktop                # Graphical client for GitHub repositories
+    rustdesk-flutter
 
     # Core languages & compilers
     gcc                           # GNU Compiler Collection (C, C++, etc.)
