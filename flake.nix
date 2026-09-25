@@ -28,7 +28,7 @@
     helium-browser = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
-
+    };
     # Hermes agent
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
