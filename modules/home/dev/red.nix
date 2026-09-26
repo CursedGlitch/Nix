@@ -11,5 +11,6 @@
     tcpdump      # Powerful command-line packet analyzer / sniffer
     whois        # Client for WHOIS domain registration
     whosthere    # Network IP / host information lookup tool
+    wireshark
   ];
 }
