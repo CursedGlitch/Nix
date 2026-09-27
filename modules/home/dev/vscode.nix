@@ -1,8 +1,8 @@
 { pkgs, ... }:
 # ========================================================================================================
-# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █ █ █▀▀      █▀▀ █▀█ █▀▄ █▀▀
-# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      █ ▓ ▀▀▓      ▓░  █ ▓ █ ▓ ▓▀ 
-# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀▀  ▀▀▀      ▀▀▀ ▀▀▀ ▀▀  ▀▀▀
+# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█     █ █ █▀▀     █▀▀ █▀█ █▀▄ █▀▀
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓     █ ▓ ▀▀▓     ▓░  █ ▓ █ ▓ ▓▀ 
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀     ▀▀  ▀▀▀     ▀▀▀ ▀▀▀ ▀▀  ▀▀▀
 # ========================================================================================================
 {
   programs.vscode = {
@@ -13,6 +13,49 @@
       extensions = with pkgs.vscode-extensions; [
         bbenoist.nix
         ms-python.python
+        streetsidesoftware.code-spell-checker
+        adpyke.codesnap
+        anseki.color-picker
+        devsense.composer-php
+        wallabyjs.console-ninja
+        ms-vscode-remote.vscode-remote-extensionpack 
+        pranayprakash.css-peek
+        vscjava.vscode-java-debug
+        ms-vscode-remote.remote-containers
+        usernamehw.errorlens
+        vscjava.vscode-java-pack
+        miguelsolorio.fluent-icons
+        vscjava.vscode-gradle
+        ecmel.vscode-html-css
+        kisstamas.image-preview
+        oderwat.indent-rainbow
+        sirtori.indenticator
+        devsense.intelliphp-vscode
+        redhat.java
+        ritwickdey.live-server
+        vscjava.vscode-maven
+        christian-kohler.path-intellisense
+        devsense.phptools-vscode
+        damjancvetic.vscode-php-intellisense
+        devsense.php-profiler
+        esbenp.prettier-vscode
+        vscjava.vscode-project-manager
+        ms-python.vscode-pylance
+        ms-python.python
+        ms-python.debugpy
+        ms-python.vscode-python-environments
+        mechatroner.rainbow-csv
+        rafamel.subtle-match-brackets
+        miguelsolorio.symbols
+        vscjava.vscode-java-test
+        enkia.tokyo-night
+        ms-vscode.cpptools
+        ms-vscode.cpptools-extension-pack
+        ms-vscode.cpptools-themes
+        ms-vscode.cmake-tools
+        formulahendry.code-runner
+        streetsidesoftware.code-spell-checker
+        formulahendry.auto-rename-tag
       ];
 
       userSettings = {
