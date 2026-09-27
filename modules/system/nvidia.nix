@@ -41,7 +41,6 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
-  # Forzar LD_LIBRARY_PATH para evitar conflictos con Pipewire
   environment.variables = {
     LD_LIBRARY_PATH = lib.mkForce "/run/current-system/sw/lib";
   };
