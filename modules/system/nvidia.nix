@@ -41,6 +41,11 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
+  # Forzar LD_LIBRARY_PATH para evitar conflictos con Pipewire
+  environment.variables = {
+    LD_LIBRARY_PATH = lib.mkForce "/run/current-system/sw/lib";
+  };
+
   # Essential environment Variables & Wayland/Gamescope fixes
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "nvidia";          # Video acceleration driver
@@ -48,6 +53,10 @@
     GBM_BACKEND = "nvidia-drm";            # GBM backend for Nvidia buffers
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";  # OpenGL vendor library
     NIXOS_OZONE_WL = "1";                  # Wayland support for Electron apps
+
+    # Video & Audio Fix 
+    VK_ICD_FILENAMES = "/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.json";
+    SDL_AUDIODRIVER = "pulseaudio";        
     
     # Additional Gamescope & Stability 
     WLR_NO_HARDWARE_CURSORS = "1";         # Avoids Flickering Issues
