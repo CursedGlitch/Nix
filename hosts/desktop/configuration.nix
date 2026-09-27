@@ -55,8 +55,9 @@
     ./services-security.nix
 
     # Programs 
-    ./hermes.nix
     ./cisco.nix
+    ./eden.nix
+    ./hermes.nix
 
     # Home-Manager                     
     ../../modules/system/nvidia.nix
