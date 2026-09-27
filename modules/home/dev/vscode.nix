@@ -11,51 +11,62 @@
 
     profiles.default = {
       extensions = with pkgs.vscode-extensions; [
-        bbenoist.nix
+
+        # Language & Specific Support 
+        bbenoist.nix                            # Nix
+        # Python
         ms-python.python
-        streetsidesoftware.code-spell-checker
-        adpyke.codesnap
-        anseki.color-picker
-        devsense.composer-php
-        wallabyjs.console-ninja
-        ms-vscode-remote.vscode-remote-extensionpack 
-        pranayprakash.css-peek
-        vscjava.vscode-java-debug
-        ms-vscode-remote.remote-containers
-        usernamehw.errorlens
-        vscjava.vscode-java-pack
-        miguelsolorio.fluent-icons
-        vscjava.vscode-gradle
-        ecmel.vscode-html-css
-        kisstamas.image-preview
-        oderwat.indent-rainbow
-        sirtori.indenticator
-        devsense.intelliphp-vscode
-        redhat.java
-        ritwickdey.live-server
-        vscjava.vscode-maven
-        christian-kohler.path-intellisense
-        devsense.phptools-vscode
-        damjancvetic.vscode-php-intellisense
-        devsense.php-profiler
-        esbenp.prettier-vscode
-        vscjava.vscode-project-manager
         ms-python.vscode-pylance
-        ms-python.python
         ms-python.debugpy
         ms-python.vscode-python-environments
-        mechatroner.rainbow-csv
-        rafamel.subtle-match-brackets
-        miguelsolorio.symbols
-        vscjava.vscode-java-test
-        enkia.tokyo-night
+        # C / C++ & CMake
         ms-vscode.cpptools
         ms-vscode.cpptools-extension-pack
         ms-vscode.cpptools-themes
         ms-vscode.cmake-tools
-        formulahendry.code-runner
-        streetsidesoftware.code-spell-checker
-        formulahendry.auto-rename-tag
+        # Java
+        vscjava.vscode-java-pack
+        vscjava.vscode-java-debug
+        vscjava.vscode-java-test
+        vscjava.vscode-maven
+        vscjava.vscode-gradle
+        vscjava.vscode-project-manager
+        redhat.java
+        # PHP
+        devsense.composer-php
+        devsense.intelliphp-vscode
+        devsense.phptools-vscode
+        devsense.php-profiler
+        damjancvetic.vscode-php-intellisense
+        # Web & HTML/CSS
+        ecmel.vscode-html-css
+        pranayprakash.css-peek
+
+        # Themes, Icons & Appearance 
+        enkia.tokyo-night
+        miguelsolorio.symbols
+        miguelsolorio.fluent-icons
+
+        # Utilities & Productivity 
+        formulahendry.code-runner               # Code Runner
+        formulahendry.auto-rename-tag           # Auto Rename Tag
+        streetsidesoftware.code-spell-checker   # Code Spell Checker
+        adpyke.codesnap                         # CodeSnap
+        anseki.color-picker                     # Color Picker
+        wallabyjs.console-ninja                 # Console Ninja
+        usernamehw.errorlens                    # Error Lens
+        kisstamas.image-preview                 # Image Preview
+        oderwat.indent-rainbow                  # Indent Rainbow
+        sirtori.indenticator                    # Indenticator
+        ritwickdey.live-server                  # Live Server
+        christian-kohler.path-intellisense      # Path Intellisense
+        esbenp.prettier-vscode                  # Prettier
+        mechatroner.rainbow-csv                 # Rainbow CSV
+        rafamel.subtle-match-brackets           # Subtle Match Brackets
+
+        # Containers & Remotes 
+        ms-vscode-remote.vscode-remote-extensionpack
+        ms-vscode-remote.remote-containers
       ];
 
       userSettings = {
