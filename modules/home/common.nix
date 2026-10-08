@@ -70,6 +70,7 @@
     localsend     # File sharing
     proton-vpn
     qbittorrent   # Feature-rich BitTorrent client
+    usbtree
     yt-dlp
   ];
 }
