@@ -62,6 +62,9 @@
           # Path to the specific host's system
           ./hosts/desktop/configuration.nix
 
+          # OpenLogi
+          inputs.openlogi.nixosModules.default
+
           # Integrate Home Manager
           inputs.home-manager.nixosModules.home-manager
           {
