@@ -28,6 +28,12 @@
     packages = with pkgs; [ ];
   };
 
+  environment.variables = {
+    MOZ_ENABLE_WAYLAND = "1";
+    MOZ_DBUS_REMOTE = "1";
+    GST_PLUGIN_SYSTEM_PATH_1_0 = "/run/current-system/sw/lib/gstreamer-1.0";
+  };
+
   # System OOMD
   systemd.oomd = {
     enable = true;
@@ -37,6 +43,19 @@
 
   # Kernel Memory
   boot.kernel.sysctl."vm.swappiness" = 100;
+
+  # Input devices & uinput configuration
+  hardware.uinput.enable = true;
+  services.udev.extraRules = ''
+    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", MODE="0660", GROUP="wheel"
+    KERNEL=="uinput", MODE="0660", GROUP="wheel", OPTIONS+="static_node=uinput"
+  '';  
+
+  # OpenLogi
+  programs.openlogi = {
+    enable = true;
+    launchAtLogin = true;
+  };
 
   # System Misc
   system.stateVersion = "26.05";
