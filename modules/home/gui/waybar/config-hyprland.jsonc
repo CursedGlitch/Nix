@@ -57,7 +57,7 @@
         "format": " {}",
         "escape": true,
         "return-type": "json",
-        "exec": "playerctl -p spotify,mpris metadata --format '{\"text\": \"{{ artist }} - {{ title }}\", \"alt\": \"{{ status }}\", \"tooltip\": \"{{ player }} : {{ markup_escape(title) }}\"}'",
+        "exec": "if playerctl -p spotify,mpris status 2>/dev/null | grep -q 'Playing'; then playerctl -p spotify,mpris metadata --format '{\"text\": \"{{ artist }} - {{ title }}\", \"alt\": \"{{ status }}\", \"tooltip\": \"{{ player }} : {{ markup_escape(title) }}\"}'; else echo '{}'; fi",
         "on-click": "playerctl -p spotify,mpris play-pause",
         "max-length": 35,
         "interval": 2
