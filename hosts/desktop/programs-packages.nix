@@ -21,9 +21,10 @@
     usbutils        # USB device inspection
 
     # Archiving & Compression  
-    p7zip   # Extracting ZIP archives
-    unzip   # Creating ZIP archives
-    zip     # Handling 7z and other high-compression archives
+    p7zip       # Extracting ZIP archives
+    p7zip-rar   # Extracting RAR archives
+    unzip       # Creating ZIP archives
+    zip         # Handling 7z and other high-compression archives
     
     # Network & Web Tools 
     curl   # Command line tool for transferring data with URLs
