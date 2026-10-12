@@ -7,8 +7,8 @@ CACHE_FILE="$HOME/.cache/current_wallpaper"
 if [ -n "$1" ]; then
     img="$1"
 else
-    selected=$(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) | while >
-        echo -en "$(basename "$file")\0icon\x1f$file\n"
+    selected=$(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) | sort | while IFS= read -r file; do
+        printf "%s\0icon\x1f%s\n" "$(basename "$file")" "$file"
     done | rofi -dmenu -theme "$ROFI_THEME" -show-icons)
 
     [ -z "$selected" ] && exit 0
