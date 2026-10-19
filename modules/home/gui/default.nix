@@ -13,7 +13,11 @@
     rofi
     slurp
     waybar
-    wlogout
+    wlogout 
+
+    # Programs
+    anydesk
+    rustdesk-flutter
   ];
 
   # ==========================
