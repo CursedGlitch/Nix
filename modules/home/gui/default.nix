@@ -14,8 +14,6 @@
     slurp
     waybar
     wlogout
-    qt6.qtwayland
-    qt5.qtwayland
   ];
 
   # ==========================
