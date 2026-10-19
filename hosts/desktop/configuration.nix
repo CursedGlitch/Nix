@@ -7,12 +7,16 @@
 {
   # Core           
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.settings.auto-optimise-store = true;
+
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+    trusted-users = [ "root" "crow" ];
+  }; 
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 7d";
+    options = "--delete-older-than 3d";
   };
 
   # BootLoader
@@ -25,13 +29,12 @@
     description = "CursedGlitch";
     extraGroups = [ "wheel" "networkmanager" "video" "audio" "storage" "docker" "wireshark" "lp" ];
     shell = pkgs.fish;
-    packages = with pkgs; [ ];
   };
 
+  # Session Variables
   environment.variables = {
     MOZ_ENABLE_WAYLAND = "1";
     MOZ_DBUS_REMOTE = "1";
-    GST_PLUGIN_SYSTEM_PATH_1_0 = "/run/current-system/sw/lib/gstreamer-1.0";
   };
 
   # System OOMD
@@ -39,22 +42,6 @@
     enable = true;
     enableRootSlice = true;
     enableUserSlices = true;
-  };
-
-  # Kernel Memory
-  boot.kernel.sysctl."vm.swappiness" = 100;
-
-  # Input devices & uinput configuration
-  hardware.uinput.enable = true;
-  services.udev.extraRules = ''
-    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", MODE="0660", GROUP="wheel"
-    KERNEL=="uinput", MODE="0660", GROUP="wheel", OPTIONS+="static_node=uinput"
-  '';  
-
-  # OpenLogi
-  programs.openlogi = {
-    enable = true;
-    launchAtLogin = true;
   };
 
   # System Misc
@@ -69,6 +56,8 @@
     ./disks.nix
     ./hardware-configuration.nix
     ./hardware-audio.nix
+    ./hardware-bluetooth.nix
+    ./hardware-power.nix
     ./locale-fonts.nix
     ./programs-packages.nix
     ./services-security.nix
