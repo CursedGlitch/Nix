@@ -53,8 +53,6 @@
     # Media & Streaming
     ani-cli     # Interface to browse and stream anime content
     ffmpeg      # Record, Convert & stream audio and video
-    gnugrep     # Implementation of grep text search 
-    gnused      # Stream editor for filtering and transforming 
     mpv         # Media player
     playerctl   # Controller for media players 
     spotify
