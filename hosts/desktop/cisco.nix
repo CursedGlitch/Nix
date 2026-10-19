@@ -5,6 +5,7 @@
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
 # ========================================================================================================
 with pkgs;
+
 {
   environment.systemPackages = [
     (stdenv.mkDerivation {
@@ -12,11 +13,12 @@ with pkgs;
       version = "9.0.1";
       src = ./CiscoPacketTracer_901_Ubuntu_64bit.deb;
 
+      dontWrapQtApps = true;
+
       # Tools & Hook
       nativeBuildInputs = [
         dpkg
         binutils
-        patchelf
         autoPatchelfHook
         makeWrapper
         qt5.wrapQtAppsHook
@@ -24,7 +26,6 @@ with pkgs;
 
       # Dependencies
       buildInputs = [
-        stdenv.cc.libc
         glib
         fontconfig
         freetype
@@ -66,13 +67,13 @@ with pkgs;
       installPhase = ''
         mkdir -p $out/opt
         cp -r opt/* $out/opt/
-        
+
         APPIMAGE=$(find $out/opt -type f -name "*.AppImage" | head -n 1)
         if [ -n "$APPIMAGE" ]; then
           APP_DIR=$(dirname "$APPIMAGE")
           DYNAMIC_LINKER=$(cat $NIX_CC/nix-support/dynamic-linker)
           patchelf --set-interpreter "$DYNAMIC_LINKER" "$APPIMAGE"
-          
+
           cd "$APP_DIR"
           export LD_LIBRARY_PATH="${lib.makeLibraryPath [ stdenv.cc.libc zlib glib ]}"
           ./$(basename "$APPIMAGE") --appimage-extract
@@ -82,15 +83,15 @@ with pkgs;
         else
           PT_BIN=$(find $out/opt -type f \( -name "PacketTracer" -o -name "packettracer" \) | head -n 1)
         fi
-        
+
         if [ -z "$PT_BIN" ]; then
           echo "Error: PacketTracer executable not found!"
           exit 1
         fi
-        
+
         mkdir -p $out/bin
         makeWrapper "$PT_BIN" $out/bin/packettracer \
-          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.libc glib zlib dbus nspr nss alsa-lib l>
+          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.libc glib zlib dbus nspr nss alsa-lib libdrm mesa libxkbcommon libxdamage libxrandr libxtst libxkbfile mtdev tslib libinput ]}"
       '';
     })
   ];
