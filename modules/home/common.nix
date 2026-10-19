@@ -68,7 +68,6 @@
     dua           # Disk usage analyzer
     bleachbit     # System cleaner to free disk space and privacy manager
     localsend     # File sharing
-    proton-vpn
     qbittorrent   # Feature-rich BitTorrent client
     usbtree
     yt-dlp
