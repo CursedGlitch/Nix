@@ -33,6 +33,9 @@
     # Security & Applications 
     proton-vpn
     veracrypt
+
+    qt6.qtwayland
+    qt5.qtwayland
     
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
