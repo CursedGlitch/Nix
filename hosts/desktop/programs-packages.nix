@@ -34,6 +34,7 @@
     proton-vpn
     veracrypt
 
+    # Qt Wayland 
     qt6.qtwayland
     qt5.qtwayland
     
