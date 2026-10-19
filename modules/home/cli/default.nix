@@ -25,7 +25,6 @@
     libnotify      # Library for sending desktop notifications    
     qrencode       # Utility to encode data into QR code images
     wl-clipboard   # Command-line copy/paste utilities for Wayland
-    libnotify      # Library for sending desktop notifications
 
     # Terminal Fun & Visuals
     unimatrix   # Classic Matrix digital rain animation in the terminal
