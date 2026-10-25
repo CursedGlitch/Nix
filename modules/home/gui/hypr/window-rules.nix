@@ -16,7 +16,7 @@
 
       # Browsers & Office
       "workspace 1 silent, match:class zen"
-      "opacity 0.85 override 0.85 override, match:class code"
+      "opacity 0.90 override 0.85 override, match:class code"
       "workspace 2 silent, match:class code"
       "opacity 0.85 override 0.85 override, match:class obsidian"
       "opacity 0.85 override 0.85 override, match:class org.pwmt.zathura"
@@ -24,8 +24,8 @@
       "fullscreen on, match:class obsidian"
 
       # Media & Communication
-      "opacity 0.85 override 0.85 override, match:class spotify"
-      "workspace 3 silent, match:class spotify"
+      "opacity 0.85 override 0.85 override, match:class Spotify"
+      "workspace 3 silent, match:class Spotify"
       "opacity 0.85 override 0.85 override, match:class discord"
       "workspace 6 silent, match:class discord"
       "opacity 0.85 override 0.85 override, match:class org.telegram.desktop"
