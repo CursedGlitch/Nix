@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, lib, ... }:
+{ config, pkgs, lib, ... }:
 # ========================================================================================================
 # █▀▄█ ▀█▀ ▓░█      █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀ █ █ █▀█ █▀█ ▀█▀ ▀█▀ █▀█ █▀▄█
 # █  ▓  ▓░ ▄▀▄      ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█ █ ▓ ▓▀▄ █▀▓  ▓░  ▓░ █ ▓ █  ▓
@@ -7,6 +7,9 @@
 {
   # Core           
   nixpkgs.config.allowUnfree = true;
+ 
+  hardware.enableRedistributableFirmware = true;
+  hardware.i2c.enable = true;
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -15,7 +18,7 @@
   }; 
   nix.gc = {
     automatic = true;
-    dates = "weekly";
+    dates = "daily";
     options = "--delete-older-than 3d";
   };
 
@@ -27,22 +30,22 @@
   users.users.crow = {
     isNormalUser = true;
     description = "CursedGlitch";
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" "storage" "docker" "wireshark" "lp" ];
+    extraGroups = [ "wheel" "video" "audio" "storage" "docker" "wireshark" "lp" "i2c" "gamemode" ];
     shell = pkgs.fish;
   };
+ 
+  console.useXkbConfig = true;
 
   # Session Variables
-  environment.variables = {
+  environment.sessionVariables = {
     MOZ_ENABLE_WAYLAND = "1";
     MOZ_DBUS_REMOTE = "1";
   };
 
   # System OOMD
-  systemd.oomd = {
-    enable = true;
-    enableRootSlice = true;
-    enableUserSlices = true;
-  };
+  systemd.oomd.enable = true;
+
+  security.pam.services.hyprlock = {};
 
   # System Misc
   system.stateVersion = "26.05";
@@ -65,7 +68,6 @@
     # Programs 
     ./cisco.nix
     ./eden.nix
-    ./hermes.nix
 
     # Home-Manager                     
     ../../modules/system/nvidia.nix
