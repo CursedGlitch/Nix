@@ -1,46 +1,49 @@
 { config, pkgs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█      █▀▀ █▀▀ █▀█ █ █ ▀█▀ █▀▀ █▀▀ █▀▀      █▀▀ █▀▀ █▀▀ █ █ █▀█ ▀█▀ ▀█▀ ▓ ▓
 # █  ▓  ▓░ ▄▀▄      ▀▀▓ ▓▀  ▓▀▄ █ ▓  ▓░ ▓░  ▓▀  ▀▀▓      ▀▀▓ ▓▀  ▓░  █ ▓ ▓▀▄  ▓░  ▓░ ▀█▀
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀      ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀ 
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # Network
-  networking.hostName = "crow";  
-  networking.networkmanager = {
-    enable = true;
-    wifi.backend = "iwd";
-  };
-
+  # ── Network ──  
+  networking.networkmanager.enable = false;
   networking.wireless.iwd = {
     enable = true;
     settings = {
       General = {
-        EnableNetworkConfiguration = false;  
+        EnableNetworkConfiguration = true;  
       };
     };
   };
 
-  #Firewall
+  # ── Firewall ──
   networking.firewall = {
     enable = true;
     allowPing = true;
+    checkReversePath = "loose";
   };
 
-  # Docker & Postgre
+  # ── Docker ── 
   virtualisation.docker = {
     enable = true;
     autoPrune = {
       enable = true;
-      flags = [ "--all" "--force" ];   
+      flags = [ "--filter" "until=24h" ];   
     };
   };
+
+  # ── Postgre ──
   services.postgresql = {
     enable = true;
     package = pkgs.postgresql_17;
+    ensureDatabases = [ "crow" ];
+    ensureUsers = [{
+      name = "crow";
+      ensureDBOwnership = true;
+    }];
   };
 
-  # Printer
+  # ── Printer ──
   services.printing.enable = true;
   services.avahi = {
     enable = true;
@@ -51,23 +54,27 @@
   services.udisks2.enable = true;
   services.tumbler.enable = true;
 
-  # SSD
+  # ── SSD ──
   services.fstrim.enable = true;
-  services.fwupd.enable = true; 
+  services.fwupd.enable = true;
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "weekly";
+    fileSystems = [ "/" ];
+  };
  
-  # Authentication & Keyrings 
+  # ── Authentication & Keyrings ── 
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 
-  # FUSE Support
+  # ── FUSE Support ──
   programs.fuse.userAllowOther = true;
 
-  # Desktop Portals (XDG)
+  # ── Desktop Portals (XDG) ──
   xdg.portal = {
     enable = true;
     extraPortals = [
       pkgs.xdg-desktop-portal-gtk
-      pkgs.xdg-desktop-portal-hyprland
     ];
     config = {
       common.default = [ "gtk" ];
