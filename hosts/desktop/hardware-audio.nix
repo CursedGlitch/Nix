@@ -17,6 +17,7 @@
     pulse.enable = true;        # PulseAudio emulation layer
     jack.enable = true;         # JACK audio server emulation
 
+  # ── Low-latency Audio Settings ──
     extraConfig.pipewire = {
       "99-low-latency" = {
         "context.properties" = {
