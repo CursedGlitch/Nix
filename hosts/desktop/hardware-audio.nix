@@ -13,9 +13,9 @@
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
+    alsa.support32Bit = true;   # Support 32-bit ALSA applications   
+    pulse.enable = true;        # PulseAudio emulation layer
+    jack.enable = true;         # JACK audio server emulation
 
     extraConfig.pipewire = {
       "99-low-latency" = {
