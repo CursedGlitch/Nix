@@ -1,15 +1,29 @@
-{ config, pkgs, ... }:
-# ========================================================================================================
+{ config, pkgs, inputs, ... }:
+# ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
 # █▀▄█ ▀█▀ ▓░█      █ █ █▀█ █▀█▀█ █▀▀
 # █  ▓  ▓░ ▄▀▄      █▀▓ █ ▓ █   ▓ ▓▀ 
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
+  # ── User ──
+  home.username = "crow";
+  home.homeDirectory = "/home/crow";
   home.stateVersion = "26.05";
 
-  # ==========================
-  # IMPORTS
-  # ==========================
+  # ── Hyprland ──
+  wayland.windowManager.hyprland = {
+    enable = true;
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+  };
+  services.hyprpolkitagent.enable = true;
+
+  # ── Session Variables ──
+  home.sessionVariables = {
+    MOZ_ENABLE_WAYLAND = "1";
+    MOZ_DBUS_REMOTE = "1";
+  };
+
+  # ── Modules ──
   imports = [
     ../../modules/home/cli
     ../../modules/home/dev
