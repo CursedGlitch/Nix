@@ -1,72 +1,62 @@
 { config, pkgs, lib, ... }:
-# ========================================================================================================
-# █ █ █▀█ █▀█▀█ █▀▀ █▀█▀█ █▀█ █▀▄█ █▀█ █▀▀ █▀▀ █▀█
-# █▀▓ █ ▓ █   ▓ ▓▀  █   ▓ █▀▓ █  ▓ █▀▓ ▓░█ ▓▀  ▓▀▄
-# ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀ ▀   ▀ ▀ ▀ ▀  ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀
-# ========================================================================================================
+# ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
+# █ █ █▀█ █▀█▀█ █▀▀   █▀█▀█ █▀█ █▀▄█ █▀█ █▀▀ █▀▀ █▀█
+# █▀▓ █ ▓ █   ▓ ▓▀    █   ▓ █▀▓ █  ▓ █▀▓ ▓░█ ▓▀  ▓▀▄
+# ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀   ▀   ▀ ▀ ▀ ▀  ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # State version
-  home.stateVersion = "26.05";
-  # Enable Home Manager 
+  # ── Home Manager ──
   programs.home-manager.enable = true;
 
-  # Enviroment Variables
+  # ── Environment Variables ──
   home.sessionVariables = {
     TERM = "xterm-kitty";     # Default terminal emulator variable
-  };
-
-  # Cursor Config
-  home.pointerCursor = {
-    name = "catppuccin-mocha-dark-cursors";
-    package = pkgs.catppuccin-cursors.mochaDark;
-    size = 28;
-    gtk.enable = true;
-    x11.enable = true;
-    enable = true;
+    QT_QPA_PLATFORM = "xcb";
   };
   
-  # XDG User Directories
+  # ── XDG User Directories ──
   xdg.userDirs = {
     enable = true;
     createDirectories = true; 
   };
 
-  # System Packages
+  # ── User Packages ──
   home.packages = with pkgs; [
 
    # Audio, Network & Bluetooth GUIs
-    calcurse               # Calendar and scheduling application 
-    bluetui                # Terminal-based Bluetooth manager 
+    calcurse               # Calendar and scheduling application in text mode
+    bluetui                # Terminal-based Bluetooth manager UI
     impala                 # Terminal UI for managing Wi-Fi networks
     networkmanagerapplet   # System tray for managing network connections 
-    pavucontrol            # PulseAudio/PipeWire volume control
-    
+    pavucontrol            # PulseAudio/PipeWire volume control    
     # Icons
-    tela-circle-icon-theme   # Colorful circular icon theme
-
+    papirus-icon-theme     # Colorful circular icon theme
     # Communication & Messaging
     discord
     signal-desktop
     telegram-desktop
     zoom-us
-
     # Media & Streaming
-    ani-cli     # Interface to browse and stream anime content
-    ffmpeg      # Record, Convert & stream audio and video
-    mpv         # Media player
-    playerctl   # Controller for media players 
+    ani-cli                # Interface to browse and stream anime content
+    ffmpeg                 # Record, Convert & stream audio and video 
+    mpv                    # Media player
+    playerctl              # Controller for media players supporting MPRIS
     spotify
-
     # Productivity & Office
     obsidian
     onlyoffice-desktopeditors
     qview
-
+    # Security & Applications
+    cryptomator 
+    proton-vpn
+    veracrypt
     # System Maintenance & Downloads
-    dua           # Disk usage analyzer
-    bleachbit     # System cleaner to free disk space and privacy manager
-    localsend     # File sharing
-    qbittorrent   # Feature-rich BitTorrent client
+    dua                    # Disk usage analyzer
+    bleachbit              # System cleaner to free disk space and privacy manager
+    localsend              # File sharing
+    lsof                   # list open files
+    proton-vpn
+    qbittorrent            # Feature-rich BitTorrent client
     usbtree
     yt-dlp
   ];
