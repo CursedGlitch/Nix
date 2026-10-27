@@ -70,7 +70,7 @@
     nixosConfigurations = {
 
 # ── PC ──────────────────────────────────────────────────────────────────
-      # Main desktop system configuration
+      # Main system configuration
       crow = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
@@ -92,7 +92,7 @@
         ];
       };
  # ── Laptop ───────────────────────────────────────────────────────────
-      # Main desktop system configuration
+      # Main system configuration
       crowy = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
@@ -112,9 +112,11 @@
         ];
       };
 # ── Server ────────────────────────────────────────────────────────────
+      # Main system configuration
       # server = inputs.nixpkgs.lib.nixosSystem {
       #   specialArgs = { inherit inputs; };
       #   modules = [
+      # Path to the specific host's system
       #     ./hosts/homelab/configuration.nix
       #   ];
       # };
