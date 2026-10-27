@@ -1,18 +1,18 @@
 { config, pkgs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█      █   █▀█ █▀▀ █▀█ █   █▀▀      █▀▀ █▀█ █▀▄█ ▀█▀ █▀▀
 # █  ▓  ▓░ ▄▀▄      ▓░  █ ▓ ▓░  █▀▓ ▓░  ▓▀       ▓▀  █ ▓ █  ▓  ▓░ ▀▀▓
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀      ▀   ▀▀▀ ▀  ▀  ▀  ▀▀▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # Set the system timezone
+  # ── Timezone ──
   time.timeZone = "America/Caracas";
   time.hardwareClockInLocalTime = false;
-  # Clock synchronization
-  services.timesyncd.enable = true;
+  
 
-  # System locale
+  # ── System locale ──
   i18n.defaultLocale = "en_US.UTF-8";
+
   i18n.extraLocaleSettings = {
     LC_ADDRESS        = "es_VE.UTF-8";
     LC_IDENTIFICATION = "es_VE.UTF-8";
@@ -25,14 +25,14 @@
     LC_TIME           = "es_VE.UTF-8";
   };
 
-  # Keyboard 
+  # ── Keyboard ──
   services.xserver.xkb = {
     layout = "us";
     variant = "intl";
     model = "pc105";
   };
  
-  # Fonts
+  # ── Fonts ──
   fonts.packages = with pkgs; [
     nerd-fonts.hack
     nerd-fonts.jetbrains-mono
