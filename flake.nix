@@ -73,7 +73,6 @@
   # Outputs
   outputs = inputs: {
     nixosConfigurations = {
-
 # ── PC ──────────────────────────────────────────────────────────────────
       # Main system configuration
       crow = inputs.nixpkgs.lib.nixosSystem {
