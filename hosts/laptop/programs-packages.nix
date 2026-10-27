@@ -5,13 +5,28 @@
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀ ▀▀▀      ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀
 # ========================================================================================================
 {
-  programs.fish.enable = true;        # Fish shell as an interactive shell option
-  programs.hyprland.enable = true;    # Hyprland Wayland compositor/window manager
-  programs.dconf.enable = true;       # dconf configuration database system 
-  programs.wireshark.enable = true;   # Wireshark network packet analyzer with proper permissions
-  programs.gamemode.enable = true;    # GameMode to optimize OS performance for gaming
+  programs = {
+    dconf.enable = true;       # dconf configuration database system 
+    fish.enable = true;        # Fish shell as an interactive shell option
+    gamemode.enable = true;    # Optimize OS performance for gaming
+    nix-ld.enable = true;      # Run uncompiled dynamic binaries
+    wireshark.enable = true;   # Network Packet analyzer with proper permissions
 
-  # Packages
+  # ── Hyprland ──
+    hyprland = {
+      enable = true;
+      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+    };  
+
+  # ── Gamescope ──
+    gamescope = {
+      enable = true;
+      capSysNice = true;
+    };
+  };
+
+  # ── Packages ──
   environment.systemPackages = with pkgs; [
  
     # Hardware Control & System Diagnostics 
@@ -19,21 +34,28 @@
     lm_sensors      # Hardware health monitoring
     pciutils        # PCI bus configuration inspection
     usbutils        # USB device inspection
-
     # Archiving & Compression  
-    p7zip   # Extracting ZIP archives
-    unzip   # Creating ZIP archives
-    zip     # Handling 7z and other high-compression archives
-    
-    # Network & Web Tools 
-    curl   # Command line tool for transferring data with URLs
-    wget   # Non-interactive network downloader for files
-    
-    # Security & Applications 
-    proton-vpn
-    veracrypt
-    
+    p7zip           # Extracting ZIP archives
+    unar            # Extract almost any archive format
+    unrar           # Extract RAR archives
+    unzip           # Creating ZIP archives
+    zip             # Handling 7z and other high-compression archives
+    # Downloaders & Network Utilities
+    aria2           # Lightweight multi-protocol download utility with resuming support
+    curl            # Command line tool for transferring data with URLs
+    wget            # Non-interactive network downloader for files
+    # File Transfer & Sync
+    rsync           # Fast, versatile file synchronization tool
+    # Power Management
+    acpi            # Display battery status and info
+    upower          # Detailed power device enumeration
+    tlp             # Advanced power management and battery health
+    # Qt Wayland 
+    qt6.qtwayland
+    qt5.qtwayland    
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.hyprfm.packages.${pkgs.system}.default
   ];
 }
