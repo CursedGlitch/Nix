@@ -5,59 +5,62 @@
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀  ▀  ▀▀▀ ▀▀▀ ▀  ▀
 # ========================================================================================================
 {
-  # Core           
+  # ── Core ──            
   nixpkgs.config.allowUnfree = true;
+  hardware.enableRedistributableFirmware = true;
+  hardware.i2c.enable = true;  
+  # ── Flakes & Commands ──
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.auto-optimise-store = true;
+  trusted-users = [ "root" "crowy" ];
+  # ── Garbage Collection ──
   nix.gc = {
     automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
+    dates = "daily";
+    options = "--delete-older-than 3d";
   };
 
-  # BootLoader
+  # ── BootLoader ──
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # User Configuration
+  # ── User Configuration ──
   users.users.crow = {
     isNormalUser = true;
     description = "CursedGlitch";
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" "storage" "docker" "wireshark" "lp" ];
+    extraGroups = [ "wheel" "video" "audio" "storage" "docker" "wireshark" "lp" "i2c" "gamemode" ];
     shell = pkgs.fish;
-    packages = with pkgs; [ ];
   };
 
-  # System OOMD
-  systemd.oomd = {
-    enable = true;
-    enableRootSlice = true;
-    enableUserSlices = true;
-  };
+  # ── Console Configuration ──
+  console.useXkbConfig = true;
 
-  # Kernel Memory
-  boot.kernel.sysctl."vm.swappiness" = 100;
+  # ── Network ──
+  networking.hostName = "crowy";
 
-  # System Misc
+  # ── System OOMD ──
+  systemd.oomd.enable = true;
+
+  # ── Security ──
+  security.pam.services.hyprlock = {};
+
+  # ── System Misc ──
   system.stateVersion = "26.05";
 
-  # ==========================
-  # IMPORTS 
-  # ==========================
+  # ── Imports ──
   imports = [
 
     # Configuration
-    ./disks.nix
     ./hardware-configuration.nix
     ./hardware-audio.nix
+    ./hardware-bluetooth.nix
+    ./hardware-power.nix
     ./locale-fonts.nix
     ./programs-packages.nix
     ./services-security.nix
-
     # Programs 
-    ./hermes.nix
     ./cisco.nix
-
+    ./eden.nix
     # Home-Manager                     
     ../../modules/system/intel.nix
     ../../modules/system/sddm.nix
