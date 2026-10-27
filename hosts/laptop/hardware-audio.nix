@@ -1,39 +1,16 @@
-{ config, pkgs, ... }:
-# ========================================================================================================
+{ pkgs, ... }:
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█      █ █ █▀█ █▀█ █▀▄ █   █ █▀█ █▀█ █▀▀      █▀█ █ █ █▀▄ ▀█▀ █▀█
 # █  ▓  ▓░ ▄▀▄      █▀▓ █▀▓ ▓▀▄ █ ▓ █ █ ▓ █▀▓ ▓▀▄ ▓▀       █▀▓ █ ▓ █ ▓  ▓░ █ ▓
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀ ▀ ▀ ▀ ▀ ▀ ▀▀  ▀▀▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀      ▀ ▀ ▀▀▀ ▀▀  ▀▀▀ ▀▀▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # Configure compressed RAM swap (ZRAM)
-  zramSwap = {
-    enable = true;
-    memoryPercent = 50;
-    algorithm = "zstd";
-  }; 
-
-  # Power management
-  services.power-profiles-daemon.enable = false;
-
-  # TLP
-  services.tlp = {
-    enable = true;
-    settings = {
-      CPU_SCALING_GOVERNOR_ON_AC = "performance";
-      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
-      PLATFORM_PROFILE_ON_AC = "performance";
-    };
-  };
-
-  # Bluetooth
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
- 
-  # Audio
-  # Disable PulseAudio
-  services.pulseaudio.enable = false; 
-  # Realtime Kit for low-latency audio scheduling  
+  # ── Audio ──
+  services.pulseaudio.enable = false;
+  # Realtime Kit for low-latency audio scheduling 
   security.rtkit.enable = true;
+ 
+  # ── Pipeware ──
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -41,16 +18,26 @@
     pulse.enable = true;        # PulseAudio emulation layer
     jack.enable = true;         # JACK audio server emulation
     
-    # Low-latency Audio Settings
+  # ── Low-latency Audio Settings ──
     extraConfig.pipewire = {
       "99-low-latency" = {
         "context.properties" = {
           "default.clock.rate" = 48000;
-          "default.clock.quantum" = 32;
-          "default.clock.min-quantum" = 32;
-          "default.clock.max-quantum" = 512;
+          "default.clock.quantum" = 256;
+          "default.clock.min-quantum" = 64;
+          "default.clock.max-quantum" = 1024;
         };
       };
     };
   };
+
+  # ── Multimedia Codecs ── 
+  environment.systemPackages = with pkgs; [
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-ugly
+    gst_all_1.gst-libav
+  ];
 }
