@@ -1,44 +1,57 @@
 { config, pkgs, inputs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█      █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█ █▀▀      █▀█ █▀█ █▀▀ █ █ █▀█ █▀▀ █▀▀ █▀▀
 # █  ▓  ▓░ ▄▀▄      ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓ ▀▀▓      ▓▀  █▀▓ ▓░  ▓▀▄ █▀▓ ▓░█ ▓▀  ▀▀▓
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀ ▀▀▀      ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  programs.fish.enable = true;        # Fish shell as an interactive shell option
-  programs.hyprland.enable = true;    # Hyprland Wayland compositor/window manager
-  programs.dconf.enable = true;       # dconf configuration database system 
-  programs.wireshark.enable = true;   # Wireshark network packet analyzer with proper permissions
-  programs.gamemode.enable = true;    # GameMode to optimize OS performance for gaming
+  programs = {
+    fish.enable = true;
+    dconf.enable = true;
+    wireshark.enable = true;
+    gamemode.enable = true;
+    nix-ld.enable = true;
 
-  # Packages
+    # ── Hyprland ──
+    hyprland = {
+      enable = true;
+      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+    };        
+    
+    # ── Gamescope ──
+    gamescope = {
+      enable = true;
+      capSysNice = true;
+    };
+  };
+
+  # ── Packages ──
   environment.systemPackages = with pkgs; [
  
     # Hardware Control & System Diagnostics 
-    brightnessctl   # Control device screen brightness
-    lm_sensors      # Hardware health monitoring
-    pciutils        # PCI bus configuration inspection
-    usbutils        # USB device inspection
-
+    ddcutil      # Control device screen brightness
+    lm_sensors   # Hardware health monitoring
+    pciutils     # PCI bus configuration inspection
+    usbutils     # USB device inspection
     # Archiving & Compression  
-    p7zip       # Extracting ZIP archives
-    p7zip-rar   # Extracting RAR archives
-    unzip       # Creating ZIP archives
-    zip         # Handling 7z and other high-compression archives
-    
-    # Network & Web Tools 
-    curl   # Command line tool for transferring data with URLs
-    wget   # Non-interactive network downloader for files
-    
-    # Security & Applications 
-    proton-vpn
-    veracrypt
-
+    p7zip        # Handles 7z and other high-compression formats
+    unar         # Extract almost any archive format
+    unrar        # Extract RAR archives
+    unzip        # Extract ZIP archives
+    zip          # Create ZIP archives
+    # Downloaders & Network Utilities
+    aria2        # Lightweight multi-protocol download utility with resuming support
+    curl         # Command line tool for transferring data with URLs
+    wget         # Non-interactive network downloader for files
+    # File Transfer & Sync
+    rsync        # Fast, versatile file synchronization tool
     # Qt Wayland 
     qt6.qtwayland
     qt5.qtwayland
-    
+    # ── Flakes inputs ──    
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
