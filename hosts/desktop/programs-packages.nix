@@ -49,7 +49,7 @@
     # Qt Wayland 
     qt6.qtwayland
     qt5.qtwayland
-    # ── Flakes inputs ──    
+    # Flakes inputs   
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
