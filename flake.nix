@@ -63,6 +63,11 @@
       url = "github:AprilNEA/OpenLogi?dir=packaging";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # HyprFM
+    hyprfm = {
+      url = "github:soyeb-jim285/hyprfm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # Outputs
