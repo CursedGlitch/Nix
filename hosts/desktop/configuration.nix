@@ -8,7 +8,7 @@
   # ── Core ──           
   nixpkgs.config.allowUnfree = true;
   hardware.enableRedistributableFirmware = true;
-  hardware.i2c.enable = true;                       
+  hardware.i2c.enable = true;  
   # ── Flakes & Commands ──
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -36,12 +36,9 @@
 
   # ── Console Configuration ──
   console.useXkbConfig = true;
-
-  # ── Session Variables ──
-  environment.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = "1";
-    MOZ_DBUS_REMOTE = "1";
-  };
+ 
+  # ── Network ──
+  networking.hostName = "crow";
 
   # ── System OOMD ──
   systemd.oomd.enable = true;
@@ -52,7 +49,7 @@
   # ── System Misc ──
   system.stateVersion = "26.05";
 
-# ── Imports ──
+  # ── Imports ──
   imports = [
 
     # Configuration
@@ -70,5 +67,6 @@
     # Home-Manager                     
     ../../modules/system/nvidia.nix
     ../../modules/system/sddm.nix
+    ../../modules/home/gaming/steam.nix
   ];
 }
