@@ -53,5 +53,6 @@
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.hyprfm.packages.${pkgs.system}.default
   ];
 }
