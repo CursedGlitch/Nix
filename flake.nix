@@ -6,17 +6,17 @@
 {
   description = "Cursed OS — NixOS Flakes";
 
-  # Nix Config
+  # ── Nix Config ──
   nixConfig = {
     extra-experimental-features = [ "nix-command" "flakes" ];
     extra-substituters = [ "https://cache.nixos.org" ];
     extra-trusted-public-keys = [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ];
   };
 
-  # Inputs
+  # ── External dependencies and packages ──
   inputs = {
 
-    # Nix
+    # Nixpkgs
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Home-Manager
     home-manager = {
