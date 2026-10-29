@@ -32,7 +32,7 @@
       alias update="sudo nixos-rebuild switch --flake"
       alias check="nix flake check"
       alias boot="sudo nixos-rebuild boot --flake"
-      alias test="sudo nixos-rebuild test --flake"
+      alias try="sudo nixos-rebuild test --flake"
       alias f-update="nix flake update"
       alias clean="sudo nix-collect-garbage -d"
       alias gc-optimize="nix-store --optimize"
