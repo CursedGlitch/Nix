@@ -1,11 +1,11 @@
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # ▀█▀ █ █ █▀▀ █▀█▀█ █▀▀      ▓ ▓ █▀█ ▀▀█ ▀█▀
 #  ▓░ █▀▓ ▓▀  █   ▓ ▓▀       ▀█▀ █▀▓ ▓▀▀  ▓░
 #  ▀  ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀       ▀  ▀ ▀ ▀▀▀ ▀▀▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # Manager UI Styling
-  manager = {
+  mgr = {
     cwd = { fg = "#7aa2f7"; };
     synonyms = { fg = "#bb9af7"; };
     marker = { fg = "#9ece6a"; };
@@ -21,12 +21,10 @@
     mode_normal     = { fg = "#1d2021"; bg = "#7aa2f7"; bold = true; };
     mode_select     = { fg = "#1d2021"; bg = "#bb9af7"; bold = true; };
     mode_unset      = { fg = "#1d2021"; bg = "#f7768e"; bold = true; };
-    
     # Text color and bold style for progress bar labels
     progress_label  = { fg = "#c0caf5"; bold = true; };
     progress_normal = { fg = "#7aa2f7"; bg = "#3b4261"; };
     progress_done   = { fg = "#9ece6a"; bg = "#3b4261"; };
-
     # Color for file permission type indicator
     permissions_t   = { fg = "#9ece6a"; };
     permissions_r   = { fg = "#e0af68"; };
@@ -35,7 +33,7 @@
     permissions_s   = { fg = "#565f89"; };
   };
 
-  # Filetype Highlighting      
+  # Filetype Highlighting 
   filetype = {
     rules = [
       { mime = "image/*"; fg = "#bb9af7"; }
