@@ -6,10 +6,10 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.yazi = {
-    enable = true;                                           
-    enableFishIntegration = true;                                          
+    enable = true;                 
+    enableFishIntegration = true;  
 
-   # ── Packages ──
+    # ── Packages ──
     package = pkgs.yazi.override {
       extraPackages = with pkgs; [
         ffmpeg          # Multimedia support for video/audio thumbnails
@@ -20,8 +20,8 @@
       ];
     };
     
-  # ── IMPORTS ──
+    # ── IMPORTS ──
     theme = import ./theme.nix;     
     settings = import ./yazi.nix;  
-  } 
+  };
 }
