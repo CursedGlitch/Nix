@@ -1,29 +1,44 @@
 { config, pkgs, ... }:
-# ========================================================================================================
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▀ ▀█▀ ▀█▀
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      ▓░█  ▓░  ▓░
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀▀▀ ▀▀▀  ▀ 
-# ========================================================================================================
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.git = {
     enable = true;
-    
-  # Core Configuration
+
+    # Core Configuration
     settings = {
       user = {
         name = "CursedGlitch";
         email = "user@example.com";
       };
-
-  # Repository
+      # Repository
       init = {
         defaultBranch = "main";
       };
- 
-  # Pull Configuration
+      # Pull Configuration
       pull = {
         rebase = true;
       };
+
+      # Aliases
+      alias = {
+        s = "status";
+        a = "add";
+        aa = "add .";
+        c = "commit -m";
+        p = "push";
+        pl = "pull";
+        l = "log --oneline --graph --decorate --all";
+      };
     };
+  };
+
+  # ── Delta ── 
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;    
   };
 }
