@@ -10,8 +10,8 @@
 
   # ── Environment Variables ──
   home.sessionVariables = {
-    TERM = "xterm-kitty";     # Default terminal emulator variable
-    QT_QPA_PLATFORM = "xcb";
+    TERM = "xterm-kitty";      # Default terminal emulator variable
+    QT_QPA_PLATFORM = "xcb";   # Set Qt platform to XCB for compatibility
   };
   
   # ── XDG User Directories ──
@@ -24,40 +24,39 @@
   home.packages = with pkgs; [
 
    # Audio, Network & Bluetooth GUIs
-    calcurse               # Calendar and scheduling application in text mode
-    bluetui                # Terminal-based Bluetooth manager UI
-    impala                 # Terminal UI for managing Wi-Fi networks
-    networkmanagerapplet   # System tray for managing network connections 
-    pavucontrol            # PulseAudio/PipeWire volume control    
+    calcurse                    # Calendar and scheduling application             
+    bluetui                     # Bluetooth manager UI
+    impala                      # Terminal UI Wi-Fi networks
+    networkmanagerapplet        # System tray Network connections 
+    pavucontrol                 # PulseAudio/PipeWire volume control    
     # Icons
-    papirus-icon-theme     # Colorful circular icon theme
+    papirus-icon-theme          # Colorful circular icon theme
     # Communication & Messaging
-    discord
-    signal-desktop
-    telegram-desktop
-    zoom-us
+    discord                     # Voice, video, and text communication service
+    signal-desktop              # Encrypted messaging application
+    telegram-desktop            # Telegram Client
+    zoom-us                     # Video conferencing software
     # Media & Streaming
-    ani-cli                # Interface to browse and stream anime content
-    ffmpeg                 # Record, Convert & stream audio and video 
-    mpv                    # Media player
-    playerctl              # Controller for media players supporting MPRIS
-    spotify
+    ani-cli                     # Browse and stream anime content
+    ffmpeg                      # Record, Convert & stream audio and video 
+    mpv                         # Media player
+    playerctl                   # Controller for media players                 
+    spotify                     # Music streaming service
     # Productivity & Office
-    obsidian
-    onlyoffice-desktopeditors
-    qview
+    obsidian                    # Note-taking application
+    onlyoffice-desktopeditors   # Office Suite 
+    qview                       # Image viewer
     # Security & Applications
-    cryptomator 
-    proton-vpn
-    veracrypt
+    cryptomator                 # Client-side cloud file encryption
+    proton-vpn                  # VPN client 
+    veracrypt                   # Disk encryption software
     # System Maintenance & Downloads
-    dua                    # Disk usage analyzer
-    bleachbit              # System cleaner to free disk space and privacy manager
-    localsend              # File sharing
-    lsof                   # list open files
-    proton-vpn
-    qbittorrent            # Feature-rich BitTorrent client
-    usbtree
-    yt-dlp
+    dua                         # Disk usage analyzer
+    bleachbit                   # System cleaner 
+    localsend                   # File sharing
+    lsof                        # list open files
+    qbittorrent                 # BitTorrent client
+    usbtree                     # Display USB device hierarchy tree
+    yt-dlp                      # Command-line media downloader
   ];
 }
