@@ -46,9 +46,15 @@
     wget         # Non-interactive network downloader for files
     # File Transfer & Sync
     rsync        # Fast, versatile file synchronization tool
-    # Qt Wayland 
-    qt6.qtwayland
+    # Mobile Devices, Cameras & Cloud Storage
+    exiftool     # Read EXIF metadata from images
+    gvfs         # Virtual filesystem Support                                                          
+    libmtp       # Library for Media Transfer Protocol
+    rclone       # Mount cloud storage 
+    # Qt Wayland platform plugin 
     qt5.qtwayland
+    qt6.qtwayland
+
     # Flakes inputs   
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
