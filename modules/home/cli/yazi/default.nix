@@ -1,17 +1,15 @@
 { config, pkgs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      ▓ ▓ █▀█ ▀▀█ ▀█▀
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      ▀█▀ █▀▓ ▓▀▀  ▓░
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀       ▀  ▀ ▀ ▀▀▀ ▀▀▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.yazi = {
-    enable = true;                 # Enable Yazi file manager
-    enableFishIntegration = true;  # Enable integration with the Fish shell
+    enable = true;                                           
+    enableFishIntegration = true;                                          
 
-   # ==========================
-   # PACKAGES
-   # ==========================
+   # ── Packages ──
     package = pkgs.yazi.override {
       extraPackages = with pkgs; [
         ffmpeg          # Multimedia support for video/audio thumbnails
@@ -22,10 +20,8 @@
       ];
     };
     
-  # ==========================
-  # IMPORTS
-  # ==========================
-    theme = import ./theme.nix;                                             
-    settings = import ./yazi.nix;                                            
-  };
+  # ── IMPORTS ──
+    theme = import ./theme.nix;     
+    settings = import ./yazi.nix;  
+  } 
 }
