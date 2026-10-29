@@ -17,6 +17,7 @@
     pulse.enable = true;
     jack.enable = true;
 
+  # ── Low-latency Audio Settings ──
     extraConfig.pipewire = {
       "99-low-latency" = {
         "context.properties" = {
