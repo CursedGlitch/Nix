@@ -19,9 +19,10 @@
     python3                                      # Python programming language interpreter
     python3Packages.setuptools                   # Easily build and distribute Python packages
     # ── Systems Programming ──             
+    cargo                                        # Rust package manager
     go                                           # Go programming language compiler and tools
     php                                          # PHP scripting language
-    rustup                                       # Toolchain installer for the Rust programming language
+    rustc                                        # Rust compiler
     # ── Databases & API ──   
     httpie                                       # Command-line HTTP client as a user-friendly curl alternative
     sqlite                                       # C library that provides a lightweight disk-based database
