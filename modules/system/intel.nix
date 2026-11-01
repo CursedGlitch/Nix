@@ -15,7 +15,7 @@
 
     # ── Driver packages ── 
     extraPackages = with pkgs; [
-      intel-media-driver      # VA-API user-mode driver                   
+      intel-media-driver      # VA-API user-mode driver 
       vpl-gpu-rt              # Intel Video Processing 
       libvulkan               # Vulkan support 
       vulkan-loader           # Vulkan ICD loader
