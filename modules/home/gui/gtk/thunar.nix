@@ -5,12 +5,6 @@
 # ▀▀▀  ▀  ▀ ▀       ▀  ▀ ▀ ▀▀▀ ▀  ▀ ▀ ▀ ▀ ▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # Instalar Thunar
-  home.packages = with pkgs; [
-    thunar
-    thunar-volman      
-  ];
-
   gtk.gtk3.extraCss = ''
     window.thunar separator {
         background: transparent;
