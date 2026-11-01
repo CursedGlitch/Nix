@@ -49,7 +49,7 @@
   # ── System Misc ──
   system.stateVersion = "26.05";
 
-  # ── Imports ──
+# ── Imports ──
   imports = [
 
     # Configuration
