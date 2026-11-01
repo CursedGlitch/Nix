@@ -12,20 +12,19 @@
       add_newline = true;
       command_timeout = 200;
 
-      # Define the main multi-line prompt layout structure using modules
+      # ── Define the main multi-line prompt layout structure using modules ──
       format = ''
         [$username]($style) $directory $git_branch$git_status $nodejs $python $rust $golang $c $cpp $java $php $lua $zig $bun
         [$character](bold green) 
       '';
-
-      # User Module Styling & Configuration
+      # ── User Module Styling & Configuration ──
       username = {
         style_user = "bold blue";
         format = "[$user]($style)";
         show_always = true;
       };
 
-      # Current Working Directory Module
+      # ── Current Working Directory Module ──
       directory = {
         style = "cyan";
         format = "[\\[$path\\]]($style)";
@@ -44,14 +43,13 @@
         };
       };
 
-      # Git Branch Module
+      # ── Git Branch Module ──
       git_branch = {
         symbol = " ";
         style = "purple";
         format = "[\\[$symbol$branch\\]]($style) ";
       };
-
-      # Git Repository Status
+      # ── Git Repository Status ──
       git_status = {
         format = "([$all_status$ahead_behind]($style))";
         style = "bright-black";
@@ -67,7 +65,7 @@
         deleted = "[󰆴 $count](red) ";
       };
 
-      # Prompt Character Indicator
+      # ── Prompt Character Indicator ──
       character = {
         success_symbol = "❯";
         error_symbol = "❯";
