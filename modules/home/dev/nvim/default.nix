@@ -1,9 +1,9 @@
 { config, pkgs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▄█ █ █ ▀█▀ █▀█▀█
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      █  ▓ █ ▓  ▓░ █   ▓
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀  ▀ ▀▀  ▀▀▀ ▀   ▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.neovim = {
     enable = true;
@@ -12,8 +12,7 @@
     vimAlias = true;
 
     plugins = with pkgs.vimPlugins; [
-
-      # UI 
+      # ── UI ── 
       tokyonight-nvim
       alpha-nvim
       noice-nvim
@@ -23,16 +22,14 @@
       markdown-preview-nvim
       lualine-nvim
       gitsigns-nvim
-
-      # Navigation & Exploration 
+      # ── Navigation & Exploration ── 
       telescope-nvim
       oil-nvim
       neo-tree-nvim
       flash-nvim
       project-nvim
       aerial-nvim
-
-      # LSP, Completion, and Syntax 
+      # ── LSP, Completion & Syntax ── 
       nvim-lspconfig
       nvim-cmp
       cmp-nvim-lsp
@@ -40,8 +37,7 @@
       lspkind-nvim
       nvim-treesitter.withAllGrammars
       trouble-nvim
-
-      # Editing 
+      # ── Editing ──
       treesj
       tabout-nvim
       modicator-nvim
@@ -58,17 +54,6 @@
       neotest
     ];
   };
-
-  # LSP List
-  home.packages = with pkgs; [
-    pyright                           # Python 
-    jdt-language-server               # Java 
-    ccls                              # C/C++    
-    lua-language-server               # Lua 
-    typescript-language-server        # TS/JS
-    jq                                # JSON
-    nixd                              # Nix
-  ];
 
   xdg.configFile."nvim" = {
     source = ./.;
