@@ -62,7 +62,6 @@ map("n", "<M-r>", function()
         else
             cmd = "javac " .. vim.fn.expand("%:t") .. " && java " .. filename
         end
-
     elseif ft == "cpp" then
         local has_make = vim.fn.filereadable(filepath .. "/Makefile") == 1
         if has_make then
@@ -70,7 +69,6 @@ map("n", "<M-r>", function()
         else
             cmd = "g++ -std=c++17 " .. vim.fn.expand("%:t") .. " -o " .. filename .. " && ./" .. filename
         end
-
     elseif ft == "rust" then
         local has_cargo = vim.fn.filereadable(filepath .. "/Cargo.toml") == 1
         if has_cargo then
@@ -78,10 +76,8 @@ map("n", "<M-r>", function()
         else
             cmd = "rustc " .. vim.fn.expand("%:t") .. " && ./" .. filename
         end
-
     elseif ft == "javascript" then
         cmd = "node " .. vim.fn.expand("%:t")
-
     elseif ft == "python" then
         cmd = "python3 " .. vim.fn.expand("%:t")
     else
@@ -90,3 +86,4 @@ map("n", "<M-r>", function()
     end
 
     vim.cmd("botright split | terminal cd " .. filepath .. " && " .. cmd)
+end, { desc = "Compile and Run Multi-language", noremap = true, silent = true })
