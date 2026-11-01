@@ -12,7 +12,6 @@
   ];
 
   gtk.gtk3.extraCss = ''
-    
     window.thunar separator {
         background: transparent;
         border: none;
