@@ -80,7 +80,6 @@
         symbol = "󱄅 ";
         style = "bold blue";
       };
-
       # Docker 
       docker_context = {
         format = "[$symbol$context]($style) ";
