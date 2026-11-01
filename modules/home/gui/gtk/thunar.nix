@@ -1,11 +1,18 @@
 { pkgs, ... }:
-# ========================================================================================================
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ ▀█▀ █ █      ▀█▀ █ █ █ █ █▀▄█ █▀█ █▀█
 # ▓░█  ▓░ ▓▀▄       ▓░ █▀▓ █ ▓ █  ▓ █▀▓ ▓▀▄
 # ▀▀▀  ▀  ▀ ▀       ▀  ▀ ▀ ▀▀▀ ▀  ▀ ▀ ▀ ▀ ▀
-# ========================================================================================================
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
+  # Instalar Thunar
+  home.packages = with pkgs; [
+    thunar
+    thunar-volman      
+  ];
+
   gtk.gtk3.extraCss = ''
+    
     window.thunar separator {
         background: transparent;
         border: none;
@@ -22,11 +29,16 @@
     
     window.thunar .sidebar {
         border-right: none;
+        background-color: transparent; 
     }
     
     window.thunar statusbar, 
     window.thunar .statusbar {
         border-top: none;
+    }
+
+    window.thunar .standard-view {
+        background-color: transparent;
     }
   '';
 }
