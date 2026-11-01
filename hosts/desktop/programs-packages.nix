@@ -6,13 +6,12 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs = {
-    dconf.enable = true;       # dconf configuration database system 
-    fish.enable = true;        # Fish shell as an interactive shell option
-    gamemode.enable = true;    # Optimize OS performance for gaming
-    nix-ld.enable = true;      # Run uncompiled dynamic binaries
-    wireshark.enable = true;   # Network Packet analyzer with proper permissions 
+    fish.enable = true;        # dconf configuration database system
+    dconf.enable = true;       # Fish shell as an interactive shell option
+    wireshark.enable = true;   # Optimize OS performance for gaming
+    gamemode.enable = true;    # Run uncompiled dynamic binaries
+    nix-ld.enable = true;      # Network Packet analyzer with proper permissions 
 
-    # ── Hyprland ──
     hyprland = {
       enable = true;
       package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
@@ -48,14 +47,14 @@
     rsync        # Fast, versatile file synchronization tool
     # Mobile Devices, Cameras & Cloud Storage
     exiftool     # Read EXIF metadata from images
-    gvfs         # Virtual filesystem Support                                                          
+    gvfs         # Virtual filesystem Support
     libmtp       # Library for Media Transfer Protocol
     rclone       # Mount cloud storage 
     # Qt Wayland platform plugin 
     qt5.qtwayland
     qt6.qtwayland
 
-    # Flakes inputs   
+    # ── Flakes inputs ──    
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
