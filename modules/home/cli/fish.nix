@@ -28,6 +28,9 @@
       alias du="dust"
       alias curl="curlie"
       alias diff="delta"
+      alias unimatrix="unimatrix -c blue"
+      alias clock="clock-rs -t -B"
+      alias stopwatch="clock-rs stopwatch"
       # System 
       alias update="sudo nixos-rebuild switch --flake"
       alias check="nix flake check"
