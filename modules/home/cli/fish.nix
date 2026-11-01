@@ -31,6 +31,7 @@
       alias unimatrix="unimatrix -c blue"
       alias clock="clock-rs -t -B"
       alias stopwatch="clock-rs stopwatch"
+      alias lava="lavat -G"
       # System 
       alias update="sudo nixos-rebuild switch --flake"
       alias check="nix flake check"
