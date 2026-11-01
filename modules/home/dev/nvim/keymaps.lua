@@ -1,39 +1,34 @@
--- ======================================================================================================== 
+-- ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█      █ █ █▀▀ ▓ ▓ █▀█▀█ █▀█ █▀█ █▀▀
 -- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓      ▓▀▄ ▓▀  ▀█▀ █   ▓ █▀▓ ▓▀  ▀▀▓
 -- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀ ▀ ▀▀▀  ▀  ▀   ▀ ▀ ▀ ▀   ▀▀▀
--- ========================================================================================================
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 local map = vim.keymap.set
 
--- Leader key
+-- ── Leader key ──
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-
--- File Saving <leader> + W
+-- ── File Saving <leader> + W ──
 map("n", "<leader>w", ":w<CR>", { desc = "Save file" })
-
--- Fast Quit <leader> + Q
+-- ── Fast Quit <leader> + Q ──
 map("n", "<leader>q", ":q<CR>", { desc = "Quit" })
-
--- Clear Search Highlighting Escape
+-- ── Clear Search Highlighting Escape ──
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
--- Windows Navigation
+-- ── Windows Navigation ──
 map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
 map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
-
--- Telescope
+-- ── Telescope ──
 map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
 map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Live grep (Search text)" })
 map("n", "<leader>fr", "<cmd>Telescope oldfiles<CR>", { desc = "Recent files" })
-
--- Dashboard
+-- ── Dashboard ──
 map("n", "<leader>db", "<cmd>Alpha<CR>", { desc = "Open Dashboard" })
 
--- Bottom Terminal Toggle Alt + \
+-- ── Bottom Terminal Toggle Alt + \ ──
 local function toggle_terminal()
     for _, win in ipairs(vim.api.nvim_list_wins()) do
         local buf = vim.api.nvim_win_get_buf(win)
@@ -48,20 +43,19 @@ end
 map("n", "<M-\\>", toggle_terminal, { desc = "Toggle terminal split", noremap = true, silent = true })
 map("t", "<M-\\>", "<C-\\><C-n><C-w>c", { desc = "Close terminal split", noremap = true, silent = true })
 
--- Intelligent Multi-Language Compile & Run Alt + r
+-- ── Intelligent Multi-Language Compile & Run Alt + r ──
 map("n", "<M-r>", function()
-    vim.cmd("w") 
+    vim.cmd("w")
     local ft = vim.bo.filetype
-    local file = vim.fn.expand("%:p")
     local filename = vim.fn.expand("%:t:r")
     local filepath = vim.fn.expand("%:p:h")
     local cmd = ""
 
     if ft == "java" then
         local has_pom = vim.fn.filereadable(filepath .. "/pom.xml") == 1
-        local has_gradle = vim.fn.filereadable(filepath .. "/build.gradle") == 1 or vim.fn.filereadable(filepath .. "/build.gradle.kts") == 1
-        
-        if has_pom then
+        local has_gradle = vim.fn.filereadable(filepath .. "/build.gradle") == 1 or vim.fn.filereadable(filepath .. "/build.gradle") == 1 or vim.fn.filereadable(filepath .. "/build.gradle.kts") == 1
+
+            if has_pom then
             cmd = "mvn compile exec:java"
         elseif has_gradle then
             cmd = "./gradlew run"
@@ -72,7 +66,7 @@ map("n", "<M-r>", function()
     elseif ft == "cpp" then
         local has_make = vim.fn.filereadable(filepath .. "/Makefile") == 1
         if has_make then
-            cmd = "make && ./main" 
+            cmd = "make && ./main"
         else
             cmd = "g++ -std=c++17 " .. vim.fn.expand("%:t") .. " -o " .. filename .. " && ./" .. filename
         end
@@ -95,6 +89,4 @@ map("n", "<M-r>", function()
         return
     end
 
-    -- Execute everything within the lower split at the correct path
     vim.cmd("botright split | terminal cd " .. filepath .. " && " .. cmd)
-end, { desc = "Compile and Run Multi-language", noremap = true, silent = true })
