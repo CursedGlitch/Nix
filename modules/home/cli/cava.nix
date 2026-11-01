@@ -15,18 +15,18 @@
         sens = 100;
       };
 
-      # Audio Input
+      # ── Audio Input ──
       input = {
         method = "pulse";
         source = "auto";
       };
 
-      # Visualizer UI output para terminal
+      # ── Visualizer UI output para terminal ──
       output = {
         method = "ncurses";
       };
 
-      # Frequency
+      # ── Frequency ──
       smoothing = {
         monstercat = 1;
         integral = 77;
