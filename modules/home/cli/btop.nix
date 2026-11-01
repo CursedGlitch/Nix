@@ -5,7 +5,7 @@
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀▀   ▀  ▀▀▀ ▀  
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # Btop system monitor
+  # ── Btop system monitor ──
   programs.btop = {
     enable = true;
     package = pkgs.btop-cuda;
