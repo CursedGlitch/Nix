@@ -14,7 +14,7 @@
 
       # ── Define the main multi-line prompt layout structure using modules ──
       format = ''
-        [$username]($style) $directory $git_branch$git_status $nodejs $python $rust $golang $c $cpp $java $php $lua $zig $bun
+        [$username]($style) $directory $git_branch$git_status $nodejs $python $rust $golang $c $cpp $java $php $lua $zig $bun $docker_context $nix_shell
         [$character](bold green) 
       '';
       # ── User Module Styling & Configuration ──
@@ -40,6 +40,9 @@
           "Videos" = "󰕧 vids";
           "Desktop" = "󰇄 desk";
           "Code" = "󰲋 code";
+          "Games" = "󰊗 games";
+          "Projects" = "󰏓 proj";
+          ".config" = " config";
         };
       };
 
@@ -69,6 +72,21 @@
       character = {
         success_symbol = "❯";
         error_symbol = "❯";
+      };
+
+      # Nix Shell 
+      nix_shell = {
+        format = "[$symbol$state]($style) ";
+        symbol = "󱄅 ";
+        style = "bold blue";
+      };
+
+      # Docker 
+      docker_context = {
+        format = "[$symbol$context]($style) ";
+        symbol = "󰡨 ";
+        style = "blue";
+        only_with_files = true; 
       };
     };
   };
