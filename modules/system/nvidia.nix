@@ -14,7 +14,7 @@
     enable32Bit = true; 
     extraPackages = with pkgs; [ 
       nvidia-vaapi-driver 
-      opencl-nvidia
+      config.boot.kernelPackages.nvidiaPackages.latest
     ];
   };
 
