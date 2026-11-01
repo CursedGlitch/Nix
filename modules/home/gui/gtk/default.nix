@@ -1,48 +1,59 @@
-# ========================================================================================================
+{ pkgs, ... }:
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ ▀█▀ █ █
 # ▓░█  ▓░ ▓▀▄
 # ▀▀▀  ▀  ▀ ▀
-# ========================================================================================================
-{ pkgs, ... }: {
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+{
   gtk = {
-    enable = true;                                   
+    enable = true; 
 
-    # Icon theme configuration
+    # ── Icon theme configuration ──
     iconTheme = {
-      name = "Papirus-Dark"; # Set Papirus-Dark icon theme
-      package = pkgs.papirus-icon-theme; # Specify package for Papirus icons
+      name = "Papirus-Dark";               
+      package = pkgs.papirus-icon-theme;   
     };
-
-    # GTK theme configuration
+    # ── GTK theme configuration ──
     theme = {
-      name = "catppuccin-mocha-blue-standard"; # Set Catppuccin Mocha Blue GTK theme
+      name = "catppuccin-mocha-blue-standard";  
       package = pkgs.catppuccin-gtk.override {
-        accents = [ "blue" ]; # Use blue accent variant
-        variant = "mocha"; # Use mocha color variant
+        accents = [ "blue" ];                    
+        variant = "mocha";                       
       };
     };
 
-    # Extra configuration 
+    # ── Extra configuration ──
     gtk3.extraConfig = {
-      "gtk-application-prefer-dark-theme" = 1; # Force dark theme preference for GTK3 applications
-      "gtk-icon-theme-name" = "Papirus-Dark"; # Enforce Papirus-Dark icon theme in GTK3
+      "gtk-application-prefer-dark-theme" = 1;   
+      "gtk-icon-theme-name" = "Papirus-Dark";    
+      "gtk-theme-name" = "catppuccin-mocha-blue-standard";
     };
-    
-    # Extra configuration 
-    gtk4.extraConfig.gtk-application-prefer-dark-theme = 1; # Force dark theme preference for GTK4          
+    gtk4.extraConfig = {
+      "gtk-application-prefer-dark-theme" = 1;  
+      "gtk-theme-name" = "catppuccin-mocha-blue-standard"; 
+    };
   };
 
-  # Configure low-level desktop 
+  # ── Cursor Config ──
+  home.pointerCursor = {
+    name = "Catppuccin-Mocha-Dark";
+    package = pkgs.catppuccin-cursors.mochaDark;
+    size = 28;
+    gtk.enable = true;
+    x11.enable = true;
+    enable = true;
+  };
+
+  # ── Configure low-level desktop ── 
   dconf.settings = {
     "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark"; # Set system-wide preferred color scheme via dconf
-      icon-theme = "Papirus-Dark"; # Set system-wide icon theme via dconf
+      color-scheme = "prefer-dark";   
+      icon-theme = "Papirus-Dark";    
+      gtk-theme = "catppuccin-mocha-blue-standard";
     };
   };
 
-  # ==========================
-  # IMPORT
-  # ==========================
+  # ── Imports ──
   imports = [
     ./thunar.nix 
   ];
