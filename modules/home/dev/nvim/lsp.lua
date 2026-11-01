@@ -1,22 +1,22 @@
--- ======================================================================================================== 
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█      █   █▀▀ █▀█
 -- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓      ▓░  ▀▀▓ ▓▀ 
 -- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀▀▀ ▀▀▀ ▀  
--- ======================================================================================================== 
- 
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
 local cmp_status, cmp = pcall(require, "cmp")
 local lspkind_status, lspkind = pcall(require, "lspkind")
 
 if not cmp_status then return end
 
--- Initialize base LSP Client
+-- ── Initialize base LSP Client ──
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 local ok_cmp, cmp_lsp = pcall(require, "cmp_nvim_lsp")
 if ok_cmp then
     capabilities = cmp_lsp.default_capabilities()
 end
 
--- Configure nvim-cmp Autocompletion Engine
+-- ── Configure nvim-cmp Autocompletion Engine ──
 cmp.setup({
     snippet = {
         expand = function(args)
@@ -48,7 +48,7 @@ cmp.setup({
     } or nil,
 })
 
--- Exact mapping of commands and binaries for each language
+-- ── Exact mapping of commands and binaries for each language ──
 local servers = {
     pyright = { ft = "python", cmd = { "pyright-langserver", "--stdio" } },
     jdtls = { ft = "java", cmd = { "jdtls" } },
@@ -58,7 +58,7 @@ local servers = {
     ts_ls = { ft = "typescript", cmd = { "typescript-language-server", "--stdio" } },
 }
 
--- Iterate over language servers and set up automatic filetype autocommands
+-- ── Iterate over language servers and set up automatic filetype autocommands ──
 for name, config in pairs(servers) do
     vim.api.nvim_create_autocmd("FileType", {
         pattern = config.ft,
