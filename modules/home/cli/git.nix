@@ -8,13 +8,13 @@
   programs.git = {
     enable = true;
 
-    # Core Configuration
+    # ── Core Configuration ──
     settings = {
       user = {
         name = "CursedGlitch";
         email = "user@example.com";
       };
-      # Repository
+      # Repository 
       init = {
         defaultBranch = "main";
       };
@@ -23,7 +23,7 @@
         rebase = true;
       };
 
-      # Aliases
+      # ── Aliases ──
       alias = {
         s = "status";
         a = "add";
