@@ -1,11 +1,11 @@
 { config, pkgs, lib, ... }:
-# ========================================================================================================
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█      █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀ █ █ █▀█ █▀█ ▀█▀ ▀█▀ █▀█ █▀▄█
 # █  ▓  ▓░ ▄▀▄      ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█ █ ▓ ▓▀▄ █▀▓  ▓░  ▓░ █ ▓ █  ▓
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀  ▀  ▀▀▀ ▀▀▀ ▀  ▀
-# ========================================================================================================
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # ── Core ──            
+  # ── Core ──           
   nixpkgs.config.allowUnfree = true;
   hardware.enableRedistributableFirmware = true;
   hardware.i2c.enable = true;  
@@ -14,7 +14,7 @@
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
     trusted-users = [ "root" "crowy" ];
-  };
+  }; 
   # ── Garbage Collection ──
   nix.gc = {
     automatic = true;
@@ -36,7 +36,7 @@
 
   # ── Console Configuration ──
   console.useXkbConfig = true;
-
+ 
   # ── Network ──
   networking.hostName = "crowy";
 
@@ -49,7 +49,7 @@
   # ── System Misc ──
   system.stateVersion = "26.05";
 
-  # ── Imports ──
+# ── Imports ──
   imports = [
 
     # Configuration
@@ -64,7 +64,7 @@
     ./cisco.nix
     ./eden.nix
     # Home-Manager                     
-    ../../modules/system/intel.nix
+    ../../modules/system/nvidia.nix
     ../../modules/system/sddm.nix
     ../../modules/home/gaming/steam.nix
   ];
