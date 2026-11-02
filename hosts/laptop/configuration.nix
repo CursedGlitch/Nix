@@ -64,7 +64,7 @@
     ./cisco.nix
     ./eden.nix
     # Home-Manager                     
-    ../../modules/system/nvidia.nix
+    ../../modules/system/intel.nix
     ../../modules/system/sddm.nix
     ../../modules/home/gaming/steam.nix
   ];
