@@ -6,8 +6,8 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # ── User ──
-  home.username = "crow";
-  home.homeDirectory = "/home/crow";
+  home.username = "crowy";
+  home.homeDirectory = "/home/crowy";
   home.stateVersion = "26.05";
 
   # ── Hyprland ──
