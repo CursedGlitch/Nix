@@ -24,7 +24,7 @@
   home.packages = with pkgs; [
 
    # Audio, Network & Bluetooth GUIs
-    calcurse                    # Calendar and scheduling application             
+    calcurse                    # Calendar and scheduling application 
     bluetui                     # Bluetooth manager UI
     impala                      # Terminal UI Wi-Fi networks
     networkmanagerapplet        # System tray Network connections 
@@ -40,7 +40,7 @@
     ani-cli                     # Browse and stream anime content
     ffmpeg                      # Record, Convert & stream audio and video 
     mpv                         # Media player
-    playerctl                   # Controller for media players                 
+    playerctl                   # Controller for media players 
     spotify                     # Music streaming service
     # Productivity & Office
     obsidian                    # Note-taking application
