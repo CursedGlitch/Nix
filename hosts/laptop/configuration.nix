@@ -10,9 +10,11 @@
   hardware.enableRedistributableFirmware = true;
   hardware.i2c.enable = true;  
   # ── Flakes & Commands ──
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.settings.auto-optimise-store = true;
-  trusted-users = [ "root" "crowy" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+    trusted-users = [ "root" "crowy" ];
+  };
   # ── Garbage Collection ──
   nix.gc = {
     automatic = true;
