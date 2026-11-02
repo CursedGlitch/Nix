@@ -1,25 +1,24 @@
 { config, pkgs, inputs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█      █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█ █▀▀      █▀█ █▀█ █▀▀ █ █ █▀█ █▀▀ █▀▀ █▀▀
 # █  ▓  ▓░ ▄▀▄      ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓ ▀▀▓      ▓▀  █▀▓ ▓░  ▓▀▄ █▀▓ ▓░█ ▓▀  ▀▀▓
 # ▀  ▀ ▀▀▀ ▀ ▀      ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀ ▀▀▀      ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs = {
-    dconf.enable = true;       # dconf configuration database system 
-    fish.enable = true;        # Fish shell as an interactive shell option
-    gamemode.enable = true;    # Optimize OS performance for gaming
-    nix-ld.enable = true;      # Run uncompiled dynamic binaries
-    wireshark.enable = true;   # Network Packet analyzer with proper permissions
+    fish.enable = true;        # dconf configuration database system
+    dconf.enable = true;       # Fish shell as an interactive shell option
+    wireshark.enable = true;   # Optimize OS performance for gaming
+    gamemode.enable = true;    # Run uncompiled dynamic binaries
+    nix-ld.enable = true;      # Network Packet analyzer with proper permissions 
 
-  # ── Hyprland ──
     hyprland = {
       enable = true;
       package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
       portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-    };  
-
-  # ── Gamescope ──
+    };        
+    
+    # ── Gamescope ──
     gamescope = {
       enable = true;
       capSysNice = true;
