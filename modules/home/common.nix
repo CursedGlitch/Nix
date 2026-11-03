@@ -44,7 +44,6 @@
     spotify                     # Music streaming service
     # Productivity & Office
     obsidian                    # Note-taking application
-    onlyoffice-desktopeditors   # Office Suite 
     qview                       # Image viewer
     # Security & Applications
     cryptomator                 # Client-side cloud file encryption
