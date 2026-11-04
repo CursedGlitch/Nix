@@ -10,6 +10,6 @@
     netscanner   # Network exploration tool and security scanner
     tcpdump      # Powerful command-line packet analyzer / sniffer
     whois        # Client for WHOIS domain registration
-    wireshark
+    wireshark    # Network packet & protocol analyzer graphical tool
   ];
 }
