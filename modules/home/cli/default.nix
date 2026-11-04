@@ -18,6 +18,7 @@
     fd             # alternative to find
     glow           # Markdown renderer                 
     grc            # Generic colorizer for command-line output
+    lazygit        # Simple terminal UI for git commands
     procs          # ps written in Rust
     ripgrep        # Search tool that recursively searches directories
     # System & Clipboard 
@@ -28,7 +29,7 @@
     # Terminal Fun & Visuals
     unimatrix      # Classic Matrix digital rain                       
     lavat          # Lava lamp                                    
-    clock-rs       # Digital clock             
+    clock-rs       # Digital clock          
   ];
 
   # ── Imports ──
