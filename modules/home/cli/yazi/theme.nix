@@ -4,7 +4,7 @@
 #  ▀  ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀       ▀  ▀ ▀ ▀▀▀ ▀▀▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # Manager UI Styling
+  # ── Manager UI Styling ──
   mgr = {
     cwd = { fg = "#7aa2f7"; };
     synonyms = { fg = "#bb9af7"; };
@@ -12,7 +12,7 @@
     selected = { bg = "#283457"; };
   };
 
-  # Status Bar Styling
+  # ── Status Bar Styling ──
   status = {
 
     # Foreground and background colors for the opening status separator
@@ -33,7 +33,7 @@
     permissions_s   = { fg = "#565f89"; };
   };
 
-  # Filetype Highlighting 
+  # ── Filetype Highlighting ── 
   filetype = {
     rules = [
       { mime = "image/*"; fg = "#bb9af7"; }
