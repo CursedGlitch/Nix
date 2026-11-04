@@ -9,7 +9,6 @@
 
     # ── Programs ──
     godot_4
-    github-desktop                                # Graphical client GitHub
     # ── Core Languages ── 
     gcc                                          # GNU Compiler Collection              
     (zulu25.override { enableJavaFX = true; })   # Java Development Kit version 25
@@ -17,7 +16,6 @@
     openjfx
     pnpm                                         # Fast, disk space efficient package manager
     python3                                      # Python programming language interpreter
-    python3Packages.setuptools                   # Easily build and distribute Python packages
     # ── Systems Programming ──             
     cargo                                        # Rust package manager
     go                                           # Go programming language compiler and tools
