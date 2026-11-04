@@ -1,9 +1,9 @@
 { config, pkgs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▄ █ █ █▀▄█ █▀▀ ▀█▀
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      █ ▓ █ ▓ █  ▓ ▀▀▓  ▓░
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀▀  ▀▀▀ ▀  ▀ ▀▀▀  ▀ 
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   services.dunst = {
     enable = true;
@@ -64,23 +64,22 @@
         mouse_right_click = "close_all";
       };
 
-      # Low Urgency Notification
+      # ── Notification ──
+      # Low Urgency
       urgency_low = {
         background = "#1a1b26";
         foreground = "#c0caf5";
         frame_color = "#414868";
         timeout = 5;
       };
-
-      # Normal Urgency Notification
+      # Normal Urgency 
       urgency_normal = {
         background = "#1a1b26";
         foreground = "#c0caf5";
         frame_color = "#7aa2f7"; 
         timeout = 4;
       };
-
-      # Critical Urgency Notification 
+      # Critical Urgency 
       urgency_critical = {
         background = "#1a1b26";
         foreground = "#f7768e";
