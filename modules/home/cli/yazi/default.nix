@@ -20,7 +20,7 @@
       ];
     };
     
-    # ── IMPORTS ──
+    # ── Imports ──
     theme = import ./theme.nix;     
     settings = import ./yazi.nix;  
   };
