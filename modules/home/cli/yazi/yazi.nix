@@ -4,7 +4,7 @@
 # ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀       ▀  ▀ ▀ ▀▀▀ ▀▀▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # Manager Configuration
+  # ── Manager Configuration ──
   manager = {
     show_hidden = true;
     show_symlink = true;
@@ -18,7 +18,7 @@
     linemode = "size";
   };
 
-  # Preview Configuration
+  # ── Preview Configuration ──
   preview = {
     wrap = "yes";
     tab_size = 2;
@@ -29,13 +29,13 @@
     image_quality = 75;
   };
 
-  # Spot / Quick View 
+  # ── Spot / Quick View ── 
   spot = {
     tbl_width = 60;
     image_method = "auto";
   };
 
-  # Openers & Actions
+  # ── Openers & Actions ──
   opener = { 
     edit = [
       { run = "nvim \"$@\""; block = true; desc = "Editar con Neovim"; }
@@ -46,7 +46,7 @@
     ];
   };
 
-  # Open Rules
+  # ── Open Rules ──
   open = {
     rules = [
       { mime = "application/pdf"; use = "open"; }
@@ -59,33 +59,33 @@
     ];
   };
 
-  # Confirmation Dialogs
+  # ── Confirmation Dialogs ──
   confirm = {
     trash = true;
     quit = false;
   };
 
-  # General
+  # ── General ──
   general = {
     update_watch = true;
     cleanup_interval = 24;
   };
 
-  # BACKGROUND Tasks
+  # ── BACKGROUND Tasks ──
   tasks = {
     micro_workers = 10;
     macro_workers = 25;
     bizarre_retry = 3;
   };
 
-  # Which-Key Menu SETTINGS
+  # ── Which-Key Menu ──
   which = {
     sort_by = "none";
     sort_sensitive = false;
     sort_reverse = false;
   };
 
-  # Input Prompt 
+  # ── Input Prompt ── 
   input = {
     cursor_shape = "block";
   };
