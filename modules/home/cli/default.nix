@@ -18,7 +18,6 @@
     fd             # alternative to find
     glow           # Markdown renderer                 
     grc            # Generic colorizer for command-line output
-    lazygit        # Simple terminal UI for git commands
     procs          # ps written in Rust
     ripgrep        # Search tool that recursively searches directories
     # System & Clipboard 
