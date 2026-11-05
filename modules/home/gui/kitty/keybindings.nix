@@ -17,7 +17,7 @@
     map ctrl+minus change_font_size all -2.0
     map ctrl+0 change_font_size all 14.0
     
-    # Window Splits
+    # ── Window Splits ──
     map ctrl+\ launch --location=vsplit --cwd=current
     map ctrl+shift+\ launch --location=hsplit --cwd=current
     map ctrl+shift+x close_window
