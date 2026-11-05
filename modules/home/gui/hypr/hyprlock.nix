@@ -1,9 +1,9 @@
 { config, pkgs, ... }:
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █ █ ▓ ▓ █▀█ █▀█ █   █▀█ █▀▀ █ █
 # █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █ ▓ ▓░  ▓▀▄
 # ▀ ▀  ▀  ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀
-# ========================================================================================================
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.hyprlock = {
     enable = true;
@@ -14,6 +14,7 @@
         disable_loading_bar = true;
       };
 
+      # ── Background Image & Effects ──
       background = {
         monitor = "";
         path = "/home/crow/Pictures/Wallpapers/465688.jpg";
@@ -25,6 +26,7 @@
         vibrancy = 0.2100;
       };
 
+      # ── Password Input Field ──
       input-field = {
         monitor = "";
         size = "280, 55";
@@ -46,7 +48,10 @@
         valign = "center";
       };
 
+      # ── Text Labels (Music) ──
       label = [
+
+        # Time
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(date +'%I:%M %p')\"";
@@ -57,6 +62,7 @@
           halign = "center";
           valign = "center";
         }
+        #Date
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(date +'%A, %d de %B')\"";
@@ -67,6 +73,7 @@
           halign = "center";
           valign = "center";
         }
+        # Spotify Current Song Title
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(playerctl --player=spotify metadata title 2>/dev/null || echo '')\"";
@@ -77,6 +84,7 @@
           halign = "center";
           valign = "center";
         }
+        # Spotify Current Artist
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(playerctl --player=spotify metadata artist 2>/dev/null)\"";
