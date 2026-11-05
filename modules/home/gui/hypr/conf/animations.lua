@@ -4,15 +4,15 @@ hl.config({
     },
 })
 
--- Curvas (Beziers)
+-- ── Curves ──
 hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
 hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
 hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
-hl.curve("fluent",         { type = "bezier", points = { {0.1, 0.9},   {0.2, 1.0}   } }) -- Tu curva nueva
+hl.curve("fluent",         { type = "bezier", points = { {0.1, 0.9},   {0.2, 1.0}   } }) 
 
--- Animaciones
+-- ── Animations ──
 hl.animation({ leaf = "global",        enabled = true, speed = 7,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true, speed = 4,   bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true, speed = 4,   bezier = "fluent" })
@@ -27,7 +27,7 @@ hl.animation({ leaf = "layersOut",     enabled = true, speed = 3,   bezier = "li
 hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 3,   bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 3,   bezier = "almostLinear" })
 
--- Workspaces (Usando slidevert como pediste)
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 4,   bezier = "fluent", style = "slidevert" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 4,   bezier = "fluent", style = "slidevert" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 4,   bezier = "fluent", style = "slidevert" })
+-- ── Workspaces ──
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 7,   bezier = "fluent", style = "slidevert" })
+hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 7,   bezier = "fluent", style = "slidevert" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 7,   bezier = "fluent", style = "slidevert" })
