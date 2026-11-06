@@ -15,13 +15,13 @@
     layout = [
       {
         label = "lock";
-        action = "loginctl lock-session";
+        action = "hyprlock";
         text = "Lock";
         keybind = "l";
       }
       {
         label = "logout";
-        action = "if [ \"$XDG_CURRENT_DESKTOP\" = \"Hyprland\" ]; then hyprctl dispatch exit; fi";
+        action = "loginctl kill-session $XDG_SESSION_ID";
         text = "Logout";
         keybind = "e";
       }
