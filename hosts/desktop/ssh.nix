@@ -22,7 +22,18 @@
 
   # ── SSH Client ──
   programs.ssh = {
-    startAgent = true;                   
+    startAgent = true;
+    # SSH Client Config (Aliases)
+    extraConfig = ''
+
+      Host pc
+          HostName 192.168.0.116
+          User crow
+
+      Host laptop
+          HostName 192.168.0.117
+          User crowy
+    '';
   };
 
   # ── Disable GCR SSH agent ──
