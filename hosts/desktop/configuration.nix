@@ -65,6 +65,7 @@
     ./locale-fonts.nix
     ./programs-packages.nix
     ./services-security.nix
+    ./ssh.nix
     # Programs 
     ./cisco.nix
     ./eden.nix
