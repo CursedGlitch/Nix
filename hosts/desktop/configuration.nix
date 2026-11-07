@@ -32,6 +32,10 @@
     description = "CursedGlitch";
     extraGroups = [ "wheel" "video" "audio" "storage" "docker" "wireshark" "lp" "i2c" "gamemode" ];
     shell = pkgs.fish;
+    # SSH Key
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXF7ywCDpdM9Irnc7HzFhQe2QqbK/bHMrV/RoVuZnKV crowy@laptop"
+    ];
   };
 
   # ── Console Configuration ──
