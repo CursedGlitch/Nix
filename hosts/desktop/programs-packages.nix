@@ -6,11 +6,11 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs = {
-    fish.enable = true;        # dconf configuration database system
-    dconf.enable = true;       # Fish shell as an interactive shell option
-    wireshark.enable = true;   # Optimize OS performance for gaming
-    gamemode.enable = true;    # Run uncompiled dynamic binaries
-    nix-ld.enable = true;      # Network Packet analyzer with proper permissions 
+    fish.enable = true;        # Fish shell as an interactive shell option
+    dconf.enable = true;       # dconf configuration database system
+    wireshark.enable = true;   # Network Packet analyzer with proper permissions
+    gamemode.enable = true;    # Optimize OS performance for gaming
+    nix-ld.enable = true;      # Run uncompiled dynamic binaries
 
     hyprland = {
       enable = true;
