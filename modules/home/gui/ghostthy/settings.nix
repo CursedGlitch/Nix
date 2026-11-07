@@ -1,24 +1,27 @@
-{ config, pkgs, ... }:
-
+{ ... }:
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# █▀▀ █ █ █▀█ █▀▀ ▀█▀ ▀█▀ ▓ ▓      █▀▀ █▀▀ ▀█▀ ▀█▀ ▀█▀ █▀▄█ █▀▀ █▀▀
+# ▓░█ █▀▓ █ ▓ ▀▀▓  ▓░  ▓░ ▀█▀      ▀▀▓ ▓▀   ▓░  ▓░  ▓░ █  ▓ ▓░█ ▀▀▓
+# ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀  ▀   ▀   ▀       ▀▀▀ ▀▀▀  ▀   ▀  ▀▀▀ ▀  ▀ ▀▀▀ ▀▀▀
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.ghostty.settings = {
-    # Visuales y Opacidad
+    # ── Visuals and opacity ──
     background-opacity = 0.85;
     window-padding-x = 12;
     window-padding-y = 12;
     window-decoration = "none";
 
-    # Dimensiones de la ventana
+    # ── Window dimensions ──
     window-width = 1100;
     window-height = 650;
 
-    # Comportamiento del scroll y ratón
+    # ── Scroll and mouse behavior ──
     mouse-scroll-multiplier = 5.0;
 
-    # Notificaciones y UX
+    # ── Notifications and UX ──
     confirm-close-surface = false;
     
-    # Corrección: Ahora espera un string, no un booleano
     copy-on-select = "false"; 
   };
 }
