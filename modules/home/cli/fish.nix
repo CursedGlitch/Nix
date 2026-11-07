@@ -41,6 +41,9 @@
       alias clean="sudo nix-collect-garbage -d"
       alias gc-optimize="nix-store --optimize"
       alias clr="clear"
+      # ── SSH Aliases ──
+      abbr --add ssh-laptop "ssh crowy@192.168.0.117"
+      abbr --add ssh-pc "ssh crow@192.168.0.116"
     '';
   };
 
