@@ -20,6 +20,10 @@
     createDirectories = true; 
   };
 
+  programs.vesktop = {
+    enable = true;
+  }; 
+
   # ── User Packages ──
   home.packages = with pkgs; [
 
