@@ -17,15 +17,20 @@
       PubkeyAuthentication = true;
       X11Forwarding = false;             
       MaxAuthTries = 3;
+      LoginGraceTime = 30;
+      AllowTcpForwarding = false;
+      AllowAgentForwarding = false;
     };
   };
 
   # ── SSH Client ──
   programs.ssh = {
     startAgent = true;
-        # SSH Client Config (Aliases)
+    # SSH Client Config (Aliases)
     extraConfig = ''
-      
+      AddKeysToAgent yes
+      HashKnownHosts yes
+
       Host pc
           HostName 192.168.0.116
           User crow
