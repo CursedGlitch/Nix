@@ -17,6 +17,9 @@
       PubkeyAuthentication = true;
       X11Forwarding = false;             
       MaxAuthTries = 3;
+      LoginGraceTime = 30;
+      AllowTcpForwarding = false;
+      AllowAgentForwarding = false;
     };
   };
 
@@ -25,6 +28,8 @@
     startAgent = true;
     # SSH Client Config (Aliases)
     extraConfig = ''
+      AddKeysToAgent yes
+      HashKnownHosts yes
 
       Host pc
           HostName 192.168.0.116
