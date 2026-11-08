@@ -33,7 +33,7 @@ hl.window_rule({ match = { class = "Spotify" }, opacity = "0.90 override 0.85 ov
 
 -- ── Communication ──
 -- Video
-hl.window_rule({ match = { class = "discord" }, opacity = "0.90 override 0.85 override", workspace = "6 silent" })
+hl.window_rule({ match = { class = "vesktop" }, opacity = "0.90 override 0.85 override", workspace = "6 silent" })
 hl.window_rule({ match = { class = "zoom" }, opacity = "0.90 override 0.85 override", workspace = "6 silent" })
 -- Chat
 hl.window_rule({ match = { class = "org.telegram.desktop" }, opacity = "0.90 override 0.85 override", workspace = "5 silent" })
