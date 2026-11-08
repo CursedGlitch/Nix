@@ -32,6 +32,9 @@
     description = "CursedGlitch";
     extraGroups = [ "wheel" "video" "audio" "storage" "docker" "wireshark" "lp" "i2c" "gamemode" ];
     shell = pkgs.fish;
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHee+6dXm/I8la39mQtsctBX2tkf2cD1pdglqO>
+    ];
   };
 
   # ── Console Configuration ──
@@ -60,6 +63,7 @@
     ./locale-fonts.nix
     ./programs-packages.nix
     ./services-security.nix
+    ./ssh.nix
     # Programs 
     ./cisco.nix
     ./eden.nix
