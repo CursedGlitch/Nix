@@ -40,11 +40,16 @@
     unzip           # Creating ZIP archives
     zip             # Handling 7z and other high-compression archives
     # Downloaders & Network Utilities
-    aria2           # Lightweight multi-protocol download utility with resuming support
+    aria2           # Lightweight multi-protocol download utility with resuming s>
     curl            # Command line tool for transferring data with URLs
     wget            # Non-interactive network downloader for files
     # File Transfer & Sync
     rsync           # Fast, versatile file synchronization tool
+    # Mobile Devices, Cameras & Cloud Storage
+    exiftool        # Read EXIF metadata from images
+    gvfs            # Virtual filesystem Support
+    libmtp          # Library for Media Transfer Protocol
+    rclone          # Mount cloud storage 
     # Power Management
     acpi            # Display battery status and info
     upower          # Detailed power device enumeration
@@ -52,6 +57,7 @@
     # Qt Wayland 
     qt6.qtwayland
     qt5.qtwayland
+
     # Flakes inputs
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
