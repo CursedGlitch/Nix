@@ -59,7 +59,6 @@
     dua                         # Disk usage analyzer
     bleachbit                   # System cleaner 
     localsend                   # File sharing
-    lsof                        # list open files
     qbittorrent                 # BitTorrent client
     usbtree                     # Display USB device hierarchy tree
     yt-dlp                      # Command-line media downloader
