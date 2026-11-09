@@ -42,6 +42,7 @@
     # Downloaders & Network Utilities
     aria2        # Lightweight multi-protocol download utility with resuming support
     curl         # Command line tool for transferring data with URLs
+    lsof         # list open files
     wget         # Non-interactive network downloader for files
     # File Transfer & Sync
     rsync        # Fast, versatile file synchronization tool
