@@ -47,8 +47,10 @@
     playerctl                   # Controller for media players 
     spotify                     # Music streaming service
     # Productivity & Office
+    libreoffice-qt              # Office Document
     obsidian                    # Note-taking application
     qview                       # Image viewer
+    thunderbird                 # Email Client
     # Security & Applications
     cryptomator                 # Client-side cloud file encryption
     proton-vpn                  # VPN client 
