@@ -23,33 +23,39 @@
     };
   };
 
-  # ── SSH Client ──
-  programs.ssh = {
+ # ── SSH Client ──
+ programs.ssh = {
     startAgent = true;
-    # SSH Client Config (Aliases)
     extraConfig = ''
       AddKeysToAgent yes
       HashKnownHosts yes
 
       Host pc
-          HostName 192.168.0.116
+          HostName 100.73.189.42  
           User crow
 
       Host laptop
-          HostName 192.168.0.117
+          HostName 100.x.x.y  
           User crowy
     '';
   };
 
   # ── Disable GCR SSH agent ──
-  services.gnome.gcr-ssh-agent.enable = false; 
+  services.gnome.gcr-ssh-agent.enable = false;
+
+  # ── Tailscale ──
+  services.tailscale.enable = true;
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+  networking.firewall.allowedUDPPorts = [ config.services.tailscale.port ];
+
   # ── Firewall ──
   networking.firewall.allowedTCPPorts = [ 22 ];
 
   # ── Programs ──
   environment.systemPackages = with pkgs; [ 
-    openssh                              # SSH client and server
-    sshfs                                # Mount remote filesystems over SSH
-    mosh                                 # Latency-tolerant remote shell
+    openssh
+    sshfs
+    mosh
+    tailscale  
   ];
 }
