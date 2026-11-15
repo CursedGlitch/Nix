@@ -17,6 +17,9 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 -- ── Browsers ──
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen"))
 
+-- ── Dock ──
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -35 -f '^nwg-dock-hyprland'"))
+
 -- ── Window Management ──
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
