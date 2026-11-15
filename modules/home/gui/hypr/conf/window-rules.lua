@@ -29,7 +29,7 @@ hl.window_rule({ match = { class = "org.pwmt.zathura" }, opacity = "0.90 overrid
 hl.window_rule({ match = { class = "qview" }, fullscreen = true })
 
 -- ── Music ──
-hl.window_rule({ match = { class = "Spotify" }, opacity = "0.90 override 0.85 override", workspace = "3 silent" })
+hl.window_rule({ match = { class = "spotify" }, opacity = "0.90 override 0.85 override", workspace = "3 silent" })
 
 -- ── Communication ──
 -- Video
@@ -84,5 +84,5 @@ hl.window_rule({
     },
     no_focus = true,
 })
--- Blur background when Rofi is open
-hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0 })
+-- ── Blur Rofi ──
+hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.1 })
