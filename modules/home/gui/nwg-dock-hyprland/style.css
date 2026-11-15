@@ -1,0 +1,42 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: sans-serif;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* El fondo del dock */
+#box {
+    background-color: transparent; /* Totalmente transparente */
+    border-radius: 0;
+    padding: 2px; /* Muy poco padding */
+    border: none;
+}
+
+/* Botones de las apps */
+button {
+    background: transparent;
+    border-radius: 8px;
+    padding: 2px;
+    margin: 0 2px;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Indicador de app abierta (lo hago un puntito abajo para que no salga la línea azul rara) */
+#active {
+    border-bottom: 3px solid #89b4fa;
+    border-radius: 8px;
+    margin-bottom: 2px;
+}
