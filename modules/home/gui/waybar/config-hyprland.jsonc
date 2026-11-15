@@ -3,20 +3,16 @@
     "position": "top",
     "height": 42,
     "spacing": 8,
-    "modules-left": [ "group/stats", "group/media", "group/clock-cal" ],
+    "modules-left": [ "group/stats", "group/clock-cal", "custom/spotify", "custom/cava" ],
     "modules-center": [ "hyprland/workspaces" ],
     "modules-right": [ "pulseaudio", "group/connectivity", "tray", "custom/power" ],
     "group/stats": {
         "orientation": "horizontal",
-        "modules": ["cpu", "memory", "disk"]
+        "modules": ["cpu", "temperature", "memory", "disk"]
     },
     "group/connectivity": {
         "orientation": "horizontal",
         "modules": ["custom/net-icon", "network", "bluetooth"]
-    },
-    "group/media": {
-        "orientation": "horizontal",
-        "modules": ["custom/spotify", "custom/cava"]
     },
     "group/clock-cal": {
         "orientation": "horizontal",
@@ -28,11 +24,11 @@
         "on-click": "activate",
         "sort-by-number": true,
         "format-icons": {
-            "1": "",
-            "2": "󰆍",
-            "3": "󰝚",
-            "4": "󰊴",
-            "5": "󱋊",
+            "1": "  ",
+            "2": " 󰆍 ",
+            "3": " 󰝚 ",
+            "4": " 󰊴 ",
+            "5": " 󱋊 ",
             "default": ""
         }
     },
@@ -40,6 +36,15 @@
         "format": " {usage}%", 
         "interval": 2,
         "tooltip": true,
+        "on-click": "kitty --class float-btop -e btop"
+    },
+    "temperature": {
+        "hwmon-name": "k10temp",
+        "input-filename": "temp1_input",
+        "critical-threshold": 80,
+        "format-critical": " {temperatureC}°C",
+        "format": " {temperatureC}°C",
+        "interval": 2,
         "on-click": "kitty --class float-btop -e btop"
     },
     "memory": { 
@@ -50,23 +55,24 @@
     "disk": { 
         "format": " {percentage_used}%", 
         "interval": 30, 
-        "path": "/",
+        "paths": ["/"],
         "on-click": "kitty --class float-btop -e btop"
     },
     "custom/spotify": {
-        "format": " {}",
+        "format": "{}",
         "escape": true,
         "return-type": "json",
-        "exec": "if playerctl -p spotify,mpris status 2>/dev/null | grep -q 'Playing'; then playerctl -p spotify,mpris metadata --format '{\"text\": \"{{ artist }} - {{ title }}\", \"alt\": \"{{ status }}\", \"tooltip\": \"{{ player }} : {{ markup_escape(title) }}\"}'; else echo '{}'; fi",
-        "on-click": "playerctl -p spotify,mpris play-pause",
+        "exec": "if playerctl -p spotify status &>/dev/null; then playerctl -p spotify metadata --format '{\"text\": \" {{ artist }} - {{ title }}\", \"alt\": \"{{ status }}\", \"tooltip\": \"{{ player }} : {{ markup_escape(title) }}\"}'; else echo '{\"text\": \"\", \"class\": \"empty\"}'; fi",
+        "on-click": "playerctl -p spotify play-pause",
         "max-length": 35,
         "interval": 2
     },
     "custom/cava": {
-        "exec": "/home/crow/Nix/modules/home/scripts/cava.sh",
+        "exec": "$HOME/Nix/modules/home/scripts/cava.sh",
         "format": "{}",
-        "return-type": "plain",
-        "restart-interval": 1 
+        "return-type": "json",
+        "hide-empty-text": true,
+        "restart-interval": 1
     },
     "custom/calendar": {
         "format": "  {}",
