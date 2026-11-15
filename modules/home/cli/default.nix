@@ -21,7 +21,9 @@
     procs          # ps written in Rust
     ripgrep        # Search tool that recursively searches directories
     # System & Clipboard 
+    chafa          # Terminal image renderer
     cliphist       # Clipboard history manager    
+    file           # Type/MIME entry
     libnotify      # Library for sending desktop notifications    
     qrencode       # Encode data into QR code images
     wl-clipboard   # Command-line copy/paste utilities            
