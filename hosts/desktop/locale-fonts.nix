@@ -33,6 +33,7 @@
  
   # ── Fonts ──
   fonts.packages = with pkgs; [
+    corefonts
     nerd-fonts.hack
     nerd-fonts.jetbrains-mono
   ];
