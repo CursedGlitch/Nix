@@ -10,9 +10,12 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("sleep 0.5 && if [ -f $HOME/.cache/current_wallpaper ]; then awww img $(cat $HOME/.cache/current_wallpaper); fi")
     -- UI & Notifications
-    hl.exec_cmd("waybar -c /home/crowy/Nix/modules/home/gui/waybar/config-hyprland.jsonc -s /home/crowy/Nix/modules/home/gui/waybar/style.css")
+    hl.exec_cmd("waybar -c /home/crow/Nix/modules/home/gui/waybar/config-hyprland.jsonc -s /home/crow/Nix/modules/home/gui/waybar/style.css")
     hl.exec_cmd("dunst")
     hl.exec_cmd("nm-applet --indicator") 
+
+    -- ── Dock ──
+    hl.exec_cmd("nwg-dock-hyprland -d -hd 0 -i 32 -a center -c 'rofi -show drun' -ico /home/crow/.config/nwg-dock-hyprland/launcher.svg")
 
     -- ── Clipboard ──
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
