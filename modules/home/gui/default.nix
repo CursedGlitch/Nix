@@ -15,9 +15,10 @@
     slurp
     waybar
     wlogout 
+    nwg-dock-hyprland
   ];
 
-  # ── Imports ──
+  # ── Modules ──
   imports = [
 
     # Archive
@@ -27,9 +28,11 @@
     ./gtk
     ./hypr
     ./kitty
+    ./nwg-dock-hyprland
     ./rofi
     ./thunar
     ./waybar
     ./wlogout
     ./zathura
   ];
+}
