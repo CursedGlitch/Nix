@@ -1,8 +1,8 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# █▀▀ █ █ █▀█ █▀▀ █▀▀ █▀▄      █▀█ █▀▀      █▀▀ █   █▀█ █ █ █▀▀ █▀▀
-# ▓░  █ ▓ ▓▀▄ ▀▀▓ ▓▀  █ ▓      █ ▓ ▀▀▓      ▓▀  ▓░  █▀▓ ▓▀▄ ▓▀  ▀▀▓
-# ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀       ▀▀▀ ▀▀▀      ▀   ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀
-# ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# █▀▀ █ █ █▀█ █▀▀ █▀▀ █▀▄    █▀█ █▀▀    █▀▀ █   █▀█ █ █ █▀▀ █▀▀
+# ▓░  █ ▓ ▓▀▄ ▀▀▓ ▓▀  █ ▓    █ ▓ ▀▀▓    ▓▀  ▓░  █▀▓ ▓▀▄ ▓▀  ▀▀▓
+# ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀     ▀▀▀ ▀▀▀    ▀   ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   description = "Cursed OS — NixOS Flakes";
 
@@ -58,11 +58,6 @@
       url = "github:hyprwm/Hyprland";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # OpenLogi
-    openlogi = {
-      url = "github:AprilNEA/OpenLogi?dir=packaging";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # HyprFM
     hyprfm = {
       url = "github:soyeb-jim285/hyprfm";
@@ -83,14 +78,13 @@
           # Hardware profiles
           inputs.nixos-hardware.nixosModules.common-cpu-amd
           inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
-          # OpenLogi
-          inputs.openlogi.nixosModules.default
           # Integrate Home Manager
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.backupFileExtension = "hm-backup";
             home-manager.users.crow = import ./hosts/desktop/home.nix;
           }
         ];
@@ -111,6 +105,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.backupFileExtension = "hm-backup";
             home-manager.users.crowy = import ./hosts/laptop/home.nix;
           }
         ];
