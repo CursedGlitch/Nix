@@ -13,15 +13,13 @@ window {
     margin: 0;
 }
 
-/* El fondo del dock */
 #box {
-    background-color: transparent; /* Totalmente transparente */
+    background-color: transparent; 
     border-radius: 0;
-    padding: 2px; /* Muy poco padding */
+    padding: 2px; 
     border: none;
 }
 
-/* Botones de las apps */
 button {
     background: transparent;
     border-radius: 8px;
@@ -34,7 +32,6 @@ button:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Indicador de app abierta (lo hago un puntito abajo para que no salga la línea azul rara) */
 #active {
     border-bottom: 3px solid #89b4fa;
     border-radius: 8px;
