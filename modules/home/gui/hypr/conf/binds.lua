@@ -54,7 +54,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("$HOME/Nix/modules/home/scripts/wallp
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("pkill -USR1 waybar"))
 -- Screenshots & Clipboard
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd([[
-  if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup sh -c 'win_id=$(hyprctl activewindow -j | jq -r ".address"); if cliphist list | fzf | cliphist decode | wl-copy; then :; fi; hyprctl dispatch closewindow address:$win_id'; fi
+  if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup $HOME/Nix/modules/home/scripts/cliphist-picker.sh; fi
 ]]))
 hl.bind(mainMod .. " + J", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.exec_cmd("grim ~/Imágenes/captura_$(date +'%Y-%m-%d_%H-%M-%S').png"))
