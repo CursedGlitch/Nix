@@ -1,15 +1,15 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▀ █▀█ █▀▀ █▀▀ █ █
-# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      ▓▀  ▓▀▄ ▓▀  ▀▀▓ █▀▓
-# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀
+# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▀ █▀█ █▀▀ █▀▀ █ █
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    ▓▀  ▓▀▄ ▓▀  ▀▀▓ █▀▓
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   home.packages = with pkgs; [
-    fresh-editor   # Modern terminal text editor
+    fresh-editor # Modern Terminal
   ];
 
   home.shellAliases = {
-    fresh = "fresh --config /home/crow/Nix/modules/home/cli/fresh/config.json"; 
+    fresh = "fresh --config ${config.home.homeDirectory}/Nix/modules/home/cli/fresh/config.json";
   };
 }
