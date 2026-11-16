@@ -9,21 +9,29 @@
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
 
-  # ── Pipeware ──
+  # ── PipeWire ──
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
 
-  # ── Low-latency Audio Settings ──
-    extraConfig.pipewire = {
-      "99-low-latency" = {
+    # ── Low-latency Audio Settings ──
+    extraConfig = {
+      # Native PipeWire clients
+      pipewire."99-low-latency" = {
         "context.properties" = {
           "default.clock.rate" = 48000;         # Set default audio sample rate to 48kHz
           "default.clock.quantum" = 256;        # Set default buffer size (quantum)
           "default.clock.min-quantum" = 64;     # Set minimum buffer size
           "default.clock.max-quantum" = 1024;   # Set maximum buffer size
+        };
+      };
+      # PulseAudio clients
+      pipewire-pulse."99-low-latency" = {
+        "pulse.properties" = {
+          "pulse.min.req" = "256/48000";
+          "pulse.min.quantum" = "256/48000";
         };
       };
     };
