@@ -53,8 +53,6 @@
     rclone          # Mount cloud storage 
     # Power Management
     acpi            # Display battery status and info
-    upower          # Detailed power device enumeration
-    tlp             # Advanced power management and battery health
     # Qt Wayland 
     qt6.qtwayland
     qt5.qtwayland
