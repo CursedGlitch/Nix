@@ -12,8 +12,8 @@ hl.window_rule({ match = { class = "kitty" }, opacity = "0.85 override 0.85 over
 -- TUI
 hl.window_rule({ match = { class = "yazi" }, opacity = "0.85 override 0.85 override" }) 
 -- GUI
-hl.window_rule({ match = { class = "hyprfm" }, opacity = "0.95 override 0.90 override" }) 
-hl.window_rule({ match = { class = "thunar" }, opacity = "0.95 override 0.90 override" }) 
+hl.window_rule({ match = { class = "hyprfm" }, opacity = "0.85 override 0.85 override" }) 
+hl.window_rule({ match = { class = "thunar" }, opacity = "0.85 override 0.85 override" }) 
 
 -- ── Browsers ──
 hl.window_rule({ match = { class = "zen" }, workspace = "1 silent" })
@@ -40,7 +40,7 @@ hl.window_rule({ match = { class = "org.telegram.desktop" }, opacity = "0.90 ove
 hl.window_rule({ match = { class = "signal" }, opacity = "0.90 override 0.85 override", workspace = "5 silent" })
 
 -- ── Gaming ──
-hl.window_rule({ match = { class = "steam" }, opacity = "0.85 override 0.85 override", workspace = "4 silent" })
+hl.window_rule({ match = { class = "steam" }, opacity = "0.90 override 0.85 override", workspace = "4 silent" })
 hl.window_rule({ match = { class = "osu!" }, workspace = "4 silent" })
 
 -- ── Downloads ──
