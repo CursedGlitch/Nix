@@ -1,64 +1,98 @@
 {
-  "theme": "terminal",
-  "updates": true,
-  "check_for_updates": true,
-  "font_family": "Hack",
-  "mouse_support": true,
-  "status_bar": true,
-  "encoding": "utf-8",
-  "active_keybinding_map": "default",
-  
-  "lsp": {
-    "python": {
-      "command": "pyright-langserver",
-      "args": ["--stdio"]
-    },
-    "cpp": {
-      "command": "ccls"
-    },
-    "c": {
-      "command": "ccls"
-    },
-    "java": {
-      "command": "jdtls"
-    },
-    "nix": {
-      "command": "nixd"
-    },
-    "lua": {
-      "command": "lua-language-server"
-    },
-    "css": {
-      "command": "vscode-css-language-server",
-      "args": ["--stdio"]
-    },
-    "json": {
-      "command": "vscode-json-language-server",
-      "args": ["--stdio"]
-    },
-    "rust": {
-      "command": "rust-analyzer"
-    }
-  },
+  "version": 3,
+  "theme": "builtin://tokyo-night",
+  "check_for_updates": false,
+  "self_update": false,
 
   "editor": {
-    "tab_size": 4,
-    "insert_spaces": true,
     "line_numbers": true,
     "line_wrap": true,
     "syntax_highlighting": true,
     "auto_indent": true,
+    "auto_close": true,
+    "auto_surround": true,
+    "highlight_current_line": true,
+    "highlight_occurrences": true,
     "enable_inlay_hints": true,
+    "nerd_font_icons": true,
+    "use_terminal_bg": true,
+    "tab_size": 4,
+    "use_tabs": false,
+    "scroll_offset": 3,
+    "cursor_style": "steady_block",
     "auto_save_enabled": true,
     "auto_save_interval_secs": 30,
     "trim_trailing_whitespace_on_save": true,
-    "cursor_style": "steady_block"
+    "ensure_final_newline_on_save": true
   },
+
   "file_explorer": {
-    "show_hidden": false,
-    "git_ignore": true
+    "respect_gitignore": true,
+    "show_hidden": false
   },
+
   "clipboard": {
-    "system_clipboard": true
+    "use_osc52": true,
+    "use_system_clipboard": true
+  },
+
+  "languages": {
+    "nix": { "tab_size": 2 },
+    "json": { "tab_size": 2 },
+    "jsonc": { "tab_size": 2 },
+    "yaml": { "tab_size": 2 },
+    "toml": { "tab_size": 2 },
+    "html": { "tab_size": 2 },
+    "css": { "tab_size": 2 },
+    "javascript": { "tab_size": 2 },
+    "typescript": { "tab_size": 2 },
+    "markdown": { "line_wrap": true }
+  },
+
+  "lsp": {
+    "python": {
+      "command": "pyright-langserver",
+      "args": ["--stdio"],
+      "auto_start": true
+    },
+    "c": {
+      "command": "ccls",
+      "auto_start": true
+    },
+    "cpp": {
+      "command": "ccls",
+      "auto_start": true
+    },
+    "java": {
+      "command": "jdtls",
+      "auto_start": true
+    },
+    "nix": {
+      "command": "nixd",
+      "auto_start": true
+    },
+    "lua": {
+      "command": "lua-language-server",
+      "auto_start": true
+    },
+    "css": {
+      "command": "vscode-css-language-server",
+      "args": ["--stdio"],
+      "auto_start": true
+    },
+    "html": {
+      "command": "vscode-html-language-server",
+      "args": ["--stdio"],
+      "auto_start": true
+    },
+    "json": {
+      "command": "vscode-json-language-server",
+      "args": ["--stdio"],
+      "auto_start": true
+    },
+    "rust": {
+      "command": "rust-analyzer",
+      "auto_start": true
+    }
   }
 }
