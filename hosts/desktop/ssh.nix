@@ -29,7 +29,7 @@
     };
   };
 
-    # ── SSH Client (Aliases) ──
+  # ── SSH Client (Aliases) ──
   programs.ssh = {
     startAgent = true;
     extraConfig = ''
