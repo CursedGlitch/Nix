@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ lib, pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █▀▄█ █ █ ▀█▀ █▀█▀█
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      █  ▓ █ ▓  ▓░ █   ▓
@@ -12,36 +12,42 @@
     vimAlias = true;
 
     plugins = with pkgs.vimPlugins; [
-      # ── UI ── 
+      # ── UI ──
       tokyonight-nvim
       alpha-nvim
+      nvim-web-devicons 
+      nui-nvim 
+      nvim-notify 
       noice-nvim
       dressing-nvim
       indent-blankline-nvim
       nvim-colorizer-lua
-      markdown-preview-nvim
+      render-markdown-nvim 
       lualine-nvim
       gitsigns-nvim
-      # ── Navigation & Exploration ── 
+      # ── Navigation & Exploration ──
       telescope-nvim
+      plenary-nvim 
       oil-nvim
       neo-tree-nvim
       flash-nvim
       project-nvim
       aerial-nvim
-      # ── LSP, Completion & Syntax ── 
+      # ── LSP, Completion & Syntax ──
       nvim-lspconfig
       nvim-cmp
       cmp-nvim-lsp
+      cmp-buffer
+      cmp-path
+      cmp_luasnip
       luasnip
+      friendly-snippets
       lspkind-nvim
       nvim-treesitter.withAllGrammars
       trouble-nvim
       # ── Editing ──
       treesj
-      tabout-nvim
       modicator-nvim
-      tiny-cmdline-nvim
       nvim-hlslens
       conform-nvim
       toggleterm-nvim
@@ -51,12 +57,14 @@
       vim-visual-multi
       grug-far-nvim
       vim-easy-align
-      neotest
     ];
   };
 
   xdg.configFile."nvim" = {
-    source = ./.;
+    source = lib.fileset.toSource {
+      root = ./.;
+      fileset = lib.fileset.fileFilter (file: file.hasExt "lua") ./.;
+    };
     recursive = true;
     force = true;
   };
