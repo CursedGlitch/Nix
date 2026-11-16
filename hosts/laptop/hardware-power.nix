@@ -1,45 +1,67 @@
-{ ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀▄█ ▀█▀ ▓░█    █ █ █▀█ █▀█ █▀▄ █   █ █▀█ █▀█ █▀▀    █▀█ █▀█ █   █ █▀▀ █▀█
-# █  ▓  ▓░ ▄▀▄    █▀▓ █▀▓ ▓▀▄ █ ▓ █ █ ▓ █▀▓ ▓▀▄ ▓▀     ▓▀  █ ▓ █ █ ▓ ▓▀  ▓▀▄
-# ▀  ▀ ▀▀▀ ▀ ▀    ▀ ▀ ▀ ▀ ▀ ▀ ▀▀  ▀▀▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀    ▀   ▀▀▀ ▀▀▀▀▀ ▀▀▀ ▀ ▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+{ config, pkgs, inputs, ... }:
+# ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
+# █▀▄█ ▀█▀ ▓░█    █ █ █▀█ █▀█▀█ █▀▀
+# █  ▓  ▓░ ▄▀▄    █▀▓ █ ▓ █   ▓ ▓▀ 
+# ▀  ▀ ▀▀▀ ▀ ▀    ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # ── Power Management ──
-  services.tlp = {
+  # ── User ──
+  home.username = "crowy";
+  home.homeDirectory = "/home/crowy";
+  home.stateVersion = "26.05";
+
+  # ── Hyprland ──
+  wayland.windowManager.hyprland = {
+    enable = true;
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+  };
+  services.hyprpolkitagent.enable = true;
+
+  # ── Idle ──
+  services.hypridle = {
     enable = true;
     settings = {
-      # AC 
-      CPU_SCALING_GOVERNOR_ON_AC = "powersave";
-      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
-      # Battery 
-      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-      CPU_BOOST_ON_BAT = "0";
-      CPU_HWP_DYN_BOOST_ON_BAT = "0";
-      # PCIe, USB, Audio & WiFi 
-      PCIE_ASPM_ON_BAT = "powersave";
-      RUNTIME_PM_ON_BAT = "auto";
-      USB_AUTOSUSPEND = "1";
-      WIFI_PWR_ON_BAT = "on";
-      SOUND_POWER_SAVE_ON_BAT = "1";
-      SOUND_POWER_SAVE_CONTROLLER = "Y";
-      NMI_WATCHDOG = "0";
+      general = {
+        lock_cmd = "pidof hyprlock || hyprlock";
+        before_sleep_cmd = "pidof hyprlock || hyprlock";
+        after_sleep_cmd = "hyprctl dispatch dpms on";
+        ignore_dbus_inhibit = false;
+      };
+
+      listener = [
+        {
+          timeout = 300;
+          "on-timeout" = "hyprctl dispatch dpms off";
+          "on-resume" = "hyprctl dispatch dpms on";
+        }
+        {
+          timeout = 600;
+          "on-timeout" = "pidof hyprlock || hyprlock";
+        }
+        {
+          timeout = 1200;
+          "on-timeout" = ''
+            [ "$(cat /sys/class/power_supply/ADP1/online)" = "0" ] && systemctl suspend
+          '';
+        }
+      ];
     };
   };
 
-  # ── Thermal ──
-  services.thermald.enable = true;
-
-  # ── Bat / Energy ──
-  services.upower = {
-    enable = true;
-    criticalPowerAction = "PowerOff";
+  # ── Session Variables ──
+  home.sessionVariables = {
+    MOZ_ENABLE_WAYLAND = "1";   # Enable Wayland support for Firefox
+    MOZ_DBUS_REMOTE = "1";      # Enable D-Bus remote for Firefox
   };
 
-  # ── Kernel Memory ──
-  boot.kernel.sysctl."vm.swappiness" = 10;
-
-  # ── Suspend ──
-  boot.kernelParams = [ "mem_sleep_default=deep" ];
+  # ── Modules ──
+  imports = [
+    inputs.sops-nix.homeManagerModules.sops
+    ../../modules/home/cli
+    ../../modules/home/dev
+    ../../modules/home/gaming
+    ../../modules/home/gui
+    ../../modules/home/stream
+    ../../modules/home/common.nix
+  ];
 }
