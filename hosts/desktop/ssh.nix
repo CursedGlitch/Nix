@@ -1,8 +1,8 @@
 { config, pkgs, ... }:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀▄█ ▀█▀ ▓░█    █▀▀ █▀▀ █ █
-# █  ▓  ▓░ ▄▀▄    ▀▀▓ ▀▀▓ █▀▓
-# ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀
+# █▀▄█ ▀█▀ ▓░█      █▀▀ █▀▀ █ █
+# █  ▓  ▓░ ▄▀▄      ▀▀▓ ▀▀▓ █▀▓
+# ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀ ▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   services.openssh = {
@@ -11,20 +11,26 @@
     authorizedKeysInHomedir = true;                
 
     settings = {
-      PermitRootLogin = "no";            
-      PasswordAuthentication = false;    
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PubkeyAuthentication = true;
-      X11Forwarding = false;             
+      X11Forwarding = false;
       MaxAuthTries = 3;
       LoginGraceTime = 30;
       AllowTcpForwarding = false;
       AllowAgentForwarding = false;
+      # Only allow the interactive user to log in
+      AllowUsers = [ "crow" ];
+      MaxSessions = 4;
+      # Drop dead clients 
+      ClientAliveInterval = 300;
+      ClientAliveCountMax = 2;
     };
   };
 
- # ── SSH Client ──
- programs.ssh = {
+    # ── SSH Client (Aliases) ──
+  programs.ssh = {
     startAgent = true;
     extraConfig = ''
       AddKeysToAgent yes
@@ -35,7 +41,7 @@
           User crow
 
       Host laptop
-          HostName 100.x.x.y  
+          HostName 100.72.97.18
           User crowy
     '';
   };
