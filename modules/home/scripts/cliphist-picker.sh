@@ -13,19 +13,16 @@ selected=$(
       --exact \
       --print-query \
       --prompt='Cliphist > ' \
-      --preview="$HOME/Nix/modules/home/scripts/cliphist-preview.sh {1}" \
+      --preview="cliphist-preview {1}" \
       --preview-window='right,60%,border-left,wrap' \
       --bind 'enter:accept-or-print-query'
-)
+) || exit 0
 
-# Cancelado con Esc / Ctrl-C
 [[ -z ${selected:-} ]] && exit 0
 
-# --print-query agrega la búsqueda como primera línea
 query=$(printf '%s\n' "$selected" | sed -n '1p')
 line=$(printf '%s\n' "$selected" | sed -n '2p')
 
-# "clear" + Enter: borrar todo el historial
 if [[ ${query,,} == clear ]]; then
   cliphist wipe
   rm -rf "$dir"
