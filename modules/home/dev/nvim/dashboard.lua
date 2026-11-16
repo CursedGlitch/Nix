@@ -1,32 +1,36 @@
 -- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█      █▀▄ █▀█ █▀▀ █ █ █▀▓ █▀█ █▀█ █▀█ █▀▄
 -- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓      █ ▓ █▀▓ ▀▀▓ █▀▓ ▓▀▄ █ ▓ █▀▓ ▓▀▄ █ ▓
--- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀▀  ▀ ▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀ ▀ ▀ ▀ ▀▀ 
+-- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀▀  ▀ ▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀ ▀ ▀ ▀ ▀▀
 -- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 local status_ok, alpha = pcall(require, "alpha")
 if not status_ok then return end
 
--- ── Load ──
 local dashboard = require("alpha.themes.dashboard")
 
 -- ── Custom ASCII Art ──
 dashboard.section.header.val = {
-    "   ██████╗██████╗  ██████╗ ██╗    ██╗",
-    "  ██╔════╝██╔══██╗██╔═══██╗██║    ██║",
-    "  ██║     ██████╔╝██║   ██║██║ █╗ ██║",
-    "  ██║     ██╔══██╗██║   ██║██║███╗██║",
-    "  ╚██████╗██║  ██║╚██████╔╝╚███╔███╔╝",
-    "   ╚═════╝╚═╝  ╚═╝ ╚═════╝  ╚══╝╚══╝ ",
+  "   ██████╗██████╗  ██████╗ ██╗    ██╗",
+  "  ██╔════╝██╔══██╗██╔═══██╗██║    ██║",
+  "  ██║     ██████╔╝██║   ██║██║ █╗ ██║",
+  "  ██║     ██╔══██╗██║   ██║██║███╗██║",
+  "  ╚██████╗██║  ██║╚██████╔╝╚███╔███╔╝",
+  "   ╚═════╝╚═╝  ╚═╝ ╚═════╝  ╚══╝╚══╝ ",
 }
+
+local nvim_config = vim.fn.expand("~/Nix/modules/home/dev/nvim/init.lua")
 
 -- ── Quick Shortcut Buttons ──
 dashboard.section.buttons.val = {
-    dashboard.button("e", "  New File", ":ene <CR>"),
-    dashboard.button("f", "󰱼  Find File", ":Telescope find_files<CR>"),
-    dashboard.button("r", "  Recent Files", ":Telescope oldfiles<CR>"),
-    dashboard.button("s", "  Configuration", ":e $MYVIMRC<CR>"),
-    dashboard.button("q", "󰗼  Quit", ":qa<CR>"),
+  dashboard.button("e", "  New File", "<cmd>ene<CR>"),
+  dashboard.button("f", "  Find File", "<cmd>Telescope find_files<CR>"),
+  dashboard.button("g", "  Live Grep", "<cmd>Telescope live_grep<CR>"),
+  dashboard.button("r", "  Recent Files", "<cmd>Telescope oldfiles<CR>"),
+  dashboard.button("c", "  Configuration", function()
+    vim.cmd.edit(vim.fn.fnameescape(nvim_config))
+  end),
+  dashboard.button("q", "  Quit", "<cmd>qa<CR>"),
 }
 
 -- ── Footer ──
