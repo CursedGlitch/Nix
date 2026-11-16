@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▀ █▀█ █▀▀ █▀▀ █ █
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    ▓▀  ▓▀▄ ▓▀  ▀▀▓ █▀▓
@@ -6,10 +6,8 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   home.packages = with pkgs; [
-    fresh-editor # Modern Terminal
+    fresh-editor   # # Modern Terminal
   ];
 
-  home.shellAliases = {
-    fresh = "fresh --config ${config.home.homeDirectory}/Nix/modules/home/cli/fresh/config.json";
-  };
+  xdg.configFile."fresh/config.json".source = ./config.json;
 }
