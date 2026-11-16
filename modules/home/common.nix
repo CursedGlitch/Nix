@@ -31,7 +31,6 @@
     calcurse                    # Calendar and scheduling application 
     bluetui                     # Bluetooth manager UI
     impala                      # Terminal UI Wi-Fi networks
-    networkmanagerapplet        # System tray Network connections 
     pavucontrol                 # PulseAudio/PipeWire volume control    
     # Icons
     papirus-icon-theme          # Colorful circular icon theme
