@@ -1,80 +1,118 @@
 -- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█      █   █▀▀ █▀█
--- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓      ▓░  ▀▀▓ ▓▀ 
--- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀▀▀ ▀▀▀ ▀  
+-- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓      ▓░  ▀▀▓ ▓▀
+-- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀▀▀ ▀▀▀ ▀
 -- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-local cmp_status, cmp = pcall(require, "cmp")
-local lspkind_status, lspkind = pcall(require, "lspkind")
-
-if not cmp_status then return end
-
--- ── Initialize base LSP Client ──
+-- ── Client capabilities ──
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 local ok_cmp, cmp_lsp = pcall(require, "cmp_nvim_lsp")
 if ok_cmp then
-    capabilities = cmp_lsp.default_capabilities()
+  capabilities = cmp_lsp.default_capabilities(capabilities)
 end
 
--- ── Configure nvim-cmp Autocompletion Engine ──
-cmp.setup({
-    snippet = {
-        expand = function(args)
-            require("luasnip").lsp_expand(args.body)
-        end,
-    },
-    mapping = cmp.mapping.preset.insert({
-        ["<C-b>"] = cmp.mapping.scroll_docs(-4),
-        ["<C-f>"] = cmp.mapping.scroll_docs(4),
-        ["<C-Space>"] = cmp.mapping.complete(),
-        ["<C-e>"] = cmp.mapping.abort(),
-        ["<CR>"] = cmp.mapping.confirm({ select = true }),
-        ["<Tab>"] = cmp.mapping.select_next_item(),
-        ["<S-Tab>"] = cmp.mapping.select_prev_item(),
-    }),
-    sources = cmp.config.sources({
-        { name = "nvim_lsp" },
-        { name = "luasnip" },
-    }, {
-        { name = "buffer" },
-        { name = "path" },
-    }),
-    formatting = lspkind_status and {
-        format = lspkind.cmp_format({
-            mode = "symbol_text",
-            maxwidth = 50,
-            ellipsis_char = "...",
-        }),
-    } or nil,
+-- ── Diagnostics ──
+vim.diagnostic.config({
+  virtual_text = { spacing = 4, prefix = "●" },
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+  float = { border = "rounded", source = true },
+  jump = { float = true },
 })
 
--- ── Exact mapping of commands and binaries for each language ──
-local servers = {
-    pyright = { ft = "python", cmd = { "pyright-langserver", "--stdio" } },
-    jdtls = { ft = "java", cmd = { "jdtls" } },
-    ccls = { ft = "cpp", cmd = { "ccls" } },
-    rust_analyzer = { ft = "rust", cmd = { "rust-analyzer" } },
-    lua_ls = { ft = "lua", cmd = { "lua-language-server" } },
-    ts_ls = { ft = "typescript", cmd = { "typescript-language-server", "--stdio" } },
-}
+-- ── Global defaults for every server ──
+vim.lsp.config("*", {
+  capabilities = capabilities,
+})
 
--- ── Iterate over language servers and set up automatic filetype autocommands ──
-for name, config in pairs(servers) do
-    vim.api.nvim_create_autocmd("FileType", {
-        pattern = config.ft,
-        callback = function()
-            local current_file = vim.api.nvim_buf_get_name(0)
-            local search_path = current_file ~= "" and current_file or vim.fn.getcwd()
-            local found = vim.fs.find({ ".git", "pom.xml", "Cargo.toml", "package.json", "Makefile" }, { upward = true, path = search_path })[1]
-            local root = found and vim.fs.dirname(found) or vim.fn.getcwd()
+-- ── Per-server settings ──
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      runtime = { version = "LuaJIT" },
+      diagnostics = { globals = { "vim" } },
+      workspace = { checkThirdParty = false },
+      telemetry = { enable = false },
+      hint = { enable = true },
+    },
+  },
+})
 
-            vim.lsp.start({
-                name = name,
-                cmd = config.cmd,
-                root_dir = root,
-                capabilities = capabilities,
-                workspace_folders = { { uri = vim.uri_from_fname(root), name = name } },
-            })
-        end,
-    })
-end
+vim.lsp.config("pyright", {
+  settings = {
+    python = {
+      analysis = {
+        autoSearchPaths = true,
+        useLibraryCodeForTypes = true,
+        diagnosticMode = "openFilesOnly",
+      },
+    },
+  },
+})
+
+vim.lsp.config("nixd", {
+  settings = {
+    nixd = {
+      formatting = { command = { "nixfmt" } },
+    },
+  },
+})
+
+vim.lsp.config("ccls", {
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, { "compile_commands.json", ".ccls", ".git" })
+    on_dir(root or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
+  end,
+})
+
+-- ── Enable servers ──
+vim.lsp.enable({
+  "pyright",       -- Python
+  "ccls",          -- C / C++
+  "jdtls",         -- Java
+  "rust_analyzer", -- Rust
+  "lua_ls",        -- Lua
+  "nixd",          -- Nix
+  "ts_ls",         -- TypeScript / JavaScript
+  "html",          -- HTML
+  "cssls",         -- CSS
+  "jsonls",        -- JSON
+})
+
+-- ── Buffer-local keymaps once a server attaches ──
+local lsp_group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true })
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = lsp_group,
+  callback = function(args)
+    local buf = args.buf
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if not client then
+      return
+    end
+
+    local map = function(mode, lhs, rhs, desc)
+      vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc })
+    end
+
+    map("n", "gd", vim.lsp.buf.definition, "Go to definition")
+    map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
+    map("n", "K", vim.lsp.buf.hover, "Hover documentation")
+    map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
+    map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+    map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
+    map("n", "<leader>D", vim.lsp.buf.type_definition, "Type definition")
+    map("n", "<leader>sh", vim.lsp.buf.signature_help, "Signature help")
+    map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, "Add workspace folder")
+    map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
+    map("n", "<leader>wl", function()
+      print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+    end, "List workspace folders")
+
+    if client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = buf })
+    end
+  end,
+})
