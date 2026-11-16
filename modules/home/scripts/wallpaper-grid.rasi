@@ -25,9 +25,8 @@ window {
     border:           1px;
     border-color:     #4148684d;
     border-radius:    16px;
-
-    width:            950px;
-    height:           750px;
+    width:            991px;
+    height:           684px;
     location:         center;
     anchor:           center;
     enabled:          true;
@@ -35,7 +34,7 @@ window {
 
 /* Main container padding and layout spacing */
 mainbox {
-    padding:          20px;
+    padding:          34px;
     spacing:          15px;
     children:         [ inputbar, listview ];
 }
@@ -60,6 +59,7 @@ listview {
     lines:            3;
     cycle:            true;
     dynamic:          false;
+    fixed-columns:    true;
     layout:           vertical;
     spacing:          15px;
 }
@@ -68,6 +68,8 @@ listview {
 element {
     orientation:      vertical;
     padding:          5px;
+    border:           2px;
+    border-color:     transparent;
     border-radius:    10px;
     background-color: #1a1b2633;
     cursor:           pointer;
@@ -77,13 +79,12 @@ element {
 /* Highlight style */
 element selected.normal {
     background-color: @selected;
-    border:           2px;
     border-color:     @active;
 }
 
 /* Image preview icon sizing and alignment */
 element-icon {
-    size:             200px;
+    size:             160px;
     cursor:           inherit;
     horizontal-align: 0.5;
     vertical-align:   0.5;
