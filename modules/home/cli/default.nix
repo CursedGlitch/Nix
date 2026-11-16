@@ -20,7 +20,7 @@
     grc            # Generic colorizer for command-line output
     procs          # ps written in Rust
     ripgrep        # Search tool that recursively searches directories
-    jq
+    yq
     # System & Clipboard 
     chafa          # Terminal image renderer
     cliphist       # Clipboard history manager    
