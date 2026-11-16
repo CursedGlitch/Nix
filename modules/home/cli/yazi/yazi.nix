@@ -4,8 +4,7 @@
 # ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀       ▀  ▀ ▀ ▀▀▀ ▀▀▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # ── Manager Configuration ──
-  manager = {
+  mgr = {
     show_hidden = true;
     show_symlink = true;
     sort_by = "natural";
@@ -14,68 +13,49 @@
     sort_reverse = false;
     ratio = [ 1 4 3 ];
     scrolloff = 5;
-    mouse_events = [ "click" "scroll" ];
+    mouse_events = [ "click" "scroll" "drag" ];
     linemode = "size";
   };
 
-  # ── Preview Configuration ──
+  # ── Preview ──
   preview = {
     wrap = "yes";
     tab_size = 2;
     max_width = 1000;
     max_height = 1000;
     cache = true;
+    image_delay = 30;
     image_filter = "lanczos3";
     image_quality = 75;
   };
 
-  # ── Spot / Quick View ── 
-  spot = {
-    tbl_width = 60;
-    image_method = "auto";
-  };
-
-  # ── Openers & Actions ──
-  opener = { 
+  # ── Openers ──
+  opener = {
     edit = [
-      { run = "nvim \"$@\""; block = true; desc = "Editar con Neovim"; }
+      { run = "nvim %s"; block = true; desc = "Editar con Neovim"; }
     ];
-    open = [
-      { run = "zathura %s"; orphan = true; desc = "Open PDF Files Zathura"; }
-      { run = "qview %s"; orphan = true; desc = "Open Image Files QView"; }
+    zathura = [
+      { run = "zathura %s"; orphan = true; desc = "Abrir PDF con Zathura"; }
+    ];
+    qview = [
+      { run = "qview %s"; orphan = true; desc = "Abrir imagen con qView"; }
     ];
   };
 
   # ── Open Rules ──
-  open = {
-    rules = [
-      { mime = "application/pdf"; use = "open"; }
-      { url = "*.pdf"; use = "open"; }
-      { mime = "image/*"; use = "open"; }
-      { mime = "text/*"; use = "edit"; }
-      { url = "*.nix"; use = "edit"; }
-      { url = "*.md"; use = "edit"; }
-      { url = "*"; use = "open"; }
-    ];
-  };
+  open.prepend_rules = [
+    { mime = "application/pdf"; use = "zathura"; }
+    { mime = "image/*"; use = "qview"; }
+    { mime = "text/*"; use = "edit"; }
+    { mime = "application/{json,ndjson,javascript,xml,toml,yaml}"; use = "edit"; }
+    { url = "*.{nix,lua,md,sh,fish,py,rs,js,ts,go,c,h,toml,yaml,yml,conf,ini}"; use = "edit"; }
+  ];
 
-  # ── Confirmation Dialogs ──
-  confirm = {
-    trash = true;
-    quit = false;
-  };
-
-  # ── General ──
-  general = {
-    update_watch = true;
-    cleanup_interval = 24;
-  };
-
-  # ── BACKGROUND Tasks ──
+  # ── Backgrounds ──
   tasks = {
-    micro_workers = 10;
-    macro_workers = 25;
-    bizarre_retry = 3;
+    process_workers = 5;
+    preload_workers = 4;
+    image_alloc = 1073741824; 
   };
 
   # ── Which-Key Menu ──
@@ -85,8 +65,8 @@
     sort_reverse = false;
   };
 
-  # ── Input Prompt ── 
+  # ── Input Prompt ──
   input = {
-    cursor_shape = "block";
+    cursor_blink = false;
   };
 }
