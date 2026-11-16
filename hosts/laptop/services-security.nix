@@ -1,8 +1,8 @@
 { config, pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀▄█ ▀█▀ ▓░█      █▀▀ █▀▀ █▀█ █ █ ▀█▀ █▀▀ █▀▀ █▀▀      █▀▀ █▀▀ █▀▀ █ █ █▀█ ▀█▀ ▀█▀ ▓ ▓
-# █  ▓  ▓░ ▄▀▄      ▀▀▓ ▓▀  ▓▀▄ █ ▓  ▓░ ▓░  ▓▀  ▀▀▓      ▀▀▓ ▓▀  ▓░  █ ▓ ▓▀▄  ▓░  ▓░ ▀█▀
-# ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀      ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀ 
+# █▀▄█ ▀█▀ ▓░█    █▀▀ █▀▀ █▀█ █ █ ▀█▀ █▀▀ █▀▀ █▀▀    █▀▀ █▀▀ █▀▀ █ █ █▀█ ▀█▀ ▀█▀ ▓ ▓
+# █  ▓  ▓░ ▄▀▄    ▀▀▓ ▓▀  ▓▀▄ █ ▓  ▓░ ▓░  ▓▀  ▀▀▓    ▀▀▓ ▓▀  ▓░  █ ▓ ▓▀▄  ▓░  ▓░ ▀█▀
+# ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀ 
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # ── Network ──  
@@ -31,6 +31,7 @@
       flags = [ "--filter" "until=24h" ];   
     };
   };
+
   # ── Postgre ──
   services.postgresql = {
     enable = true;
@@ -42,18 +43,18 @@
     }];
   };
 
-
   # ── Printer ──
   services.printing.enable = true;
   services.avahi = {
     enable = true;
     nssmdns4 = true;
+    nssmdns6 = true;
     openFirewall = true;
   };
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true;
-  
+
   # ── SSD ──
   services.fstrim.enable = true;
   services.fwupd.enable = true;
@@ -61,7 +62,7 @@
     enable = true;
     interval = "weekly";
     fileSystems = [ "/" ];
-  }; 
+  };
  
   # ── Authentication & Keyrings ── 
   services.gnome.gnome-keyring.enable = true;
