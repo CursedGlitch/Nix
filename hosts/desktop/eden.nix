@@ -5,11 +5,10 @@
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀  ▀▀▀ ▀  ▀    ▀▀▀ ▀▀▀▀▀ ▀▀▀  ▀  ▀▀▀ ▀ ▀    ▀▀▀ ▀   ▀ ▀▀▀ ▀▀▀ ▀ ▀  ▀  ▀▀▀ ▀ ▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  nixpkgs.overlays = [
-    inputs.eden.overlays.default
-  ];
-
   imports = [ inputs.eden.nixosModules.default ];
 
-  programs.eden.enable = true;
+  programs.eden = {
+    enable = true;
+    package = inputs.eden.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  };
 }
