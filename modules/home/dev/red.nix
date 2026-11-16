@@ -6,6 +6,9 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   home.packages = with pkgs; [
+    ethtool
+    iw
+    mtr
     nmap         # Network exploration tool and security scanner
     netscanner   # Network exploration tool and security scanner
     tcpdump      # Powerful command-line packet analyzer / sniffer
