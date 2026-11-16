@@ -1,98 +1,125 @@
-{ config, pkgs, lib, ... }:
+{ pkgs, lib, ... }:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▀ ▀█▀ █▀▀ █▀▀ █▀█
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    ▓░   ▓░ ▀▀▓ ▓░  █ ▓
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-with pkgs;
-
-{
-  environment.systemPackages = [
-    (stdenv.mkDerivation {
-      pname = "cisco-packet-tracer";
-      version = "9.0.1";
-      src = ./CiscoPacketTracer_901_Ubuntu_64bit.deb;
-
-      dontWrapQtApps = true;
-
-      # ── Tools & Hook ──
-      nativeBuildInputs = [
-        dpkg
-        binutils
-        autoPatchelfHook
-        makeWrapper
-        qt5.wrapQtAppsHook
-      ];
-
-      # ── Dependencies ──
-      buildInputs = [
-        glib
-        fontconfig
-        freetype
-        libx11
-        libxrender
-        libxext
-        libxdamage
-        libxrandr
-        libxtst
-        libxkbfile
-        mtdev
-        tslib
-        libinput
-        libglvnd
-        zlib
-        dbus
-        nspr
-        nss
-        alsa-lib
-        libdrm
-        mesa
-        libxkbcommon
-        qt5.qtbase
-        qt5.qtmultimedia
-      ];
-
-      # ── Script ──
-      unpackPhase = ''
-        ar x $src
-        if [ -f data.tar.xz ]; then
-          tar -xf data.tar.xz
-        elif [ -f data.tar.gz ]; then
-          tar -xf data.tar.gz
-        else
-          dpkg-deb -x $src .
-        fi
-      '';
-
-      installPhase = ''
-        mkdir -p $out/opt
-        cp -r opt/* $out/opt/
-
-        APPIMAGE=$(find $out/opt -type f -name "*.AppImage" | head -n 1)
-        if [ -n "$APPIMAGE" ]; then
-          APP_DIR=$(dirname "$APPIMAGE")
-          DYNAMIC_LINKER=$(cat $NIX_CC/nix-support/dynamic-linker)
-          patchelf --set-interpreter "$DYNAMIC_LINKER" "$APPIMAGE"
-
-          cd "$APP_DIR"
-          export LD_LIBRARY_PATH="${lib.makeLibraryPath [ stdenv.cc.libc zlib glib ]}"
-          ./$(basename "$APPIMAGE") --appimage-extract
-          rm -f *.AppImage
-          mv squashfs-root pt-internal
-          PT_BIN="$APP_DIR/pt-internal/AppRun"
-        else
-          PT_BIN=$(find $out/opt -type f \( -name "PacketTracer" -o -name "packettracer" \) | head -n 1)
-        fi
-
-        if [ -z "$PT_BIN" ]; then
-          echo "Error: PacketTracer executable not found!"
-          exit 1
-        fi
-
-        mkdir -p $out/bin
-        makeWrapper "$PT_BIN" $out/bin/packettracer \
-          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.libc glib zlib dbus nspr nss alsa-lib libdrm mesa libxkbcommon libxdamage libxrandr libxtst libxkbfile mtdev tslib libinput ]}"
-      '';
-    })
+let
+  runtimeLibs = with pkgs; [
+    alsa-lib
+    dbus
+    fontconfig
+    freetype
+    glib
+    harfbuzz
+    libdrm
+    libglvnd
+    libice
+    libinput
+    libpulseaudio
+    libsm
+    libx11
+    libxcb
+    libxcomposite
+    libxdamage
+    libxext
+    libxkbfile
+    libxkbcommon
+    libxrandr
+    libxrender
+    libxtst
+    mesa
+    mtdev
+    nspr
+    nss
+    stdenv.cc.cc.lib 
+    tslib
+    wayland
+    xz
+    zlib
   ];
+
+  packetTracer = pkgs.stdenv.mkDerivation {
+    pname = "cisco-packet-tracer";
+    version = "9.0.1";
+
+    src = ./CiscoPacketTracer_901_Ubuntu_64bit.deb;
+
+    nativeBuildInputs = with pkgs; [
+      dpkg 
+      autoPatchelfHook 
+      makeWrapper
+    ];
+
+    buildInputs = runtimeLibs;
+
+    dontConfigure = true;
+    dontBuild = true;
+
+    unpackPhase = ''
+      runHook preUnpack
+      dpkg-deb --extract "$src" .
+      runHook postUnpack
+    '';
+
+    installPhase = ''
+      runHook preInstall
+
+      appimage=$(find opt -type f -name '*.AppImage' -print -quit)
+      if [ -z "$appimage" ]; then
+        echo "no se encontró ningún AppImage dentro del .deb" >&2
+        exit 1
+      fi
+
+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$appimage"
+      chmod +x "$appimage"
+      export LD_LIBRARY_PATH="${lib.makeLibraryPath [
+        pkgs.stdenv.cc.libc
+        pkgs.zlib
+        pkgs.glib
+      ]}"
+      "$appimage" --appimage-extract >/dev/null
+      unset LD_LIBRARY_PATH
+
+      mkdir -p "$out/bin" "$out/opt" "$out/share/applications" \
+        "$out/share/icons/hicolor/48x48/apps"
+      mv squashfs-root "$out/opt/packettracer"
+
+      appdir="$out/opt/packettracer"
+
+      rm -rf "$appdir/DEBIAN"
+      rm -f "$appdir"/*.orig "$appdir"/*.bak-*
+      find "$appdir" -name '*.AppImage' -delete
+
+      makeWrapper "$appdir/AppRun" "$out/bin/packettracer" \
+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
+
+      sed -e "s|@EXEC_PATH@|$out/bin/packettracer|g" \
+          -e "s|^Icon=.*|Icon=packettracer|" \
+          "$appdir/CiscoPacketTracer-9.0.1.desktop" \
+          > "$out/share/applications/cisco-packet-tracer.desktop"
+
+      sed -e "s|@EXEC_PATH@|$out/bin/packettracer|g" \
+          -e "s|^Icon=.*|Icon=packettracer|" \
+          "$appdir/CiscoPacketTracerPtsa-9.0.1.desktop" \
+          > "$out/share/applications/cisco-packet-tracer-ptsa.desktop"
+
+      install -Dm644 "$appdir/app.png" \
+        "$out/share/icons/hicolor/48x48/apps/packettracer.png"
+
+      runHook postInstall
+    '';
+
+    meta = {
+      description = "Network simulation tool used in Cisco Networking Academy courses";
+      homepage = "https://www.netacad.com/courses/packet-tracer";
+      license = lib.licenses.unfree;
+      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+      platforms = [ "x86_64-linux" ];
+      mainProgram = "packettracer";
+    };
+  };
+in
+{
+  environment.systemPackages = [ packetTracer ];
 }
