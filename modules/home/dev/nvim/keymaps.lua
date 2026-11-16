@@ -1,89 +1,144 @@
--- ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█      █ █ █▀▀ ▓ ▓ █▀█▀█ █▀█ █▀█ █▀▀
 -- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓      ▓▀▄ ▓▀  ▀█▀ █   ▓ █▀▓ ▓▀  ▀▀▓
 -- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀      ▀ ▀ ▀▀▀  ▀  ▀   ▀ ▀ ▀ ▀   ▀▀▀
 -- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-local map = vim.keymap.set
-
--- ── Leader key ──
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
--- ── File Saving <leader> + W ──
-map("n", "<leader>w", ":w<CR>", { desc = "Save file" })
--- ── Fast Quit <leader> + Q ──
-map("n", "<leader>q", ":q<CR>", { desc = "Quit" })
--- ── Clear Search Highlighting Escape ──
+
+local map = vim.keymap.set
+
+-- ── Files & buffers ──
+map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" })
+map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit" })
+map("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
+map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+map("n", "<S-Tab>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
--- ── Windows Navigation ──
+-- ── Windows ──
 map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
 map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
+map("n", "<C-Up>", "<cmd>resize +2<CR>", { desc = "Increase window height" })
+map("n", "<C-Down>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
+map("n", "<C-Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window width" })
+map("n", "<C-Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
+
+-- ── Move lines / blocks ──
+map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
 -- ── Telescope ──
 map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
-map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Live grep (Search text)" })
+map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Live grep" })
+map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "Grep word under cursor" })
 map("n", "<leader>fr", "<cmd>Telescope oldfiles<CR>", { desc = "Recent files" })
--- ── Dashboard ──
-map("n", "<leader>db", "<cmd>Alpha<CR>", { desc = "Open Dashboard" })
+map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Buffers" })
+map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Help tags" })
+map("n", "<leader>fk", "<cmd>Telescope keymaps<CR>", { desc = "Keymaps" })
+map("n", "<leader>fd", "<cmd>Telescope diagnostics<CR>", { desc = "Diagnostics" })
+map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "Document symbols" })
 
--- ── Bottom Terminal Toggle Alt + \ ──
-local function toggle_terminal()
-    for _, win in ipairs(vim.api.nvim_list_wins()) do
-        local buf = vim.api.nvim_win_get_buf(win)
-        if vim.bo[buf].buftype == "terminal" then
-            vim.api.nvim_win_close(win, true)
-            return
-        end
+-- ── Explorer ──
+map("n", "<leader>E", "<cmd>Neotree toggle<CR>", { desc = "Toggle Neo-tree" })
+
+-- ── Flash motions ──
+map({ "n", "x", "o" }, "s", function() require("flash").jump() end, { desc = "Flash jump" })
+map({ "n", "x", "o" }, "S", function() require("flash").treesitter() end, { desc = "Flash treesitter" })
+
+-- ── Treesj ──
+map("n", "<leader>j", function() require("treesj").toggle() end, { desc = "Toggle split/join block" })
+
+-- ── Trouble ──
+map("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<CR>", { desc = "Diagnostics (Trouble)" })
+map("n", "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", { desc = "Buffer diagnostics" })
+map("n", "<leader>xs", "<cmd>Trouble symbols toggle focus=false<CR>", { desc = "Symbols (Trouble)" })
+map("n", "<leader>xq", "<cmd>Trouble qflist toggle<CR>", { desc = "Quickfix list" })
+map("n", "<leader>xl", "<cmd>Trouble loclist toggle<CR>", { desc = "Location list" })
+
+-- ── Aerial ──
+map("n", "<leader>o", "<cmd>AerialToggle<CR>", { desc = "Toggle code outline" })
+
+-- ── Formatting ──
+map({ "n", "v" }, "<leader>cf", function()
+  require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format buffer/selection" })
+
+vim.api.nvim_create_user_command("Format", function()
+  require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format buffer" })
+
+-- ── Search & replace ──
+map("n", "<leader>sr", "<cmd>GrugFar<CR>", { desc = "Search and replace in project" })
+
+-- ── Diagnostics float ──
+map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
+map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Previous diagnostic" })
+map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next diagnostic" })
+
+-- ── Dashboard ──
+map("n", "<leader>db", "<cmd>Alpha<CR>", { desc = "Open dashboard" })
+
+-- ── Terminal ──
+map("t", "<M-\\>", "<C-\\><C-n><cmd>ToggleTerm<CR>", { desc = "Toggle terminal" })
+
+-- ── Compile & run current file (<M-r>) ──
+local function run_current_file()
+  vim.cmd.write()
+
+  local ft = vim.bo.filetype
+  local file = vim.fn.expand("%:t")
+  local name = vim.fn.expand("%:t:r")
+  local dir = vim.fn.expand("%:p:h")
+
+  local function exists(path)
+    return vim.fn.filereadable(dir .. "/" .. path) == 1
+  end
+
+  local function out(bin)
+    return " -o " .. vim.fn.shellescape(bin) .. " && ./" .. vim.fn.shellescape(bin)
+  end
+
+  local cmd
+  if ft == "java" then
+    if exists("pom.xml") then
+      cmd = "mvn -q compile exec:java"
+    elseif exists("build.gradle") or exists("build.gradle.kts") then
+      cmd = "./gradlew run"
+    else
+      cmd = "javac " .. vim.fn.shellescape(file) .. " && java " .. vim.fn.shellescape(name)
     end
-    vim.cmd("botright split | terminal")
+  elseif ft == "c" then
+    cmd = exists("Makefile")
+        and ("make && ./" .. vim.fn.shellescape(name))
+      or ("gcc -std=c17 -Wall -Wextra " .. vim.fn.shellescape(file) .. out(name))
+  elseif ft == "cpp" then
+    cmd = exists("Makefile")
+        and ("make && ./" .. vim.fn.shellescape(name))
+      or ("g++ -std=c++17 -Wall -Wextra " .. vim.fn.shellescape(file) .. out(name))
+  elseif ft == "rust" then
+    cmd = exists("Cargo.toml") and "cargo run" or ("rustc " .. vim.fn.shellescape(file) .. out(name))
+  elseif ft == "go" then
+    cmd = exists("go.mod") and "go run ." or ("go run " .. vim.fn.shellescape(file))
+  elseif ft == "javascript" then
+    cmd = "node " .. vim.fn.shellescape(file)
+  elseif ft == "python" then
+    cmd = "python3 " .. vim.fn.shellescape(file)
+  else
+    vim.notify("Lenguaje no soportado para ejecución: " .. ft, vim.log.levels.WARN)
+    return
+  end
+
+  local ok, toggleterm = pcall(require, "toggleterm")
+  if ok then
+    toggleterm.exec(cmd, 1, 15, dir, "horizontal", "run")
+  else
+    vim.cmd("botright split")
+    vim.cmd("terminal " .. cmd)
+  end
 end
 
-map("n", "<M-\\>", toggle_terminal, { desc = "Toggle terminal split", noremap = true, silent = true })
-map("t", "<M-\\>", "<C-\\><C-n><C-w>c", { desc = "Close terminal split", noremap = true, silent = true })
-
--- ── Intelligent Multi-Language Compile & Run Alt + r ──
-map("n", "<M-r>", function()
-    vim.cmd("w")
-    local ft = vim.bo.filetype
-    local filename = vim.fn.expand("%:t:r")
-    local filepath = vim.fn.expand("%:p:h")
-    local cmd = ""
-
-    if ft == "java" then
-        local has_pom = vim.fn.filereadable(filepath .. "/pom.xml") == 1
-        local has_gradle = vim.fn.filereadable(filepath .. "/build.gradle") == 1 or vim.fn.filereadable(filepath .. "/build.gradle") == 1 or vim.fn.filereadable(filepath .. "/build.gradle.kts") == 1
-
-            if has_pom then
-            cmd = "mvn compile exec:java"
-        elseif has_gradle then
-            cmd = "./gradlew run"
-        else
-            cmd = "javac " .. vim.fn.expand("%:t") .. " && java " .. filename
-        end
-    elseif ft == "cpp" then
-        local has_make = vim.fn.filereadable(filepath .. "/Makefile") == 1
-        if has_make then
-            cmd = "make && ./main"
-        else
-            cmd = "g++ -std=c++17 " .. vim.fn.expand("%:t") .. " -o " .. filename .. " && ./" .. filename
-        end
-    elseif ft == "rust" then
-        local has_cargo = vim.fn.filereadable(filepath .. "/Cargo.toml") == 1
-        if has_cargo then
-            cmd = "cargo run"
-        else
-            cmd = "rustc " .. vim.fn.expand("%:t") .. " && ./" .. filename
-        end
-    elseif ft == "javascript" then
-        cmd = "node " .. vim.fn.expand("%:t")
-    elseif ft == "python" then
-        cmd = "python3 " .. vim.fn.expand("%:t")
-    else
-        print("Lenguaje no soportado para ejecución automática.")
-        return
-    end
-
-    vim.cmd("botright split | terminal cd " .. filepath .. " && " .. cmd)
-end, { desc = "Compile and Run Multi-language", noremap = true, silent = true })
+map("n", "<M-r>", run_current_file, { desc = "Compile and run current file" })
