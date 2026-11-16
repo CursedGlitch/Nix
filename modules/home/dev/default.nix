@@ -38,9 +38,7 @@
   imports = [
    
     # Archive
-    ./claude.nix
     ./docker.nix
-    ./hermes.nix
     ./opencode.nix
     ./vscode.nix
     ./red.nix
