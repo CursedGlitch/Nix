@@ -1,4 +1,4 @@
-{ ... }:
+{ config, pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ █ █ █▀█ █▀▀ ▀█▀ ▀█▀ ▓ ▓      █▀▀ █▀█ █   █▀█ █▀█ █▀▀
 # ▓░█ █▀▓ █ ▓ ▀▀▓  ▓░  ▓░ ▀█▀      ▓░  █ ▓ ▓░  █ ▓ ▓▀▄ ▀▀▓
@@ -6,12 +6,12 @@
 # ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
 {
   programs.ghostty.settings = {
-    background = "1a1b26";
-    foreground = "c0caf5";
-    cursor-color = "c0caf5";
-    cursor-text = "1a1b26";
-    selection-background = "283457";
-    selection-foreground = "c0caf5";
+    background = "#1a1b26";
+    foreground = "#c0caf5";
+    cursor-color = "#c0caf5";
+    cursor-text = "#1a1b26";
+    selection-background = "#283457";
+    selection-foreground = "#c0caf5";
 
     palette = [
       "0=#15161e"
