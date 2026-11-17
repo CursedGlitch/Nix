@@ -1,23 +1,38 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █ █ ▓ ▓ █▀█ █▀█ █   █▀█ █▀▄█ █▀▄      
-# █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █▀▓ █  ▓ █ ▓       
-# ▀ ▀  ▀  ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀  ▀ ▀▀       
-# ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
+# █ █ ▓ ▓ █▀█ █▀█ █   █▀█ █▀▄█ █▀▄
+# █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █▀▓ █  ▓ █ ▓
+# ▀ ▀  ▀  ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀  ▀ ▀▀
+# ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  wayland.windowManager.hyprland = {
-    enable = true;
-    settings = { };
-    extraConfig = " ./conf/";
-  };
-
-  xdg.configFile = {
-    "hypr/hyprland.lua".source = ./hyprland.lua;
-    "hypr/conf".source = ./conf;
-  };
-
-  # ── Imports ──
   imports = [
     ./hyprlock.nix
   ];
+
+  wayland.windowManager.hyprland = {
+    enable = true;
+    configType = "lua";
+
+    extraLuaFiles = {
+      "conf.animations" = ./conf/animations.lua;
+      "conf.apps" = ./conf/apps.lua;
+      "conf.binds" = ./conf/binds.lua;
+      "conf.envs" = ./conf/envs.lua;
+      "conf.execs" = ./conf/execs.lua;
+      "conf.general" = ./conf/general.lua;
+      "conf.input" = ./conf/input.lua;
+      "conf.monitors" = ./conf/monitors.lua;
+      "conf.window-rules" = ./conf/window-rules.lua;
+
+      "conf.vars" = {
+        autoLoad = false;
+        content = ''
+          return {
+            home = "${config.home.homeDirectory}",
+            scripts = "${../../scripts}",
+          }
+        '';
+      };
+    };
+  };
 }
