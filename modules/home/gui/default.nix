@@ -11,10 +11,10 @@
     dunst
     grim
     hyprlock
+    nwg-dock-hyprland
     rofi
     slurp
     waybar
-    nwg-dock-hyprland
   ];
 
   # ── Imports ──
