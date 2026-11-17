@@ -10,15 +10,15 @@
     package = pkgs.kitty;                                     
 
     font = {
-      name = "JetBrainsMono Nerd Font";                                                      
-      size = 14.0;                                 
+      name = "JetBrainsMono Nerd Font";                                           
+      size = 15.0;                                 
     };
   };
 
-  # ── Imports ──
+  # ── Modules ──
   imports = [ 
     ./colors.nix                                                    
     ./keybindings.nix                                            
-    ./settings.nix
+    ./settings.nix 
   ];
 }
