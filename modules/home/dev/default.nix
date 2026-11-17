@@ -9,9 +9,6 @@
 
     # ── Programs ──
     godot_4
-    librecad                                     # 2D CAD software for technical >
-    libredwg
-    qcad
     # ── Core Languages ── 
     gcc                                          # GNU Compiler Collection              
     (zulu25.override { enableJavaFX = true; })   # Java Development Kit version 25
