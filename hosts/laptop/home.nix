@@ -31,6 +31,5 @@
     ../../modules/home/gui
     ../../modules/home/stream
     ../../modules/home/common.nix
-    ../../modules/home/stream/davinci.nix
   ];
 }
