@@ -13,16 +13,14 @@
         follow = "mouse";
         width = 340;
         height = "(0, 300)";
-        offset = "15x35";
+        offset = "(15, 10)";
         origin = "top-right";
         transparency = 10;
 
         # ── Layout and Borders ──
-        frame_width = 2;
-        frame_color = "#414868";
+        frame_width = 0;
         corner_radius = 12;
         gap_size = 4;
-        separator_height = 1;
         padding = 14;
         horizontal_padding = 14;
         text_icon_padding = 14;
@@ -70,21 +68,18 @@
       urgency_low = {
         background = "#1a1b26";
         foreground = "#a9b1d6";
-        frame_color = "#1a1b26";
         timeout = 5;
       };
       # Normal Urgency
       urgency_normal = {
         background = "#1a1b26";
         foreground = "#c0caf5";
-        frame_color = "#414868";
         timeout = 4;
       };
       # Critical Urgency
       urgency_critical = {
         background = "#1a1b26";
         foreground = "#f7768e";
-        frame_color = "#f7768e";
         timeout = 0;
       };
     };
