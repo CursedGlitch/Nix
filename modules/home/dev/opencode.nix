@@ -1,23 +1,25 @@
 { pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀█ █▀█ █▀▀ █▀▄█      █▀▀ █▀█ █▀▄ █▀▀
-# █ ▓ ▓▀  ▓▀  █  ▓      ▓░  █ ▓ █ ▓ ▓▀
-# ▀▀▀ ▀   ▀▀▀ ▀  ▀      ▀▀▀ ▀▀▀ ▀▀  ▀▀▀
+# █▀█ █▀█ █▀▀ █▀▄█    █▀▀ █▀█ █▀▄ █▀▀
+# █ ▓ ▓▀  ▓▀  █  ▓    ▓░  █ ▓ █ ▓ ▓▀
+# ▀▀▀ ▀   ▀▀▀ ▀  ▀    ▀▀▀ ▀▀▀ ▀▀  ▀▀▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 let
+  # Main configuration
   opencodeConfig = {
     "$schema" = "https://opencode.ai/config.json";
-
+    # Default AI model
     model = "opencode/deepseek-v4.1-flash-free";
     update = "disable";
 
+    # External model providers
     providers.openrouter = {
       name = "OpenRouter";
     };
     formatter = true;
-
     experimental.todo = true;
 
+    # Security permission rules
     permissions = [
       {
         action = "shell";
