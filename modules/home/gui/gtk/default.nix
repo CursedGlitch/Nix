@@ -29,7 +29,7 @@ in
     enable = true;
     name = "catppuccin-mocha-dark-cursors";
     package = pkgs.catppuccin-cursors.mochaDark;
-    size = 28;
+    size = 30;
     gtk.enable = true;
     x11.enable = true;
   };
