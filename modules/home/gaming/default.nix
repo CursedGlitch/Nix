@@ -1,17 +1,28 @@
-{ pkgs, ... }:
+{ ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ █▀█ █▀█▀█ ▀█▀ █▀▄█ █▀▀
 # ▓░█ █▀▓ █   ▓  ▓░ █  ▓ ▓░█
 # ▀▀▀ ▀ ▀ ▀   ▀ ▀▀▀ ▀  ▀ ▀▀▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  home.packages = with pkgs; [
-    protonup-qt   # Tool to install and manage Proton-GE for Steam and other launchers
-    mangohud      # Overlay for monitoring FPS, temperatures, CPU/GPU load in games
-  ];
+  # ── MangoHud ──
+  programs.mangohud = {
+    enable = true;
+    settings = {
+      fps = true;
+      frametime = true;
+      gpu_stats = true;
+      cpu_stats = true;
+      ram = true;
+      vram = true;
+      position = "top-center";
+      font_size = 24;
+      background_alpha = 0.5;
+    };
+  };
 
-  # ── Imports ──
+  # ── Modules ──
   imports = [
-    ./osu.nix     
+    ./osu.nix
   ];
 }
