@@ -1,7 +1,7 @@
 { pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀▀ █▀▄█      █▀▀ █▀█ █▀▄ █▀▀
-# █ ▓ ▓▀  ▓▀  █  ▓      ▓░  █ ▓ █ ▓ ▓▀ 
+# █ ▓ ▓▀  ▓▀  █  ▓      ▓░  █ ▓ █ ▓ ▓▀
 # ▀▀▀ ▀   ▀▀▀ ▀  ▀      ▀▀▀ ▀▀▀ ▀▀  ▀▀▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 let
@@ -9,15 +9,31 @@ let
     "$schema" = "https://opencode.ai/config.json";
 
     model = "opencode/deepseek-v4.1-flash-free";
-    update = "disable";   
-    formatter = true;     
+    update = "disable";
+
+    providers.openrouter = {
+      name = "OpenRouter";
+    };
+    formatter = true;
 
     experimental.todo = true;
 
     permissions = [
-      { action = "shell"; resource = "git push *"; effect = "ask"; }
-      { action = "shell"; resource = "sudo *"; effect = "ask"; }
-      { action = "shell"; resource = "rm -rf *"; effect = "ask"; }
+      {
+        action = "shell";
+        resource = "git push *";
+        effect = "ask";
+      }
+      {
+        action = "shell";
+        resource = "sudo *";
+        effect = "ask";
+      }
+      {
+        action = "shell";
+        resource = "rm -rf *";
+        effect = "ask";
+      }
     ];
 
     commands = {
