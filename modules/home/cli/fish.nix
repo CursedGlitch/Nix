@@ -8,53 +8,63 @@
   programs.fish = {
     enable = true;
 
-    interactiveShellInit = ''
-      set fish_greeting
-      
-      # ── List ──  
+    # ── List ── 
+    shellAliases = {
       # Terminal 
-      alias ls="eza --icons --group-directories-first"
-      alias ll="eza --icons --group-directories-first -1"
-      alias la="eza --icons --group-directories-first -a"
-      alias lt="eza --icons --group-directories-first --tree --level=2"
+      ls = "eza --icons --group-directories-first";
+      ll = "eza --icons --group-directories-first -1";
+      la = "eza --icons --group-directories-first -a";
+      lt = "eza --icons --group-directories-first --tree --level=2";
       # CLI tool
-      alias rg="command rg --smart-case"                                            
-      alias find="command fd"
-      alias cat="bat --paging=never"
-      alias ps="procs"
-      alias top="btop"
-      alias htop="btop"
-      alias df="duf"
-      alias du="dust"
-      alias curl="curlie"
-      alias diff="delta"
-      alias unimatrix="unimatrix -c blue"
-      alias clock="clock-rs -t -B"
-      alias stopwatch="clock-rs stopwatch"
-      alias lava="lavat -G"
-      # System 
-      alias update="sudo nixos-rebuild switch --flake"
-      alias check="nix flake check"
-      alias boot="sudo nixos-rebuild boot --flake"
-      alias try="sudo nixos-rebuild test --flake"
-      alias f-update="nix flake update"
-      alias clean="sudo nix-collect-garbage -d"
-      alias gc-optimize="nix-store --optimize"
-      alias clr="clear"
-      # ── SSH Aliases ──
-      abbr --add ssh-laptop "ssh crowy@192.168.0.117"
-      abbr --add ssh-pc "ssh crow@192.168.0.116"
+      rg = "command rg --smart-case";
+      find = "command fd";
+      cat = "bat --paging=never";
+      ps = "procs";
+      top = "btop";
+      htop = "btop";
+      df = "duf";
+      du = "dust";
+      curl = "curlie";
+      diff = "delta";
+      unimatrix = "unimatrix -c blue";
+      clock = "clock-rs -t -B";
+      stopwatch = "clock-rs stopwatch";
+      lava = "lavat -G";
+      # System
+      update = "sudo nixos-rebuild switch --flake";
+      check = "nix flake check";
+      boot = "sudo nixos-rebuild boot --flake";
+      try = "sudo nixos-rebuild test --flake";
+      f-update = "nix flake update";
+      clean = "sudo nix-collect-garbage -d";
+      gc-optimize = "nix-store --optimize";
+      clr = "clear";
+      # Docker
+      dc = "docker compose";
+      dps = "docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'";
+      dlog = "docker logs -f";
+      dex = "docker exec -it";
+    };
+
+    # ── SSH Aliases ──
+    shellAbbrs = {
+      ssh-laptop = "ssh crowy@192.168.0.117";
+      ssh-pc = "ssh crow@192.168.0.116";
+    };
+
+    interactiveShellInit = ''
+      set -g fish_greeting
     '';
   };
 
-  # ── Zoxide ── 
+  # ── Zoxide ──
   programs.zoxide = {
     enable = true;
-    enableFishIntegration = true; 
+    enableFishIntegration = true;
   };
-  # ── FZF ── 
+  # ── FZF ──
   programs.fzf = {
     enable = true;
-    enableFishIntegration = true; 
+    enableFishIntegration = true;
   };
 }
