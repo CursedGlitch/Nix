@@ -9,6 +9,9 @@
 
     # ── Programs ──
     godot_4
+    librecad                                     # 2D CAD software for technical >
+    libredwg
+    qcad
     # ── Core Languages ── 
     gcc                                          # GNU Compiler Collection              
     (zulu25.override { enableJavaFX = true; })   # Java Development Kit version 25
@@ -31,10 +34,15 @@
     lua-language-server                          # Lua  
     jq                                           # JSON command-line processor
     nixd                                         # Nix 
-    vscode-langservers-extracted                 # HTML / CSS / JSON / ESLint 
+    rust-analyzer                                # Rust
+    typescript-language-server                   # TypeScript / JavaScript
+    vscode-langservers-extracted                 # HTML / CSS / JSON / ESLint
+    # ── Formatters ──
+    nixfmt                                       # Nix  
+    stylua                                       # Lua
   ];
 
-  # ── Imports ──
+  # ── Modules ──
   imports = [
    
     # Archive
