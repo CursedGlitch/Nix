@@ -8,9 +8,9 @@
   programs.fish = {
     enable = true;
 
-    # ── List ── 
+    # ── List ──
     shellAliases = {
-      # Terminal 
+      # Terminal
       ls = "eza --icons --group-directories-first";
       ll = "eza --icons --group-directories-first -1";
       la = "eza --icons --group-directories-first -a";
@@ -54,6 +54,21 @@
 
     interactiveShellInit = ''
       set -g fish_greeting
+
+      function nix --wraps nix --description 'nix sin ./result por defecto'
+          if test (count $argv) -gt 0; and test "$argv[1]" = build
+              for arg in $argv
+                  switch $arg
+                      case --no-link -o --out-link
+                          command nix $argv
+                          return
+                  end
+              end
+              command nix build --no-link $argv[2..-1]
+              return
+          end
+          command nix $argv
+      end
     '';
   };
 
