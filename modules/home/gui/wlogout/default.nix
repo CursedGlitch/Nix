@@ -5,7 +5,7 @@
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀  ▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
- programs.wlogout = {
+  programs.wlogout = {
     enable = true;
 
     layout = [
@@ -17,7 +17,7 @@
       }
       {
         label = "logout";
-        action = "hyprctl dispatch exit";
+        action = "loginctl terminate-session $XDG_SESSION_ID";
         text = "Logout";
         keybind = "e";
       }
@@ -35,7 +35,7 @@
       }
       {
         label = "suspend";
-        action = "systemctl suspend";
+        action = "hyprlock & sleep 1; systemctl suspend";
         text = "Suspend";
         keybind = "u";
       }
