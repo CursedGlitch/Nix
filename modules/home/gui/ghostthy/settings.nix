@@ -8,6 +8,7 @@
   programs.ghostty.settings = {
     # ── Visuales y opacidad ──
     background-opacity = 0.85;
+    background-blur = true;
     window-padding-x = 12;
     window-padding-y = 12;
     window-padding-balance = true;
