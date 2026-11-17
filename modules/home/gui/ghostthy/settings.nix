@@ -1,4 +1,4 @@
-{ ... }:
+{ config, pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ █ █ █▀█ █▀▀ ▀█▀ ▀█▀ ▓ ▓      █▀▀ █▀▀ ▀█▀ ▀█▀ ▀█▀ █▀▄█ █▀▀ █▀▀
 # ▓░█ █▀▓ █ ▓ ▀▀▓  ▓░  ▓░ ▀█▀      ▀▀▓ ▓▀   ▓░  ▓░  ▓░ █  ▓ ▓░█ ▀▀▓
@@ -6,22 +6,30 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.ghostty.settings = {
-    # ── Visuals and opacity ──
+    # ── Visuales y opacidad ──
     background-opacity = 0.85;
     window-padding-x = 12;
     window-padding-y = 12;
+    window-padding-balance = true;
     window-decoration = "none";
+    window-width = 120;
+    window-height = 36;
 
-    # ── Window dimensions ──
-    window-width = 1100;
-    window-height = 650;
+    # ── Scroll & Mouse ──
+    mouse-scroll-multiplier = "precision:3,discrete:5";
+    mouse-hide-while-typing = true;
 
-    # ── Scroll and mouse behavior ──
-    mouse-scroll-multiplier = 5.0;
+    # ── Cursor ──
+    cursor-style = "bar";
+    cursor-style-blink = true;
 
-    # ── Notifications and UX ──
+    # ── Scrollback ──
+    scrollback-limit-lines = 10000;
+
+    # ── UX ──
     confirm-close-surface = false;
-    
-    copy-on-select = "false"; 
+    copy-on-select = "none";
+    clipboard-read = "allow";
+    gtk-single-instance = true;
   };
 }
