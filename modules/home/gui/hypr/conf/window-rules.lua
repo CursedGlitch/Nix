@@ -84,5 +84,7 @@ hl.window_rule({
     },
     no_focus = true,
 })
--- ── Blur Rofi ──
+-- ── Blur de capas (layer-shell) ──
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.1 })
+hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.5 })
+hl.layer_rule({ match = { namespace = "wlogout" }, blur = true, ignore_alpha = 0.5 })
