@@ -3,11 +3,11 @@
 set -uo pipefail
 
 # ── Animation ──
-RELEASE_EVERY=3
-DECAY_EVERY=8
-GRACE_FRAMES=8
-HOLD_FRAMES=80
-ATTACK_STEP=2
+RELEASE_EVERY=2
+DECAY_EVERY=4
+GRACE_FRAMES=4
+HOLD_FRAMES=40
+ATTACK_STEP=4
 
 host=$(hostname -s 2>/dev/null || hostname)
 base_config="$HOME/Nix/modules/home/gui/waybar/cava.config"
@@ -39,6 +39,7 @@ emit_levels() {
     v=${shown[i]}
     (( v < 0 )) && v=0
     (( v > 7 )) && v=7
+    (( i > 0 )) && text+=' '
     text+="${glyphs[v]}"
   done
   printf '{"text": "%s"}\n' "$text"
