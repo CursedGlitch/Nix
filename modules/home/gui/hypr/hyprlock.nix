@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █ █ ▓ ▓ █▀█ █▀█ █   █▀█ █▀▀ █ █
 # █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █ ▓ ▓░  ▓▀▄
@@ -17,7 +17,7 @@
       # ── Background Image & Effects ──
       background = {
         monitor = "";
-        path = "/home/crow/Pictures/Wallpapers/465688.jpg";
+        path = "screenshot";
         blur_passes = 4;
         blur_size = 8;
         noise = 0.0116;
@@ -48,7 +48,7 @@
         valign = "center";
       };
 
-      # ── Text Labels (Music) ──
+      # ── Text Labels ──
       label = [
 
         # Time
