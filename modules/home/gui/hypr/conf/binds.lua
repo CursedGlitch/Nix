@@ -4,6 +4,8 @@
 -- ▀▀  ▀▀▀ ▀  ▀ ▀▀  ▀▀▀
 -- ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
+local vars = require("conf.vars")
+
 local mainMod = "SUPER"
 
 -- ── Terminal ──
@@ -18,7 +20,7 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen"))
 
 -- ── Dock ──
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -35 -f '^nwg-dock-hyprland'"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -SIGRTMIN+1 -f '^(/[^ ]*/)?nwg-dock-hyprland'"))
 
 -- ── Window Management ──
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -38,24 +40,26 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- ── WorkSpaces ──
-for i = 1, 5 do
+for i = 1, 6 do
     hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
--- ── Scripts ──
--- System & Power
+-- ── System & Power ──
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exit())
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
--- Custom Scripts
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("$HOME/Nix/modules/home/scripts/wallpaper.sh"))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("wlogout"))
+
+-- ── Custom Scripts ──
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(vars.scripts .. "/wallpaper.sh"))
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("pkill -USR1 waybar"))
--- Screenshots & Clipboard
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd([[
-  if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup $HOME/Nix/modules/home/scripts/cliphist-picker.sh; fi
-]]))
+
+-- ── Screenshots & Clipboard ──
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(string.format([[
+  if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup %s/cliphist-picker.sh; fi
+]], vars.scripts)))
 hl.bind(mainMod .. " + J", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.exec_cmd("grim ~/Imágenes/captura_$(date +'%Y-%m-%d_%H-%M-%S').png"))
 
@@ -71,7 +75,7 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ to
 -- Brightness
 hl.bind("F6", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { repeating = true, locked = true })
 hl.bind("F7", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { repeating = true, locked = true })
--- Media 
+-- Media
 hl.bind("F8", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 hl.bind("F9", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("F10", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
