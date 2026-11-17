@@ -39,8 +39,7 @@
         "on-click": "kitty --class float-btop -e btop"
     },
     "temperature": {
-        "hwmon-name": "k10temp",
-        "input-filename": "temp1_input",
+        "thermal-zone": 0,
         "critical-threshold": 80,
         "format-critical": " {temperatureC}°C",
         "format": " {temperatureC}°C",
