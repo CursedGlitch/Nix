@@ -1,57 +1,64 @@
-{ pkgs, ... }:
+{ lib, imgs, ... }:
+let
+  icons = [
+    "lock"
+    "logout"
+    "shutdown"
+    "reboot"
+    "suspend"
+    "hibernate"
+  ];
+in
 ''
   * {
     background-image: none;
     box-shadow: none;
+    text-shadow: none;
   }
 
   window {
-    background-color: rgba(26, 27, 38, 0.6);
+    background-color: rgba(26, 27, 38, 0.75);
   }
 
   button {
-    border-radius: 0;
     border: none;
-    text-decoration-color: #c0caf5;
+    border-radius: 0;
     color: #c0caf5;
     background-color: rgba(0, 0, 0, 0.0);
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 25%;
-    margin: 0px;
+    background-size: 22%;
+    margin: 6px;
+    font-family: "Hack Nerd Font";
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  button:hover {
+    outline-style: none;
+    background-color: rgba(59, 66, 97, 0.55);
+    color: #7dcfff;
   }
 
   button:focus {
-    background-color: rgba(0, 0, 0, 0.0);
     outline-style: none;
+    background-color: rgba(59, 66, 97, 0.85);
+    color: #7dcfff;
   }
 
-  button:active, button:hover {
+  button:active {
     outline-style: none;
-    background-color: #3b4261;
+    background-color: rgba(122, 162, 247, 0.35);
   }
 
-  #lock {
-    background-image: image(url("/home/crow/Nix/modules/home/gui/wlogout/imgs/lock.png")); 
+  label {
+    margin-top: 4px;
+    letter-spacing: 0.5px;
   }
 
-  #logout {
-    background-image: image(url("/home/crow/Nix/modules/home/gui/wlogout/imgs/logout.png"));
-  }
-
-  #shutdown {
-    background-image: image(url("/home/crow/Nix/modules/home/gui/wlogout/imgs/shutdown.png"));
-  }
-
-  #reboot {
-    background-image: image(url("/home/crow/Nix/modules/home/gui/wlogout/imgs/reboot.png"));
-  }
-
-  #suspend {
-    background-image: image(url("/home/crow/Nix/modules/home/gui/wlogout/imgs/suspend.png"));
-  }
-
-  #hibernate {
-    background-image: image(url("/home/crow/Nix/modules/home/gui/wlogout/imgs/hibernate.png"));
-  }
+  ${lib.concatMapStrings (icon: ''
+    #${icon} {
+      background-image: image(url("${imgs}/${icon}.png"));
+    }
+  '') icons}
 ''
