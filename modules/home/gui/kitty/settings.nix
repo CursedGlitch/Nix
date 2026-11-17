@@ -9,7 +9,6 @@
 
     # ── Visual & Layout ──
     background_opacity = "0.85";
-    dynamic_background_opacity = true;
     window_padding_width = 12;
     hide_window_decorations = "yes";
 
@@ -21,11 +20,11 @@
     # ── Liga ──
     font_features = "* +liga +calt";
 
-    # ── Window Split Borders ──    
-    active_border_color = "#7aa2f7";    
+    # ── Window Split Borders ──
+    active_border_color = "#7aa2f7";
     inactive_border_color = "#3b4261";
 
-    # ── Tab Bar ── 
+    # ── Tab Bar ──
     tab_bar_style = "powerline";
     tab_powerline_style = "slanted";
     tab_title_template = "{index}: {title}";
@@ -39,6 +38,7 @@
     confirm_os_window_close = 0;
     shell_integration = "enabled";
     url_style = "curly";
+    strip_trailing_spaces = "smart";
 
     # ── Cursor & Trail Animation ──
     cursor_shape = "beam";
