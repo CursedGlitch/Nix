@@ -59,7 +59,7 @@ mainbox {
 left-box {
     width:            45%;
     background-color: transparent;
-    background-image: url("/home/crow/Pictures/rofi/banner.png", width);
+    background-image: url("@home@/Pictures/rofi/banner.jpg", width);
     padding:          25px;
     spacing:          20px;
     orientation:      vertical;
