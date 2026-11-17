@@ -1,25 +1,21 @@
-/* Global font and height reset */
 * {
     font-family: "Hack Nerd Font", "Hack", monospace;
     font-size: 12px;
     min-height: 0;
 }
 
-/* Main Waybar window container */
 window#waybar {
     background-color: transparent;
     color: #c0caf5;
     border-radius: 0px;
 }
 
-/* Center modules wrapper container */
 .modules-center {
     background-color: transparent;
     padding: 0px;
     margin: 0px;
 }
 
-/* Calendario dentro del grupo (extremo izquierdo de la burbuja) */
 #custom-calendar {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 6px 0 10px;
@@ -28,7 +24,6 @@ window#waybar {
     color: #7aa2f7;
 }
 
-/* Reloj dentro del grupo (extremo derecho de la burbuja) */
 #clock {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 10px 0 6px;
@@ -37,7 +32,6 @@ window#waybar {
     color: #7aa2f7;
 }
 
-/* Pulseaudio standalone pill styling */
 #pulseaudio {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 12px;
@@ -46,7 +40,27 @@ window#waybar {
     color: #7aa2f7;
 }
 
-/* Tray styling */
+#battery {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 12px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    color: #7aa2f7;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #9ece6a;
+}
+
+#battery.warning {
+    color: #e0af68;
+}
+
+#battery.critical:not(.charging) {
+    color: #f7768e;
+}
+
 #tray {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 12px;
@@ -55,12 +69,19 @@ window#waybar {
     color: #7aa2f7;
 }
 
-/* Left Group (CPU, Memory, Disk) unified with a shared background */
 #cpu {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 4px 0 10px;
     margin: 6px 0px 6px 3px;
     border-radius: 12px 0px 0px 12px;
+    color: #7aa2f7;
+}
+
+#temperature {
+    background-color: rgba(26, 27, 38, 0.75);
+    padding: 0 4px;
+    margin: 6px 0px;
+    border-radius: 0px;
     color: #7aa2f7;
 }
 
@@ -80,25 +101,38 @@ window#waybar {
     color: #7aa2f7;
 }
 
-/* Media Group (Spotify + Cava) unified with a shared background */
 #custom-spotify {
     background-color: rgba(26, 27, 38, 0.75);
-    padding: 0 6px 0 10px;
-    margin: 6px 0px 6px 3px;
-    border-radius: 12px 0px 0px 12px;
+    padding: 0 10px;
+    margin: 6px 3px;
+    border-radius: 12px;
     color: #7aa2f7;
+}
+
+#custom-spotify.empty {
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    border: none;
 }
 
 #custom-cava {
     background-color: rgba(26, 27, 38, 0.75);
-    padding: 0 4px 0 2px;
-    margin: 6px 3px 6px 0px;
-    border-radius: 0px 12px 12px 0px;
+    padding: 0 8px;
+    margin: 6px 3px;
+    border-radius: 12px;
     color: #7aa2f7;
     min-width: 30px;
 }
 
-/* Right Group (Connectivity: Net Icon, Network Text, and Bluetooth) unified */
+#custom-cava.empty {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    background-color: transparent;
+    border: none;
+}
+
 #custom-net-icon {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 6px 0 10px;
@@ -123,7 +157,6 @@ window#waybar {
     color: #7aa2f7;
 }
 
-/* Workspace container background wrapper */
 #workspaces {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 6px;
