@@ -4,46 +4,44 @@
   font = "Hack Nerd Font 10";
   selection-clipboard = "clipboard";
   render-loading = true;
-  smooth-scroll = true;
 
-  # Scrolling & Zoom 
+  # Scrolling & Zoom
   scroll-step = 40;
   zoom-step = 10;
 
   # Dual Page View Settings
-  pages-per-row = 2;          
-  first-page-column = "1:1";  
+  pages-per-row = 2;
+  first-page-column = "1:1";
 
-  # UI Spacing
-  page-padding = 10;
+  # UI Spacing 
+  page-h-padding = 10;
+  page-v-padding = 10;
   statusbar-h-padding = 10;
   statusbar-v-padding = 5;
+  # Tittles
+  window-title-basename = true;
+  window-title-page = true;
+  statusbar-basename = true;
 
-  # Recolor Settings 
+  # Recolor Settings
   recolor = true;
   recolor-keephue = false;
-  recolor-lightcolor = "#1a1b26"; 
-  recolor-darkcolor = "#7aa2f7";  
+  recolor-lightcolor = "#1a1b26";
+  recolor-darkcolor = "#7aa2f7";
 
-  # Interface Palette 
-  default-bg = "#1a1b26"; 
+  # Interface Palette
+  default-bg = "#1a1b26";
   default-fg = "#c0caf5";
-  
   statusbar-bg = "#16161e";
   statusbar-fg = "#7aa2f7";
-  
   inputbar-bg = "#16161e";
   inputbar-fg = "#c0caf5";
-  
   notification-error-bg = "#f7768e";
   notification-error-fg = "#1a1b26";
-  
   notification-warning-bg = "#e0af68";
   notification-warning-fg = "#1a1b26";
-  
   highlight-color = "#e0af68";
   highlight-active-color = "#7dcfff";
-  
   completion-bg = "#16161e";
   completion-fg = "#c0caf5";
   completion-highlight-bg = "#3b4261";
