@@ -1,17 +1,13 @@
-{ pkgs, ... }:
+{ lib, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█      █   █ █   █▀█ █▀▀ █▀█ █ █ ▀█▀
-# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓      █ █ ▓ ▓░  █ ▓ ▓░█ █ ▓ █ ▓  ▓░
-# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀      ▀▀▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀  ▀ 
+# █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █   █ █   █▀█ █▀▀ █▀█ █ █ ▀█▀
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    █ █ ▓ ▓░  █ ▓ ▓░█ █ ▓ █ ▓  ▓░
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀  ▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # ── Packages ──
-  home.packages = with pkgs; [
-    wleave 
-  ];
-
-  programs.wlogout = {
+ programs.wlogout = {
     enable = true;
+
     layout = [
       {
         label = "lock";
@@ -21,7 +17,7 @@
       }
       {
         label = "logout";
-        action = "loginctl kill-session $XDG_SESSION_ID";
+        action = "hyprctl dispatch exit";
         text = "Logout";
         keybind = "e";
       }
@@ -51,7 +47,10 @@
       }
     ];
 
-  # ── Import ──
-    style = import ./style.nix { inherit pkgs; };
+    # ── Import ──
+    style = import ./style.nix {
+      inherit lib;
+      imgs = ./imgs;
+    };
   };
 }
