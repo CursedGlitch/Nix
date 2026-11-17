@@ -6,15 +6,19 @@
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   home.packages = with pkgs; [
-    thunar                       # File Manager
-    thunar-volman                # Volume manager 
-    thunar-archive-plugin        # Archive integration 
-    thunar-media-tags-plugin     # Media tags viewer 
-    thunar-vcs-plugin            # Version control 
+    (thunar.override {
+      thunarPlugins = [
+        thunar-archive-plugin                                             
+        thunar-media-tags-plugin                           
+        thunar-vcs-plugin                      
+      ];
+    })  
+
+    thunar-volman                # Volume manager                  
     ristretto                    # Image viewer
     file-roller                  # Archive manager 
     ffmpegthumbnailer            # Video thumbnail generator
     webp-pixbuf-loader           # WebP image support 
-    perlPackages.ImageExifTool   # Metadata management
+    perlPackages.ImageExifTool   # Metadata management         
   ];
 }
