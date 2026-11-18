@@ -1,22 +1,44 @@
 #!/usr/bin/env bash
-# ─────────────────────────────────────────────────────────────────────────────
+# ───────────────────────────────────────────────────────────────────────────────────────────
 set -uo pipefail
 
-dir="${XDG_RUNTIME_DIR:-/tmp}/cliphist-picker"
-mkdir -p "$dir"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CACHE_BASE="${XDG_RUNTIME_DIR:-/tmp}/cliphist-picker"
 
-selected=$(
-  cliphist list |
-    fzf --delimiter='\t' \
-      --with-nth='2..' \
-      --no-sort \
-      --exact \
-      --print-query \
-      --prompt='Cliphist > ' \
-      --preview="cliphist-preview {1}" \
-      --preview-window='right,60%,border-left,wrap' \
-      --bind 'enter:accept-or-print-query'
-) || exit 0
+notify() { notify-send "$@" >/dev/null 2>&1 || true; }
+
+for bin in cliphist fzf wl-copy file; do
+    command -v "$bin" >/dev/null 2>&1 ||
+        {
+            notify -u critical "Portapapeles" "Falta '$bin' en el PATH"
+            exit 1
+        }
+done
+
+mkdir -p "$CACHE_BASE"
+find "$CACHE_BASE" -mindepth 1 -maxdepth 1 -type d -mmin +60 -exec rm -rf {} + 2>/dev/null
+
+dir="$(mktemp -d "$CACHE_BASE/run.XXXXXX")"
+export CLIPHIST_CACHE_DIR="$dir"
+trap 'rm -rf "$dir"' EXIT
+
+if [ -z "$(cliphist list)" ]; then
+    notify "Portapapeles" "El historial está vacío"
+    exit 0
+fi
+
+selected="$(
+    cliphist list |
+        fzf --delimiter='\t' \
+            --with-nth='2..' \
+            --no-sort \
+            --exact \
+            --print-query \
+            --prompt='Cliphist > ' \
+            --preview="$SCRIPT_DIR/cliphist-preview.sh {1}" \
+            --preview-window='right,60%,border-left,wrap' \
+            --bind 'enter:accept-or-print-query'
+)" || exit 0
 
 [[ -z ${selected:-} ]] && exit 0
 
@@ -24,22 +46,26 @@ query=$(printf '%s\n' "$selected" | sed -n '1p')
 line=$(printf '%s\n' "$selected" | sed -n '2p')
 
 if [[ ${query,,} == clear ]]; then
-  cliphist wipe
-  rm -rf "$dir"
-  command -v notify-send >/dev/null 2>&1 &&
-    notify-send -a Portapapeles 'Cleared'
-  exit 0
+    cliphist wipe
+    notify -a Portapapeles "Portapapeles" "Historial vaciado"
+    exit 0
 fi
 
 [[ -z $line ]] && exit 0
+
 id=${line%%$'\t'*}
+[[ $id =~ ^[0-9]+$ ]] || exit 0
 tmp="$dir/$id"
 
-cliphist decode "$id" >"$tmp" || exit 1
+if ! cliphist decode "$id" >"$tmp" 2>/dev/null; then
+    notify -u critical "Portapapeles" "No se pudo leer la entrada $id"
+    exit 1
+fi
+
 mime=$(file -b --mime-type "$tmp")
 
 if [[ $mime == image/* ]]; then
-  wl-copy --type "$mime" <"$tmp"
+    wl-copy --type "$mime" <"$tmp"
 else
-  wl-copy <"$tmp"
+    wl-copy <"$tmp"
 fi
