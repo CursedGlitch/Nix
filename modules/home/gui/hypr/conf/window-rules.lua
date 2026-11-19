@@ -2,18 +2,18 @@
 -- █   █ ▀█▀ █▀▄█ █▀▄ █▀█ █   █    █▀█ █ █ █   █▀▀ █▀▀
 -- █ █ ▓  ▓░ █  ▓ █ ▓ █ ▓ █ █ ▓    ▓▀▄ █ ▓ ▓░  ▓▀  ▀▀▓
 -- ▀▀▀▀▀ ▀▀▀ ▀  ▀ ▀▀  ▀▀▀ ▀▀▀▀▀    ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
--- ────────────────────────────────────────────────────────────────────────────────────────────────────── 
+-- ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
 -- ── Terminal ──
-hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, opacity = "0.85 override 0.85 override" }) 
-hl.window_rule({ match = { class = "kitty" }, opacity = "0.85 override 0.85 override" }) 
+hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, opacity = "0.85 override 0.85 override" })
+hl.window_rule({ match = { class = "kitty" }, opacity = "0.85 override 0.85 override" })
 
 -- ── File Manager ──
 -- TUI
-hl.window_rule({ match = { class = "yazi" }, opacity = "0.85 override 0.85 override" }) 
+hl.window_rule({ match = { class = "yazi" }, opacity = "0.85 override 0.85 override" })
 -- GUI
-hl.window_rule({ match = { class = "hyprfm" }, opacity = "0.85 override 0.85 override" }) 
-hl.window_rule({ match = { class = "thunar" }, opacity = "0.85 override 0.85 override" }) 
+hl.window_rule({ match = { class = "hyprfm" }, opacity = "0.85 override 0.85 override" })
+hl.window_rule({ match = { class = "thunar" }, opacity = "0.85 override 0.85 override" })
 
 -- ── Browsers ──
 hl.window_rule({ match = { class = "zen" }, workspace = "1 silent" })
@@ -49,7 +49,7 @@ hl.window_rule({ match = { class = "qbittorrent" }, opacity = "0.90 override 0.8
 -- System Pop-ups
 local popups = {
     "float-btop",
-    "float-calcurse",
+    "float-calcure",
     "float-impala",
     "float-bluetui",
     "cliphist-popup",
