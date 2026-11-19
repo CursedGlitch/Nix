@@ -1,9 +1,9 @@
 { lib, pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▄█ █ █ ▀█▀ █▀█▀█
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    █  ▓ █ ▓  ▓░ █   ▓
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀  ▀ ▀▀  ▀▀▀ ▀   ▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.neovim = {
     enable = true;
@@ -15,19 +15,19 @@
       # ── UI ──
       tokyonight-nvim
       alpha-nvim
-      nvim-web-devicons 
-      nui-nvim 
-      nvim-notify 
+      nvim-web-devicons
+      nui-nvim
+      nvim-notify
       noice-nvim
       dressing-nvim
       indent-blankline-nvim
       nvim-colorizer-lua
-      render-markdown-nvim 
+      render-markdown-nvim
       lualine-nvim
       gitsigns-nvim
       # ── Navigation & Exploration ──
       telescope-nvim
-      plenary-nvim 
+      plenary-nvim
       oil-nvim
       neo-tree-nvim
       flash-nvim
