@@ -1,8 +1,8 @@
--- ────────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█    █   █▀▀ █▀█
 -- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓    ▓░  ▀▀▓ ▓▀
 -- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀    ▀▀▀ ▀▀▀ ▀
--- ────────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 -- ── Client capabilities ──
 local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -69,16 +69,16 @@ vim.lsp.config("ccls", {
 
 -- ── Enable servers ──
 vim.lsp.enable({
-  "pyright",       -- Python
-  "ccls",          -- C / C++
-  "jdtls",         -- Java
-  "rust_analyzer", -- Rust
-  "lua_ls",        -- Lua
-  "nixd",          -- Nix
-  "ts_ls",         -- TypeScript / JavaScript
-  "html",          -- HTML
-  "cssls",         -- CSS
-  "jsonls",        -- JSON
+  "pyright",         -- Python
+  "ccls",            -- C / C++
+  "jdtls",           -- Java
+  "rust_analyzer",   -- Rust
+  "lua_ls",          -- Lua
+  "nixd",            -- Nix
+  "ts_ls",           -- TypeScript / JavaScript
+  "html",            -- HTML
+  "cssls",           -- CSS
+  "jsonls",          -- JSON
 })
 
 -- ── Buffer-local keymaps once a server attaches ──
