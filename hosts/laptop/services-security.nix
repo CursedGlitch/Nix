@@ -45,11 +45,23 @@
 
   # ── Printer ──
   services.printing.enable = true;
+  services.printing.browsed.enable = false;
   services.avahi = {
     enable = true;
     nssmdns4 = true;
     nssmdns6 = true;
     openFirewall = true;
+  };
+  hardware.printers = {
+    ensureDefaultPrinter = "HP_Smart_Tank_580-590_series";
+    ensurePrinters = [
+      {
+        name = "HP_Smart_Tank_580-590_series";
+        location = "Home";
+        deviceUri = "ipp://HP644ED78F0B6A.local:631/ipp/print?waitprinter=false&waitjob=false";
+        model = "everywhere";
+      }
+    ];
   };
   services.gvfs.enable = true;
   services.udisks2.enable = true;
