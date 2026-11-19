@@ -21,7 +21,7 @@
         source = "auto";
       };
 
-      # ── Visualizer UI output para terminal ──
+      # ── Visualizer UI output ──
       output = {
         method = "ncurses";
       };
