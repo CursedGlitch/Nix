@@ -13,24 +13,24 @@
 
     settings = {
       font = "Hack Nerd Font 12";
-      modes                = "drun,run,filebrowser,window";
-      show-icons           = true;
-      icon-theme           = "Tela-circle-black";
-      "display-drun"       = "APPS";
-      "display-run"        = "RUN";
+      modes = "drun,run,filebrowser,window";
+      show-icons = true;
+      icon-theme = "Tela-circle-black";
+      "display-drun" = "APPS";
+      "display-run" = "RUN";
       "display-filebrowser" = "FILES";
-      "display-window"     = "WINDOW";
+      "display-window" = "WINDOW";
       "drun-display-format" = "{name}";
-      "hover-select"       = true;
-      "disable-history"    = true;
-      "sort"               = true;
-      "case-sensitive"     = false;
-      "cycle"              = true;
-      "kb-row-up"          = "Alt+k";
-      "kb-row-down"        = "Alt+j";
-      "kb-accept-entry"    = "Return,KP_Enter";
-      "ml-row-down"        = "ScrollDown";
-      "ml-row-up"          = "ScrollUp";
+      "hover-select" = true;
+      "disable-history" = true;
+      "sort" = true;
+      "case-sensitive" = false;
+      "cycle" = true;
+      "kb-row-up" = "Up,Alt+k";
+      "kb-row-down" = "Down,Alt+j";
+      "kb-accept-entry" = "Return,KP_Enter";
+      "ml-row-down" = "ScrollDown";
+      "ml-row-up" = "ScrollUp";
     };
   };
 
