@@ -41,10 +41,9 @@ window#waybar {
 }
 
 #battery {
-    background-color: rgba(26, 27, 38, 0.75);
-    padding: 0 12px;
-    margin: 6px 3px;
-    border-radius: 12px;
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
     color: #7aa2f7;
 }
 
@@ -58,6 +57,29 @@ window#waybar {
 }
 
 #battery.critical:not(.charging) {
+    color: #f7768e;
+}
+
+#battery-mode {
+    background-color: #1a1b26;
+    padding: 0 12px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    color: #7aa2f7;
+}
+
+#custom-power-profile {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    color: #7aa2f7;
+}
+
+#custom-power-profile.power-saver {
+    color: #9ece6a;
+}
+
+#custom-power-profile.performance {
     color: #f7768e;
 }
 
@@ -141,12 +163,25 @@ window#waybar {
     color: #7aa2f7;
 }
 
+#custom-net-icon.disconnected {
+    color: #f7768e;
+}
+
+#custom-net-icon.ethernet {
+    color: #9ece6a;
+}
+
 #network {
     background-color: rgba(26, 27, 38, 0.75);
     padding: 0 6px;
     margin: 6px 0px;
     border-radius: 0px;
     color: #7aa2f7;
+}
+
+#network.disconnected,
+#network.linked {
+    color: #f7768e;
 }
 
 #bluetooth {
