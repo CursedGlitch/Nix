@@ -27,13 +27,14 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # ── User Configuration ──
-  users.users.crow = {
+  users.users.crowy = {
     isNormalUser = true;
     description = "CursedGlitch";
     extraGroups = [ "wheel" "video" "audio" "storage" "docker" "wireshark" "lp" "i2c" "gamemode" ];
     shell = pkgs.fish;
+    # SSH Key
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHee+6dXm/I8la39mQtsctBX2tkf2cD1pdglqO>
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHee+6dXm/I8la39mQtsctBX2tkf2cD1pdglqO+RLGx/ crow@pc"
     ];
   };
 
@@ -61,6 +62,7 @@
     ./hardware-bluetooth.nix
     ./hardware-power.nix
     ./locale-fonts.nix
+    ./megaman.nix
     ./programs-packages.nix
     ./services-security.nix
     ./ssh.nix
