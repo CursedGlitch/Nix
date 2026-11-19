@@ -20,7 +20,6 @@ let
   waybarConfig =
     base
     // lib.optionalAttrs isLaptop {
-      modules-right = insertBefore "tray" "battery" base.modules-right;
       battery = {
         interval = 10;
         states = {
@@ -43,6 +42,42 @@ let
           "󰁹"
         ];
         tooltip-format = "{capacity}% • {timeTo}";
+      };
+      modules-right = insertBefore "tray" "group/battery-mode" base.modules-right;
+      "group/battery-mode" = {
+        orientation = "horizontal";
+        modules = [
+          "custom/power-profile"
+          "battery"
+        ];
+      };
+      "custom/power-profile" = {
+        exec = "$HOME/Nix/modules/home/scripts/power-profile.sh status";
+        interval = 2;
+        return-type = "json";
+        tooltip = true;
+        on-click = "$HOME/Nix/modules/home/scripts/power-profile.sh toggle";
+        on-click-middle = "$HOME/Nix/modules/home/scripts/power-profile.sh balanced";
+        on-scroll-up = "$HOME/Nix/modules/home/scripts/power-profile.sh performance";
+        on-scroll-down = "$HOME/Nix/modules/home/scripts/power-profile.sh power-saver";
+      };
+      "custom/net-icon" = {
+        exec = "$HOME/Nix/modules/home/scripts/net-icon.sh";
+        interval = 3;
+        return-type = "json";
+        tooltip = false;
+        on-click = "kitty --class float-impala -e impala";
+      };
+      network = {
+        interval = 3;
+        format-wifi = "{signalStrength}%";
+        format-ethernet = "{ifname}";
+        format-linked = "Sin IP";
+        format-disconnected = "Desconectado";
+        tooltip-format-wifi = "{essid}\n{signalStrength}% · {ipaddr}\n󰁅 {bandwidthDownBytes}  󰁆 {bandwidthUpBytes}";
+        tooltip-format-ethernet = "{ifname} · {ipaddr}/{cidr}\n󰁅 {bandwidthDownBytes}  󰁆 {bandwidthUpBytes}";
+        tooltip-format-disconnected = "Sin conexión";
+        on-click = "kitty --class float-impala -e impala";
       };
     };
 in
