@@ -28,6 +28,11 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Secrets
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Browsers
     # Zen
@@ -78,7 +83,9 @@
           # Hardware profiles
           inputs.nixos-hardware.nixosModules.common-cpu-amd
           inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
-          # Integrate Home Manager
+          # Secrets management
+          inputs.sops-nix.nixosModules.sops
+          # Integrate Home-Manager
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -99,7 +106,9 @@
           # Hardware profiles
           inputs.nixos-hardware.nixosModules.common-cpu-intel
           inputs.nixos-hardware.nixosModules.common-pc-ssd
-          # Integrate Home-Manager into the system build.
+          # Secrets management
+          inputs.sops-nix.nixosModules.sops
+          # Integrate Home-Manager 
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
