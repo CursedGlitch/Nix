@@ -36,9 +36,9 @@
   services.postgresql = {
     enable = true;
     package = pkgs.postgresql_17;
-    ensureDatabases = [ "crow" ];
+    ensureDatabases = [ "crowy" ];
     ensureUsers = [{
-      name = "crow";
+      name = "crowy";
       ensureDBOwnership = true;
     }];
   };
