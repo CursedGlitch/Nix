@@ -1,15 +1,16 @@
 { config, pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ █▀▀ ▀█▀ █   █ █▀█ █▀█ █ █    █▀█ █▀█ █▀▀ █ █ █▀█ █▀▀ █▀▀ █▀▀
 # █  ▓ ▓▀   ▓░ █ █ ▓ █ ▓ ▓▀▄ ▓▀▄    ▓▀  █▀▓ ▓░  ▓▀▄ █▀▓ ▓░█ ▓▀  ▀▀▓
 # ▀  ▀ ▀▀▀  ▀  ▀▀▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀    ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
+  # ── Programs ──
   home.packages = with pkgs; [
     bandwhich    # CLI displaying current network utilization by process
-    ethtool      # Querying & Controlling network driver and hardware 
+    ethtool      # Querying & Controlling network driver and hardware
     iw           # Controlling wireless devices using nl80211
-    mtr          # Network diagnostic tool combining traceroute & ping 
+    mtr          # Network diagnostic tool combining traceroute & ping
     nmap         # Network exploration tool and security scanner
     netscanner   # Network exploration tool and security scanner
     tcpdump      # Powerful command-line packet analyzer / sniffer
