@@ -10,7 +10,7 @@ notify() { notify-send "$@" >/dev/null 2>&1 || true; }
 for bin in cliphist fzf wl-copy file; do
     command -v "$bin" >/dev/null 2>&1 ||
         {
-            notify -u critical "Portapapeles" "Falta '$bin' en el PATH"
+            notify -u critical "Cliphist" "Falta '$bin' en el PATH"
             exit 1
         }
 done
@@ -23,7 +23,7 @@ export CLIPHIST_CACHE_DIR="$dir"
 trap 'rm -rf "$dir"' EXIT
 
 if [ -z "$(cliphist list)" ]; then
-    notify "Portapapeles" "El historial está vacío"
+    notify "Cliphist" "Empty"
     exit 0
 fi
 
@@ -47,7 +47,7 @@ line=$(printf '%s\n' "$selected" | sed -n '2p')
 
 if [[ ${query,,} == clear ]]; then
     cliphist wipe
-    notify -a Portapapeles "Portapapeles" "Historial vaciado"
+    notify -a Portapapeles "Cliphist" "Empty"
     exit 0
 fi
 
@@ -58,7 +58,7 @@ id=${line%%$'\t'*}
 tmp="$dir/$id"
 
 if ! cliphist decode "$id" >"$tmp" 2>/dev/null; then
-    notify -u critical "Portapapeles" "No se pudo leer la entrada $id"
+    notify -u critical "Cliphist" "???? $id"
     exit 1
 fi
 
