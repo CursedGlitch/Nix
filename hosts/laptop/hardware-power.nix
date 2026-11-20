@@ -6,8 +6,6 @@
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # ── Power Management ──
-  # PPD sustituye a TLP: permite cambiar de perfil en caliente
-  # (powerprofilesctl cycle), necesario para el botón de Waybar.
   services.power-profiles-daemon.enable = true;
   services.tlp.enable = false;
 
