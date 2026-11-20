@@ -1,8 +1,8 @@
--- ────────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█ █▀▀    █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀
 -- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓ ▀▀▓    ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█
 -- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀
--- ────────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 local function setup(name, opts)
   local ok, mod = pcall(require, name)
@@ -225,17 +225,8 @@ setup("project", {
   silent_chdir = true,
   detection_methods = { "pattern" },
   patterns = {
-    ".git",
-    "flake.nix",
-    "package.json",
-    "Cargo.toml",
-    "go.mod",
-    "pyproject.toml",
-    "pom.xml",
-    "build.gradle",
-    "build.gradle.kts",
-    "Makefile",
-    "CMakeLists.txt",
-    "stylua.toml",
+    ".git", "flake.nix", "package.json", "Cargo.toml",
+    "go.mod", "pyproject.toml", "pom.xml", "build.gradle",
+    "build.gradle.kts", "Makefile", "CMakeLists.txt", "stylua.toml",
   },
 })
