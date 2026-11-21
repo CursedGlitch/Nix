@@ -1,9 +1,9 @@
 { config, lib, pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # ▀█▀ █▀▄█ ▀█▀ █▀▀ █  
 #  ▓░ █  ▓  ▓░ ▓▀  ▓░ 
 # ▀▀▀ ▀  ▀  ▀  ▀▀▀ ▀▀▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # ── Firmware ──
   hardware.enableRedistributableFirmware = true;
@@ -18,10 +18,10 @@
 
     # ── Driver packages ── 
     extraPackages = with pkgs; [
-      intel-media-driver      # VA-API user-mode driver
-      vpl-gpu-rt              # Intel Video Processing
-      vulkan-loader           # Vulkan ICD loader
-      intel-compute-runtime   # OpenCL
+      intel-media-driver        # VA-API user-mode driver
+      vpl-gpu-rt                # Intel Video Processing
+      vulkan-loader             # Vulkan ICD loader
+      intel-compute-runtime     # OpenCL
     ];
     # 32-bit VA-API   
     extraPackages32 = with pkgs.pkgsi686Linux; [
