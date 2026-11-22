@@ -1,8 +1,8 @@
 { config, pkgs, ... }:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀▄█ ▀█▀ ▓░█      █▀▀ █▀▀ █ █
-# █  ▓  ▓░ ▄▀▄      ▀▀▓ ▀▀▓ █▀▓
-# ▀  ▀ ▀▀▀ ▀ ▀      ▀▀▀ ▀▀▀ ▀ ▀
+# █▀▄█ ▀█▀ ▓░█    █▀▀ █▀▀ █ █
+# █  ▓  ▓░ ▄▀▄    ▀▀▓ ▀▀▓ █▀▓
+# ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   services.openssh = {
@@ -59,9 +59,9 @@
 
   # ── Programs ──
   environment.systemPackages = with pkgs; [ 
-    openssh
-    sshfs
-    mosh
-    tailscale  
+    openssh     # OpenSSH client and server utilities
+    sshfs       # Filesystem client based on the SSH File Transfer Protocol
+    mosh        # Mobile Shell tool & remote terminal connections over UDP
+    tailscale   # Tailscale mesh VPN command-line client tooling
   ];
 }
