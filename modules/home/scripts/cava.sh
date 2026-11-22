@@ -96,7 +96,7 @@ main() {
         shown[i]=$s
       done
       emit_levels
-      continue
+      continue 
     fi
 
     # ── Silent ──
