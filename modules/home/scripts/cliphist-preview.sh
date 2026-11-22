@@ -46,4 +46,4 @@ text/* | application/json | application/xml | application/javascript | applicati
     echo "Tipo: $mime"
     echo "Tamaño: $(du -h "$tmp" | cut -f1)"
     ;;
-esac
+esac 
