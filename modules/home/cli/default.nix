@@ -1,37 +1,43 @@
 { config, pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ █   ▀█▀
 # ▓░  ▓░   ▓░
 # ▀▀▀ ▀▀▀ ▀▀▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # ── Packages ──
   home.packages = with pkgs; [
 
     # Tools
-    bat            # Cat clone
-    curlie         # Frontend for curl that adds ease of use
-    delta          # Syntax-highlighting pager git, diff, and grep
-    duf            # Disk usage/free
-    dust           # Du disk usage
-    eza            # ls with icons and colors
-    fd             # alternative to find
-    glow           # Markdown renderer
-    grc            # Generic colorizer for command-line output
-    procs          # ps written in Rust
-    ripgrep        # Search tool that recursively searches directories
-    yq             # Command-line YAML, JSON, XML, TOML and CSV processor
+    bat                    # Cat Clone
+    curlie                 # Frontend Curl 
+    delta                  # Syntax-Highlighting Pager git, diff & grep
+    duf                    # Disk usage/free
+    dust                   # Du disk usage
+    eza                    # ls with icons and colors
+    fd                     # Find Alternative
+    glow                   # Markdown Renderer
+    grc                    # Generic Colorizer Command-Line Output
+    procs                  # ps written in Rust
+    ripgrep                # Search Tool Directories
+    yq                     # Command-Line YAML, JSON, XML, TOML & CSV Processor 
+    # NixOS & Hardware
+    nix-index              # Index files for nixpkgs
+    nix-output-monitor     # Monitor Nix builds and display output
+    nix-tree               # Interactive terminal viewer
+    nvd                    # Package-level diff tool NixOS / Home Manager generations
+    nvtopPackages.nvidia   # GPU load/temperature monitor 
     # System & Clipboard
-    chafa          # Terminal image renderer
-    cliphist       # Clipboard history manager
-    file           # Type/MIME entry
-    libnotify      # Library for sending desktop notifications
-    qrencode       # Encode data into QR code images
-    wl-clipboard   # Command-line copy/paste utilities
+    chafa                  # Terminal Image Renderer
+    cliphist               # Clipboard History Manager
+    file                   # Type/MIME entry
+    libnotify              # Library Desktop Notifications
+    qrencode               # Data into QR Code Images
+    wl-clipboard           # Copy/Paste Utilities
     # Terminal Fun & Visuals
-    unimatrix      # Classic Matrix digital rain
-    lavat          # Lava lamp
-    clock-rs       # Digital clock
+    unimatrix              # Matrix Digital Rain
+    lavat                  # Lava Lamp
+    clock-rs               # Digital Clock 
   ];
 
   # ── Modules ──
