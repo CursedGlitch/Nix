@@ -5,7 +5,6 @@ configuration {
     sidebar-mode:       false;
 }
 
-/* Global Color Palette */
 * {
     background:     #1a1b26cc;
     foreground:     #c0caf5FF;
@@ -18,29 +17,27 @@ configuration {
     font:             "Hack Nerd Font 10";
 }
 
-/* Main window dimensions and visual properties */
 window {
     transparency:     "real";
     background-color: @background;
     border:           1px;
     border-color:     #4148684d;
     border-radius:    16px;
-    width:            991px;
-    height:           684px;
+    width:            949px;
+    height:           582px;
     location:         center;
     anchor:           center;
     enabled:          true;
 }
 
-/* Main container padding and layout spacing */
 mainbox {
-    padding:          34px;
-    spacing:          15px;
+    padding:          16px;
+    spacing:          12px;
     children:         [ inputbar, listview ];
 }
 
 inputbar {
-    enabled:          true;
+    enabled:          false;
     padding:          0px;
     margin:           0px;
     children:         [ entry ];
@@ -53,7 +50,6 @@ entry {
     cursor:           text;
 }
 
-/* Listview */
 listview {
     columns:          3;
     lines:            3;
@@ -61,10 +57,9 @@ listview {
     dynamic:          false;
     fixed-columns:    true;
     layout:           vertical;
-    spacing:          15px;
+    spacing:          12px;
 }
 
-/* Element styling within the grid */
 element {
     orientation:      vertical;
     padding:          5px;
@@ -76,13 +71,11 @@ element {
     children:         [ element-icon ];
 }
 
-/* Highlight style */
 element selected.normal {
     background-color: @selected;
     border-color:     @active;
 }
 
-/* Image preview icon sizing and alignment */
 element-icon {
     size:             160px;
     cursor:           inherit;
@@ -90,7 +83,6 @@ element-icon {
     vertical-align:   0.5;
 }
 
-/* Disable text display to show only image thumbnails */
 element-text {
     enabled:          false;
 }
