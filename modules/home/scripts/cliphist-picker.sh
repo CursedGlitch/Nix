@@ -2,48 +2,71 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
 set -uo pipefail
 
-id=${1:?falta el id de cliphist}
-[[ $id =~ ^[0-9]+$ ]] || {
-    echo "Id no válido: $id"
-    exit 0
-}
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CACHE_BASE="${XDG_RUNTIME_DIR:-/tmp}/cliphist-picker"
 
-dir="${CLIPHIST_CACHE_DIR:-${XDG_RUNTIME_DIR:-/tmp}/cliphist-picker}"
-mkdir -p "$dir"
+notify() { notify-send "$@" >/dev/null 2>&1 || true; }
+
+for bin in cliphist fzf wl-copy file; do
+    command -v "$bin" >/dev/null 2>&1 ||
+        {
+            notify -u critical "Cliphist" "Falta '$bin' en el PATH"
+            exit 1
+        }
+done
+
+mkdir -p "$CACHE_BASE"
+find "$CACHE_BASE" -mindepth 1 -maxdepth 1 -type d -mmin +60 -exec rm -rf {} + 2>/dev/null
+
+dir="$(mktemp -d "$CACHE_BASE/run.XXXXXX")"
+export CLIPHIST_CACHE_DIR="$dir"
+trap 'rm -rf "$dir"' EXIT
+
+if [ -z "$(cliphist list)" ]; then
+    notify "Cliphist" "Empty"
+    exit 0
+fi
+
+selected="$(
+    cliphist list |
+        fzf --delimiter='\t' \
+            --with-nth='2..' \
+            --no-sort \
+            --exact \
+            --layout=reverse \
+            --print-query \
+            --prompt='Cliphist > ' \
+            --preview="$SCRIPT_DIR/cliphist-preview.sh {1}" \
+            --preview-window='right,60%,border-left,wrap' \
+            --bind 'enter:accept-or-print-query'
+)" || exit 0
+
+[[ -z ${selected:-} ]] && exit 0
+
+query=$(printf '%s\n' "$selected" | sed -n '1p')
+line=$(printf '%s\n' "$selected" | sed -n '2p')
+
+if [[ ${query,,} == clear ]]; then
+    cliphist wipe
+    notify -a Portapapeles "Cliphist" "Empty"
+    exit 0
+fi
+
+[[ -z $line ]] && exit 0
+
+id=${line%%$'\t'*}
+[[ $id =~ ^[0-9]+$ ]] || exit 0
 tmp="$dir/$id"
 
-if [[ ! -s $tmp ]]; then
-    if ! cliphist decode "$id" >"$tmp" 2>/dev/null; then
-        rm -f "$tmp"
-        echo "No se pudo leer esta entrada"
-        exit 0
-    fi
+if ! cliphist decode "$id" >"$tmp" 2>/dev/null; then
+    notify -u critical "Cliphist" "???? $id"
+    exit 1
 fi
 
 mime=$(file -b --mime-type "$tmp")
-cols=${FZF_PREVIEW_COLUMNS:-60}
-lines=${FZF_PREVIEW_LINES:-30}
-dim="${cols}x${lines}"
 
-case $mime in
-image/*)
-    if [[ -n ${KITTY_WINDOW_ID:-}${GHOSTTY_RESOURCES_DIR:-} ]] && command -v kitten >/dev/null 2>&1; then
-        kitten icat --clear --transfer-mode=memory --unicode-placeholder --stdin=no \
-            --scale-up=yes --place="${dim}@0x0" "$tmp" | sed '$d' | sed $'$s/$/\e[m/' || true
-    elif command -v chafa >/dev/null 2>&1; then
-        chafa --format=symbols --animate=off --size="$dim" "$tmp"
-    else
-        echo "Imagen: $mime"
-        echo "Tamaño: $(du -h "$tmp" | cut -f1)"
-    fi
-    ;;
-text/* | application/json | application/xml | application/javascript | application/yaml | application/toml)
-    head -c 4000 -- "$tmp" |
-        sed -e $'s/\x1b\\[[0-9;?]*[a-zA-Z]//g' -e $'s/\x1b\\][^\x07]*\x07//g' |
-        tr -d '\000-\010\013\014\016-\037'
-    ;;
-*)
-    echo "Tipo: $mime"
-    echo "Tamaño: $(du -h "$tmp" | cut -f1)"
-    ;;
-esac
+if [[ $mime == image/* ]]; then
+    wl-copy --type "$mime" <"$tmp" >/dev/null 2>&1
+else
+    wl-copy <"$tmp" >/dev/null 2>&1
+fi
