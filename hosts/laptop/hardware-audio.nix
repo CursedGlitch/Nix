@@ -1,8 +1,8 @@
 { pkgs, ... }:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀▄█ ▀█▀ ▓░█      █ █ █▀█ █▀█ █▀▄ █   █ █▀█ █▀█ █▀▀      █▀█ █ █ █▀▄ ▀█▀ █▀█
-# █  ▓  ▓░ ▄▀▄      █▀▓ █▀▓ ▓▀▄ █ ▓ █ █ ▓ █▀▓ ▓▀▄ ▓▀       █▀▓ █ ▓ █ ▓  ▓░ █ ▓
-# ▀  ▀ ▀▀▀ ▀ ▀      ▀ ▀ ▀ ▀ ▀ ▀ ▀▀  ▀▀▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀      ▀ ▀ ▀▀▀ ▀▀  ▀▀▀ ▀▀▀
+# █▀▄█ ▀█▀ ▓░█    █ █ █▀█ █▀█ █▀▄ █   █ █▀█ █▀█ █▀▀    █▀█ █ █ █▀▄ ▀█▀ █▀█
+# █  ▓  ▓░ ▄▀▄    █▀▓ █▀▓ ▓▀▄ █ ▓ █ █ ▓ █▀▓ ▓▀▄ ▓▀     █▀▓ █ ▓ █ ▓  ▓░ █ ▓
+# ▀  ▀ ▀▀▀ ▀ ▀    ▀ ▀ ▀ ▀ ▀ ▀ ▀▀  ▀▀▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀    ▀ ▀ ▀▀▀ ▀▀  ▀▀▀ ▀▀▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {   
   # ── Audio ──
@@ -39,11 +39,11 @@
 
   # ── Multimedia Codecs ── 
   environment.systemPackages = with pkgs; [
-    gst_all_1.gstreamer          # Core GStreamer multimedia framework
-    gst_all_1.gst-plugins-base   # Essential GStreamer plugins
-    gst_all_1.gst-plugins-good   # GStreamer plugins under LGPL
-    gst_all_1.gst-plugins-bad    # Set of GStreamer plugins that need more quality/testing
-    gst_all_1.gst-plugins-ugly   # Set of GStreamer plugins with potential distribution issues
-    gst_all_1.gst-libav          # GStreamer plugin for Libav/FFmpeg integration
+    gst_all_1.gstreamer                         # Core GStreamer multimedia framework
+    gst_all_1.gst-plugins-base                  # Essential GStreamer plugins
+    gst_all_1.gst-plugins-good                  # GStreamer plugins under LGPL
+    gst_all_1.gst-plugins-bad                   # Set of GStreamer plugins that need more quality/testing
+    gst_all_1.gst-plugins-ugly                  # Set of GStreamer plugins with potential distribution issues
+    gst_all_1.gst-libav                         # GStreamer plugin for Libav/FFmpeg integration
   ];
 }
