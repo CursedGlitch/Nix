@@ -62,7 +62,7 @@
   confirm = {
     border = { fg = "#3b4261"; };
     title = { fg = "#7aa2f7"; bold = true; };
-    btn_yes = { fg = "#1a1b26"; bg = "#9ece6a"; bold = true; };
+    btn_yes = { fg = "#1a1b26"; bg = "#9ece6a"; bold = true; }; 
     btn_no = { fg = "#1a1b26"; bg = "#f7768e"; bold = true; };
   };
 
