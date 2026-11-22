@@ -16,7 +16,7 @@
       jq              # JSON preview
       p7zip           # Compresser preview
       poppler-utils   # PDF preview
-      resvg           # SVG preview
+      resvg           # SVG preview 
     ];
 
     # ── Plugins ──
