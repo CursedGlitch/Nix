@@ -4,7 +4,6 @@
 # █  ▓  ▓░ ▄▀▄    █▀▓ █▀▓ ▓▀▄ █ ▓ █ █ ▓ █▀▓ ▓▀▄ ▓▀     ▓▀  █ ▓ █ █ ▓ ▓▀  ▓▀▄
 # ▀  ▀ ▀▀▀ ▀ ▀    ▀ ▀ ▀ ▀ ▀ ▀ ▀▀  ▀▀▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀    ▀   ▀▀▀ ▀▀▀▀▀ ▀▀▀ ▀ ▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-
 {
   # ── Power management ──
   services.power-profiles-daemon.enable = true; # Power-profiles-daemon for power profile management
