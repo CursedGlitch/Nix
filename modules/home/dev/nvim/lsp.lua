@@ -1,8 +1,8 @@
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█    █   █▀▀ █▀█
--- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓    ▓░  ▀▀▓ ▓▀
+-- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓    ▓░  ▀▀▓ ▓▀ 
 -- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀    ▀▀▀ ▀▀▀ ▀
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 -- ── Client capabilities ──
 local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -19,7 +19,11 @@ vim.diagnostic.config({
   update_in_insert = false,
   severity_sort = true,
   float = { border = "rounded", source = true },
-  jump = { float = true },
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+    end,
+  },
 })
 
 -- ── Global defaults for every server ──
@@ -33,7 +37,10 @@ vim.lsp.config("lua_ls", {
     Lua = {
       runtime = { version = "LuaJIT" },
       diagnostics = { globals = { "vim" } },
-      workspace = { checkThirdParty = false },
+      workspace = {
+        checkThirdParty = false,
+        library = { vim.env.VIMRUNTIME },
+      },
       telemetry = { enable = false },
       hint = { enable = true },
     },
@@ -60,6 +67,24 @@ vim.lsp.config("nixd", {
   },
 })
 
+vim.lsp.config("gopls", {
+  settings = {
+    gopls = {
+      usePlaceholders = true,
+      completeUnimported = true,
+      analyses = { unusedparams = true },
+      hints = {
+        assignVariableTypes = true,
+        compositeLiteralFields = true,
+        constantValues = true,
+        functionTypeParameters = true,
+        parameterNames = true,
+        rangeVariableTypes = true,
+      },
+    },
+  },
+})
+
 vim.lsp.config("ccls", {
   root_dir = function(bufnr, on_dir)
     local root = vim.fs.root(bufnr, { "compile_commands.json", ".ccls", ".git" })
@@ -70,15 +95,17 @@ vim.lsp.config("ccls", {
 -- ── Enable servers ──
 vim.lsp.enable({
   "pyright",         -- Python
-  "ccls",            -- C / C++
+  "gopls",           -- Go
+  "ccls",            -- C/C++
   "jdtls",           -- Java
   "rust_analyzer",   -- Rust
   "lua_ls",          -- Lua
   "nixd",            -- Nix
-  "ts_ls",           -- TypeScript / JavaScript
+  "ts_ls",           -- TypeScript/JavaScript
   "html",            -- HTML
   "cssls",           -- CSS
   "jsonls",          -- JSON
+  "bashls",          -- Bash
 })
 
 -- ── Buffer-local keymaps once a server attaches ──
@@ -100,7 +127,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gd", vim.lsp.buf.definition, "Go to definition")
     map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
     map("n", "K", vim.lsp.buf.hover, "Hover documentation")
-    map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
+    map("n", "gri", vim.lsp.buf.implementation, "Go to implementation")
     map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
     map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
     map("n", "<leader>D", vim.lsp.buf.type_definition, "Type definition")
