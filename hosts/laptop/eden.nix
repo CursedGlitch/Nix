@@ -5,7 +5,7 @@
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀  ▀▀▀ ▀  ▀    ▀▀▀ ▀▀▀▀▀ ▀▀▀  ▀  ▀▀▀ ▀ ▀    ▀▀▀ ▀   ▀ ▀▀▀ ▀▀▀ ▀ ▀  ▀  ▀▀▀ ▀ ▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  imports = [ inputs.eden.nixosModules.default ];
+  imports = [ inputs.eden.nixosModules.default ]; 
 
   programs.eden = {
     enable = true;
