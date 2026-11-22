@@ -1,8 +1,8 @@
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█    █ █ █▀▀ ▓ ▓ █▀█▀█ █▀█ █▀█ █▀▀
 -- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓    ▓▀▄ ▓▀  ▀█▀ █   ▓ █▀▓ ▓▀  ▀▀▓
--- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀    ▀ ▀ ▀▀▀  ▀  ▀   ▀ ▀ ▀ ▀   ▀▀▀
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀    ▀ ▀ ▀▀▀  ▀  ▀   ▀ ▀ ▀ ▀   ▀▀▀ 
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -17,7 +17,7 @@ map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 map("n", "<S-Tab>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
--- ── Windows ──
+-- ── Windows Navigation & Resizing ──
 map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
 map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
@@ -27,11 +27,11 @@ map("n", "<C-Down>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
 map("n", "<C-Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window width" })
 map("n", "<C-Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
 
--- ── Move lines / blocks ──
+-- ── Move lines / blocks in Visual Mode ──
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
--- ── Telescope ──
+-- ── Telescope Fuzzy Finder ──
 map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
 map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Live grep" })
 map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "Grep word under cursor" })
@@ -42,27 +42,33 @@ map("n", "<leader>fk", "<cmd>Telescope keymaps<CR>", { desc = "Keymaps" })
 map("n", "<leader>fd", "<cmd>Telescope diagnostics<CR>", { desc = "Diagnostics" })
 map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "Document symbols" })
 
--- ── Explorer ──
+-- ── File Explorer ──
 map("n", "<leader>E", "<cmd>Neotree toggle<CR>", { desc = "Toggle Neo-tree" })
 
--- ── Flash motions ──
-map({ "n", "x", "o" }, "s", function() require("flash").jump() end, { desc = "Flash jump" })
-map({ "n", "x", "o" }, "S", function() require("flash").treesitter() end, { desc = "Flash treesitter" })
+-- ── Flash Motion ──
+map({ "n", "x", "o" }, "s", function()
+  require("flash").jump()
+end, { desc = "Flash jump" })
+map({ "n", "x", "o" }, "S", function()
+  require("flash").treesitter()
+end, { desc = "Flash treesitter" })
 
 -- ── Treesj ──
-map("n", "<leader>j", function() require("treesj").toggle() end, { desc = "Toggle split/join block" })
+map("n", "<leader>j", function()
+  require("treesj").toggle()
+end, { desc = "Toggle split/join block" })
 
--- ── Trouble ──
+-- ── Trouble Diagnostics & Quickfix ──
 map("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<CR>", { desc = "Diagnostics (Trouble)" })
 map("n", "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", { desc = "Buffer diagnostics" })
 map("n", "<leader>xs", "<cmd>Trouble symbols toggle focus=false<CR>", { desc = "Symbols (Trouble)" })
 map("n", "<leader>xq", "<cmd>Trouble qflist toggle<CR>", { desc = "Quickfix list" })
 map("n", "<leader>xl", "<cmd>Trouble loclist toggle<CR>", { desc = "Location list" })
 
--- ── Aerial ──
+-- ── Aerial Code Outline ──
 map("n", "<leader>o", "<cmd>AerialToggle<CR>", { desc = "Toggle code outline" })
 
--- ── Formatting ──
+-- ── Code Formatting Keymaps & User Command ──
 map({ "n", "v" }, "<leader>cf", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer/selection" })
@@ -71,33 +77,42 @@ vim.api.nvim_create_user_command("Format", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
 
--- ── Search & replace ──
+-- ── Search & Replace ──
 map("n", "<leader>sr", "<cmd>GrugFar<CR>", { desc = "Search and replace in project" })
 
--- ── Diagnostics float ──
+-- ── Diagnostics Floating & Navigation ──
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
-map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Previous diagnostic" })
-map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next diagnostic" })
+map("n", "[d", function()
+  vim.diagnostic.jump({ count = -1 })
+end, { desc = "Previous diagnostic" })
+map("n", "]d", function()
+  vim.diagnostic.jump({ count = 1 })
+end, { desc = "Next diagnostic" })
 
 -- ── Dashboard ──
 map("n", "<leader>db", "<cmd>Alpha<CR>", { desc = "Open dashboard" })
 
--- ── Terminal ──
-map("t", "<M-\\>", "<C-\\><C-n><cmd>ToggleTerm<CR>", { desc = "Toggle terminal" })
+-- ── Terminal Integration ──
+map("t", "<M-\\>", "<C-\\><C-n><cmd>ToggleTerm<CR>", { desc = "Toggle terminal" }) 
 
--- ── Compile & run current file (<M-r>) ──
+-- ── Compile & Run Current File Function ──
 local function run_current_file()
-  vim.cmd.write()
+  if vim.api.nvim_buf_get_name(0) == "" then
+    vim.notify("Guarda el buffer antes de ejecutarlo", vim.log.levels.WARN)
+    return
+  end
 
+  vim.cmd.write()
+  -- Extract file attributes and path details from the current buffer
   local ft = vim.bo.filetype
   local file = vim.fn.expand("%:t")
   local name = vim.fn.expand("%:t:r")
   local dir = vim.fn.expand("%:p:h")
-
+  -- Check if a specific configuration/build file exists in the directory
   local function exists(path)
     return vim.fn.filereadable(dir .. "/" .. path) == 1
   end
-
+  -- Generate standard compilation output binary name and execute command
   local function out(bin)
     return " -o " .. vim.fn.shellescape(bin) .. " && ./" .. vim.fn.shellescape(bin)
   end
@@ -112,12 +127,10 @@ local function run_current_file()
       cmd = "javac " .. vim.fn.shellescape(file) .. " && java " .. vim.fn.shellescape(name)
     end
   elseif ft == "c" then
-    cmd = exists("Makefile")
-        and ("make && ./" .. vim.fn.shellescape(name))
+    cmd = exists("Makefile") and ("make && ./" .. vim.fn.shellescape(name))
       or ("gcc -std=c17 -Wall -Wextra " .. vim.fn.shellescape(file) .. out(name))
   elseif ft == "cpp" then
-    cmd = exists("Makefile")
-        and ("make && ./" .. vim.fn.shellescape(name))
+    cmd = exists("Makefile") and ("make && ./" .. vim.fn.shellescape(name))
       or ("g++ -std=c++17 -Wall -Wextra " .. vim.fn.shellescape(file) .. out(name))
   elseif ft == "rust" then
     cmd = exists("Cargo.toml") and "cargo run" or ("rustc " .. vim.fn.shellescape(file) .. out(name))
@@ -127,6 +140,10 @@ local function run_current_file()
     cmd = "node " .. vim.fn.shellescape(file)
   elseif ft == "python" then
     cmd = "python3 " .. vim.fn.shellescape(file)
+  elseif ft == "sh" or ft == "bash" then
+    cmd = "bash " .. vim.fn.shellescape(file)
+  elseif ft == "php" then
+    cmd = "php " .. vim.fn.shellescape(file)
   else
     vim.notify("Lenguaje no soportado para ejecución: " .. ft, vim.log.levels.WARN)
     return
