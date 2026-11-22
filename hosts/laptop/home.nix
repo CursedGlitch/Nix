@@ -56,6 +56,7 @@
 
   # ── Modules ──
   imports = [
+      
     inputs.sops-nix.homeManagerModules.sops
     ../../modules/home/cli
     ../../modules/home/dev
