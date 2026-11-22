@@ -1,9 +1,10 @@
 { pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀▀ █▀▄█    █▀▀ █▀█ █▀▄ █▀▀
 # █ ▓ ▓▀  ▓▀  █  ▓    ▓░  █ ▓ █ ▓ ▓▀
 # ▀▀▀ ▀   ▀▀▀ ▀  ▀    ▀▀▀ ▀▀▀ ▀▀  ▀▀▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
 let
   # Main configuration
   opencodeConfig = {
@@ -11,15 +12,15 @@ let
     # Default AI model
     model = "opencode/deepseek-v4.1-flash-free";
     update = "disable";
-
     # External model providers
     providers.openrouter = {
       name = "OpenRouter";
     };
     formatter = true;
+
     experimental.todo = true;
 
-    # Security permission rules
+    # Define security permission rules
     permissions = [
       {
         action = "shell";
@@ -37,7 +38,7 @@ let
         effect = "ask";
       }
     ];
-
+    # Define custom slash commands
     commands = {
       review = {
         description = "Revisa el diff actual";
@@ -50,6 +51,7 @@ let
     };
   };
 
+  # CLI user interface configuration
   cliConfig = {
     "$schema" = "https://opencode.ai/v2/cli.json";
     theme.name = "tokyonight";
@@ -60,6 +62,7 @@ let
       markdown = "rendered";
       grouping = "auto";
     };
+    # Configure session tab appearance
     tabs = {
       indicators = "status";
       layout = "horizontal";
@@ -68,10 +71,12 @@ let
     attention.sound = true;
     terminal.title = true;
   };
+
 in
 {
-  home.packages = [ pkgs.opencode ];
-
+  home.packages = [ pkgs.opencode ]; 
+  
+  # ── Configuration Directory ──
   xdg.configFile = {
     "opencode/opencode.json" = {
       text = builtins.toJSON opencodeConfig;
