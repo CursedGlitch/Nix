@@ -70,4 +70,4 @@ if awww img "$img"; then
 else
     notify-send -u critical "Wallpaper" "No se pudo aplicar: $img"
     exit 1
-fi
+fi 
