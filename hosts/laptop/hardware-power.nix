@@ -21,6 +21,6 @@
   # ── Kernel Memory ──
   boot.kernel.sysctl."vm.swappiness" = 10;
 
-  # ── Suspensión S3 real en vez de s2idle ──
+  # ── Hibernate ──
   boot.kernelParams = [ "mem_sleep_default=deep" ];
 }
