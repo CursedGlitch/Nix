@@ -8,14 +8,11 @@
   programs.fish = {
     enable = true;
 
-    # ── List ──
     shellAliases = {
-      # Terminal
       ls = "eza --icons --group-directories-first";
       ll = "eza --icons --group-directories-first -1";
       la = "eza --icons --group-directories-first -a";
       lt = "eza --icons --group-directories-first --tree --level=2";
-      # CLI tool
       rg = "command rg --smart-case";
       find = "command fd";
       cat = "bat --paging=never";
@@ -30,7 +27,6 @@
       clock = "clock-rs -t -B";
       stopwatch = "clock-rs stopwatch";
       lava = "lavat -G";
-      # System
       update = "sudo nixos-rebuild switch --flake";
       check = "nix flake check";
       boot = "sudo nixos-rebuild boot --flake";
@@ -39,14 +35,12 @@
       clean = "sudo nix-collect-garbage -d";
       gc-optimize = "nix-store --optimize";
       clr = "clear";
-      # Docker
       dc = "docker compose";
       dps = "docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'";
       dlog = "docker logs -f";
       dex = "docker exec -it";
     };
 
-    # ── SSH Aliases ──
     shellAbbrs = {
       ssh-laptop = "ssh crowy@192.168.0.117";
       ssh-pc = "ssh crow@192.168.0.116";
@@ -69,15 +63,31 @@
           end
           command nix $argv
       end
+
+      function fastfetch --wraps fastfetch --description 'fastfetch adaptable al tamaño de la terminal'
+          set -l cols (tput cols 2>/dev/null)
+          set -l lines (tput lines 2>/dev/null)
+          test -n "$cols"; or set cols 100
+          test -n "$lines"; or set lines 24
+
+          if test "$cols" -ge 100; and test "$lines" -ge 27
+              command fastfetch $argv
+          else if test "$cols" -ge 89; and test "$lines" -ge 22
+              command fastfetch --config ~/.config/fastfetch/config-medium.json $argv
+          else if test "$cols" -ge 52; and test "$lines" -ge 27
+              command fastfetch --logo none $argv
+          else
+              command fastfetch --config ~/.config/fastfetch/config-narrow.json $argv
+          end
+      end
     '';
   };
 
-  # ── Zoxide ──
   programs.zoxide = {
     enable = true;
     enableFishIntegration = true;
   };
-  # ── FZF ──
+
   programs.fzf = {
     enable = true;
     enableFishIntegration = true;
