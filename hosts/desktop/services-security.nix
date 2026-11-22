@@ -2,16 +2,16 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▀ █▀▀ █▀█ █ █ ▀█▀ █▀▀ █▀▀ █▀▀    █▀▀ █▀▀ █▀▀ █ █ █▀█ ▀█▀ ▀█▀ ▓ ▓
 # █  ▓  ▓░ ▄▀▄    ▀▀▓ ▓▀  ▓▀▄ █ ▓  ▓░ ▓░  ▓▀  ▀▀▓    ▀▀▓ ▓▀  ▓░  █ ▓ ▓▀▄  ▓░  ▓░ ▀█▀
-# ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀ 
+# ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # ── Network ──  
+  # ── Network ──
   networking.networkmanager.enable = false;
   networking.wireless.iwd = {
     enable = true;
     settings = {
       General = {
-        EnableNetworkConfiguration = true;  
+        EnableNetworkConfiguration = true;
       };
     };
   };
@@ -23,12 +23,15 @@
     checkReversePath = "loose";
   };
 
-  # ── Docker ── 
+  # ── Docker ──
   virtualisation.docker = {
     enable = true;
     autoPrune = {
       enable = true;
-      flags = [ "--filter" "until=24h" ];   
+      flags = [
+        "--filter"
+        "until=24h"
+      ];
     };
   };
 
@@ -38,19 +41,33 @@
     package = pkgs.postgresql_17;
     ensureDatabases = [ "crow" ];
     ensureUsers = [{
-      name = "crow";
-      ensureDBOwnership = true;
-    }];
+        name = "crow";
+        ensureDBOwnership = true;
+      }
+    ];
   };
 
   # ── Printer ──
   services.printing.enable = true;
+  services.printing.browsed.enable = false;
   services.avahi = {
     enable = true;
     nssmdns4 = true;
     nssmdns6 = true;
     openFirewall = true;
   };
+  hardware.printers = {
+    ensureDefaultPrinter = "HP_Smart_Tank_580-590_series";
+    ensurePrinters = [
+      {
+        name = "HP_Smart_Tank_580-590_series";
+        location = "Home";
+        deviceUri = "ipp://HP644ED78F0B6A.local:631/ipp/print?waitprinter=false&waitjob=false";
+        model = "everywhere";
+      }
+    ];
+  };
+
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true;
@@ -63,8 +80,8 @@
     interval = "weekly";
     fileSystems = [ "/" ];
   };
- 
-  # ── Authentication & Keyrings ── 
+
+  # ── Authentication & Keyrings ──
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 
