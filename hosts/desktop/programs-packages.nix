@@ -17,7 +17,7 @@
       package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
       portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     };        
-    
+
     # ── Gamescope ──
     gamescope = {
       enable = true;
@@ -29,28 +29,26 @@
   environment.systemPackages = with pkgs; [
  
     # Hardware Control & System Diagnostics 
-    ddcutil      # Control device screen brightness
-    lm_sensors   # Hardware health monitoring
-    pciutils     # PCI bus configuration inspection
-    usbutils     # USB device inspection
+    brightnessctl              # Control device screen brightness
+    lm_sensors                 # Hardware health monitoring
+    pciutils                   # PCI bus configuration inspection
+    usbutils                   # USB device inspection
     # Archiving & Compression  
-    p7zip        # Handles 7z and other high-compression formats
-    unar         # Extract almost any archive format
-    unrar        # Extract RAR archives
-    unzip        # Extract ZIP archives
-    zip          # Create ZIP archives
+    p7zip                      # Handles 7z and other high-compression formats
+    unar                       # Extract almost any archive format
+    unrar                      # Extract RAR archives
+    unzip                      # Extract ZIP archives
+    zip                        # Create ZIP archives
     # Downloaders & Network Utilities
-    aria2        # Lightweight multi-protocol download utility with resuming support
-    curl         # Command line tool for transferring data with URLs
-    lsof         # list open files
-    wget         # Non-interactive network downloader for files
+    aria2                      # Multi-protocol download utility with resuming
+    curl                       # Command line tool for transferring data with URLs
+    wget                       # Non-interactive network downloader for files
     # File Transfer & Sync
-    rsync        # Fast, versatile file synchronization tool
+    rsync                      # Fast, versatile file synchronization tool
     # Mobile Devices, Cameras & Cloud Storage
-    exiftool     # Read EXIF metadata from images
-    gvfs         # Virtual filesystem Support
-    libmtp       # Library for Media Transfer Protocol
-    rclone       # Mount cloud storage 
+    exiftool                   # Read EXIF metadata from images
+    libmtp                     # Library for Media Transfer Protocol
+    rclone                     # Mount cloud storage 
     # Qt Wayland platform plugin 
     qt5.qtwayland
     qt6.qtwayland
