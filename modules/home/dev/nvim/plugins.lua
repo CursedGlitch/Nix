@@ -1,8 +1,8 @@
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
--- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█ █▀▀    █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀
--- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓ ▀▀▓    ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█
--- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
+-- █▀█ █   █ █ █▀▀ ▀█▀ █▀▄█ █▀▀      █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀
+-- ▓▀  ▓░  █ ▓ ▓░█  ▓░ █  ▓ ▀▀▓      ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█
+-- ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀  ▀ ▀▀▀      ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀
+-- ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 local function setup(name, opts)
   local ok, mod = pcall(require, name)
@@ -56,7 +56,9 @@ if cmp_status then
   local has_luasnip, luasnip = pcall(require, "luasnip")
   local has_lspkind, lspkind = pcall(require, "lspkind")
 
+  local lsp_sources = { { name = "nvim_lsp" } }
   if has_luasnip then
+    lsp_sources[#lsp_sources + 1] = { name = "luasnip" }
     pcall(function()
       require("luasnip.loaders.from_vscode").lazy_load()
     end)
@@ -93,10 +95,7 @@ if cmp_status then
         end
       end, { "i", "s" }),
     }),
-    sources = cmp.config.sources({
-      { name = "nvim_lsp" },
-      { name = "luasnip" },
-    }, {
+    sources = cmp.config.sources(lsp_sources, {
       { name = "buffer" },
       { name = "path" },
     }),
@@ -108,6 +107,22 @@ if cmp_status then
       }),
     } or nil,
   })
+
+  -- Command line (`:`) and search (`/`, `?`) completion
+  cmp.setup.cmdline(":", {
+    mapping = cmp.mapping.preset.cmdline(),
+    sources = cmp.config.sources({ { name = "path" } }, { { name = "cmdline" } }),
+  })
+
+  cmp.setup.cmdline({ "/", "?" }, {
+    mapping = cmp.mapping.preset.cmdline(),
+    sources = { { name = "buffer" } },
+  })
+
+  -- Keep nvim-autopairs in sync with confirmed completions
+  if pcall(require, "nvim-autopairs") then
+    cmp.event:on("confirm_done", require("nvim-autopairs.completion.cmp").on_confirm_done())
+  end
 end
 
 -- ── Notifications & UI ──
@@ -182,6 +197,21 @@ setup("conform", {
     lua = { "stylua" },
     nix = { "nixfmt" },
     go = { "gofmt" },
+    rust = { "rustfmt" },
+    c = { "clang-format" },
+    cpp = { "clang-format" },
+    python = { "ruff_fix", "ruff_format" },
+    javascript = { "prettier" },
+    javascriptreact = { "prettier" },
+    typescript = { "prettier" },
+    typescriptreact = { "prettier" },
+    json = { "prettier" },
+    jsonc = { "prettier" },
+    yaml = { "prettier" },
+    markdown = { "prettier" },
+    css = { "prettier" },
+    scss = { "prettier" },
+    html = { "prettier" },
   },
   formatters = {
     stylua = {
@@ -200,7 +230,7 @@ setup("toggleterm", {
   direction = "horizontal",
   shade_terminals = false,
   start_in_insert = true,
-  insert_mappings = false,
+  insert_mappings = true,
   persist_size = true,
   close_on_exit = true,
 })
@@ -225,8 +255,17 @@ setup("project", {
   silent_chdir = true,
   detection_methods = { "pattern" },
   patterns = {
-    ".git", "flake.nix", "package.json", "Cargo.toml",
-    "go.mod", "pyproject.toml", "pom.xml", "build.gradle",
-    "build.gradle.kts", "Makefile", "CMakeLists.txt", "stylua.toml",
+    ".git",
+    "flake.nix",
+    "package.json",
+    "Cargo.toml",
+    "go.mod",
+    "pyproject.toml",
+    "pom.xml",
+    "build.gradle",
+    "build.gradle.kts",
+    "Makefile",
+    "CMakeLists.txt",
+    "stylua.toml",
   },
 })
