@@ -27,7 +27,6 @@ let
   '';
 in
 {
-
   systemd.user.services.calcure-google = {
     Unit.Description = "Descarga el calendario de Google (.ics) para calcure";
     Service = {
