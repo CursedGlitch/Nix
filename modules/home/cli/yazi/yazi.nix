@@ -17,7 +17,7 @@
     linemode = "size";
   };
 
-  # ── Preview ──
+  # ── Preview ── 
   preview = {
     wrap = "yes";
     tab_size = 2;
