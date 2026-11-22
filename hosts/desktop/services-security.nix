@@ -28,10 +28,7 @@
     enable = true;
     autoPrune = {
       enable = true;
-      flags = [
-        "--filter"
-        "until=24h"
-      ];
+      flags = [ "--filter" "until=24h" ];
     };
   };
 
@@ -67,7 +64,6 @@
       }
     ];
   };
-
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true;
