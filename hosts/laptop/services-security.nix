@@ -1,17 +1,17 @@
 { config, pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▀ █▀▀ █▀█ █ █ ▀█▀ █▀▀ █▀▀ █▀▀    █▀▀ █▀▀ █▀▀ █ █ █▀█ ▀█▀ ▀█▀ ▓ ▓
 # █  ▓  ▓░ ▄▀▄    ▀▀▓ ▓▀  ▓▀▄ █ ▓  ▓░ ▓░  ▓▀  ▀▀▓    ▀▀▓ ▓▀  ▓░  █ ▓ ▓▀▄  ▓░  ▓░ ▀█▀
-# ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀ 
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # ── Network ──  
+  # ── Network ──
   networking.networkmanager.enable = false;
   networking.wireless.iwd = {
     enable = true;
     settings = {
       General = {
-        EnableNetworkConfiguration = true;  
+        EnableNetworkConfiguration = true;
       };
     };
   };
@@ -23,12 +23,12 @@
     checkReversePath = "loose";
   };
 
-  # ── Docker ── 
+  # ── Docker ──
   virtualisation.docker = {
     enable = true;
     autoPrune = {
       enable = true;
-      flags = [ "--filter" "until=24h" ];   
+      flags = [ "--filter" "until=24h" ];
     };
   };
 
@@ -75,8 +75,8 @@
     interval = "weekly";
     fileSystems = [ "/" ];
   };
- 
-  # ── Authentication & Keyrings ── 
+
+  # ── Authentication & Keyrings ──
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 
