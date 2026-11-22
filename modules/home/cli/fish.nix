@@ -35,6 +35,7 @@
       check = "nix flake check";
       boot = "sudo nixos-rebuild boot --flake";
       try = "sudo nixos-rebuild test --flake";
+      build = "sudo nixos-rebuild build --flake -Q";
       f-update = "nix flake update";
       clean = "sudo nix-collect-garbage -d";
       gc-optimize = "nix-store --optimize";
