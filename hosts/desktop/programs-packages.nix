@@ -30,9 +30,22 @@
  
     # Hardware Control & System Diagnostics 
     brightnessctl              # Control device screen brightness
+    gnome-disk-utility         # SMART and mounts GUI
+    inxi                       # Hardware summary
     lm_sensors                 # Hardware health monitoring
+    nix-tree                   # Inspect store closures
+    nvd                        # Diff between system generations
     pciutils                   # PCI bus configuration inspection
+    smartmontools              # SSD health
     usbutils                   # USB device inspection
+    vulkan-tools               # Vulkan support
+    # Thermal & power diagnostics
+    s-tui                      # CPU temp/freq/power TUI
+    powertop                   # Consumption Measurement
+    # Secrets
+    sops
+    age 
+    ssh-to-age
     # Archiving & Compression  
     p7zip                      # Handles 7z and other high-compression formats
     unar                       # Extract almost any archive format
@@ -47,6 +60,7 @@
     rsync                      # Fast, versatile file synchronization tool
     # Mobile Devices, Cameras & Cloud Storage
     exiftool                   # Read EXIF metadata from images
+    gvfs                       # Virtual filesystem Support
     libmtp                     # Library for Media Transfer Protocol
     rclone                     # Mount cloud storage 
     # Qt Wayland platform plugin 
