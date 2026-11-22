@@ -40,4 +40,4 @@ case "${1:-status}" in
     ;;
 esac
 
-notify-send -a Power "Perfil de energía" "$(powerprofilesctl get)"
+notify-send -a Power "Perfil de energía" "$(powerprofilesctl get)" 
