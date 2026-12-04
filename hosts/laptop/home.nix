@@ -1,9 +1,9 @@
 { config, pkgs, inputs, ... }:
-# ──────────────────────────────────────────────────────────────────────────────────────────────────────── 
-# █▀▄█ ▀█▀ ▓░█      █ █ █▀█ █▀█▀█ █▀▀
-# █  ▓  ▓░ ▄▀▄      █▀▓ █ ▓ █   ▓ ▓▀ 
-# ▀  ▀ ▀▀▀ ▀ ▀      ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
+# █▀▄█ ▀█▀ ▓░█    █ █ █▀█ █▀█▀█ █▀▀
+# █  ▓  ▓░ ▄▀▄    █▀▓ █ ▓ █   ▓ ▓▀
+# ▀  ▀ ▀▀▀ ▀ ▀    ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀
+# ─────────────────────────────────────────────────────────────────────────
 {
   # ── User ──
   home.username = "crowy";
@@ -41,7 +41,7 @@
         {
           timeout = 1200;
           "on-timeout" = ''
-            [ "$(cat /sys/class/power_supply/ADP1/online)" = "0" ] && systemctl suspend
+            [ "$(cat /sys/class/power_supply/ADP1/online)" = "0" ] && systemctl suspend-then-hibernate
           '';
         }
       ];
@@ -54,10 +54,13 @@
     MOZ_DBUS_REMOTE = "1";      # Enable D-Bus remote for Firefox
   };
 
+  # ── nix-index ──
+  programs.nix-index.enable = true;
+
   # ── Modules ──
   imports = [
-      
     inputs.sops-nix.homeManagerModules.sops
+    inputs.nix-index-database.homeModules.default
     ../../modules/home/cli
     ../../modules/home/dev
     ../../modules/home/gaming
