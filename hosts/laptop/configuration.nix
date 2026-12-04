@@ -1,20 +1,20 @@
 { config, pkgs, lib, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀ █ █ █▀█ █▀█ ▀█▀ ▀█▀ █▀█ █▀▄█
 # █  ▓  ▓░ ▄▀▄    ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█ █ ▓ ▓▀▄ █▀▓  ▓░  ▓░ █ ▓ █  ▓
 # ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀  ▀  ▀▀▀ ▀▀▀ ▀  ▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
 {
-  # ── Core ──           
+  # ── Core ──
   nixpkgs.config.allowUnfree = true;
   hardware.enableRedistributableFirmware = true;
-  hardware.i2c.enable = true;  
+  hardware.i2c.enable = true;
   # ── Flakes & Commands ──
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
     trusted-users = [ "root" "crowy" ];
-  }; 
+  };
   # ── Garbage Collection ──
   nix.gc = {
     automatic = true;
@@ -25,6 +25,7 @@
   # ── BootLoader ──
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
 
   # ── User Configuration ──
   users.users.crowy = {
@@ -40,20 +41,22 @@
 
   # ── Console Configuration ──
   console.useXkbConfig = true;
- 
   # ── Network ──
   networking.hostName = "crowy";
-
   # ── System OOMD ──
   systemd.oomd.enable = true;
-
   # ── Security ──
-  security.pam.services.hyprlock = {};
-
+  security.pam.services.hyprlock = { };
+  # ── Secrets (sops-nix) ──
+  sops = {
+    defaultSopsFile = ../../secrets/crowy.yaml;
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    secrets.tailscale_auth_key = { };
+  };
   # ── System Misc ──
   system.stateVersion = "26.05";
 
-# ── Imports ──
+  # ── Modules ──
   imports = [
 
     # Configuration
@@ -65,10 +68,10 @@
     ./programs-packages.nix
     ./services-security.nix
     ./ssh.nix
-    # Programs 
+    # Programs
     ./cisco.nix
     ./eden.nix
-    # Home-Manager                     
+    # Home-Manager
     ../../modules/system/intel.nix
     ../../modules/system/sddm.nix
     ../../modules/home/gaming/steam.nix
