@@ -1,9 +1,9 @@
 { pkgs, lib, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▀ ▀█▀ █▀▀ █▀▀ █▀█
-# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    ▓░   ▓░ ▀▀▓ ▓░  █ ▓ 
+# ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    ▓░   ▓░ ▀▀▓ ▓░  █ ▓
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
 let
   runtimeLibs = with pkgs; [
     alsa-lib
@@ -32,7 +32,7 @@ let
     mtdev
     nspr
     nss
-    stdenv.cc.cc.lib 
+    stdenv.cc.cc.lib
     tslib
     wayland
     xz
@@ -43,11 +43,18 @@ let
     pname = "cisco-packet-tracer";
     version = "9.0.1";
 
-    src = ./CiscoPacketTracer_901_Ubuntu_64bit.deb;
+    src = pkgs.requireFile {
+      name = "CiscoPacketTracer_901_Ubuntu_64bit.deb";
+      sha256 = "sha256-NoPdh+d5iFNyrpo1wabllNEvST5knnxpdAhynBRZR5s=";
+      message = ''
+        Descarga Cisco Packet Tracer 9.0.1 (.deb) y ejecuta:
+          nix-store --add-fixed sha256 /ruta/al/CiscoPacketTracer_901_Ubuntu_64bit.deb
+      '';
+    };
 
     nativeBuildInputs = with pkgs; [
-      dpkg 
-      autoPatchelfHook 
+      dpkg
+      autoPatchelfHook
       makeWrapper
     ];
 
@@ -73,11 +80,13 @@ let
 
       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$appimage"
       chmod +x "$appimage"
-      export LD_LIBRARY_PATH="${lib.makeLibraryPath [
-        pkgs.stdenv.cc.libc
-        pkgs.zlib
-        pkgs.glib
-      ]}"
+      export LD_LIBRARY_PATH="${
+        lib.makeLibraryPath [
+          pkgs.stdenv.cc.libc
+          pkgs.zlib
+          pkgs.glib
+        ]
+      }"
       "$appimage" --appimage-extract >/dev/null
       unset LD_LIBRARY_PATH
 
