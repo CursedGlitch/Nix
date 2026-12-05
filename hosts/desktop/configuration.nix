@@ -1,20 +1,20 @@
-{ config, pkgs, lib, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+{ config, pkgs, ... }:
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀ █ █ █▀█ █▀█ ▀█▀ ▀█▀ █▀█ █▀▄█
 # █  ▓  ▓░ ▄▀▄    ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█ █ ▓ ▓▀▄ █▀▓  ▓░  ▓░ █ ▓ █  ▓
 # ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀  ▀ ▀   ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀  ▀  ▀▀▀ ▀▀▀ ▀  ▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  # ── Core ──           
+  # ── Core ──
   nixpkgs.config.allowUnfree = true;
   hardware.enableRedistributableFirmware = true;
-  hardware.i2c.enable = true;  
+  hardware.i2c.enable = true;
   # ── Flakes & Commands ──
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
     trusted-users = [ "root" "crow" ];
-  }; 
+  };
   # ── Garbage Collection ──
   nix.gc = {
     automatic = true;
@@ -22,9 +22,17 @@
     options = "--delete-older-than 3d";
   };
 
+  # ── TCP / Red ──
+  boot.kernelModules = [ "tcp_bbr" ];
+  boot.kernel.sysctl = {
+    "net.core.default_qdisc" = "fq";
+    "net.ipv4.tcp_congestion_control" = "bbr";
+  };
+
   # ── BootLoader ──
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
 
   # ── User Configuration ──
   users.users.crow = {
@@ -38,25 +46,27 @@
     ];
   };
 
+  # ── Secrets ──
+  sops = {
+    defaultSopsFile = ../../secrets/crow.yaml;
+    age.sshKeyPaths = [ "${config.users.users.crow.home}/.ssh/id_ed25519" ];
+    secrets.tailscale_auth_key = {
+      restartUnits = [ "tailscaled-autoconnect.service" ];
+    };
+  };
+
   # ── Console Configuration ──
   console.useXkbConfig = true;
- 
   # ── Network ──
   networking.hostName = "crow";
-
-  # ── System OOMD ──
-  systemd.oomd.enable = true;
-
   # ── Security ──
-  security.pam.services.hyprlock = {};
-
+  security.pam.services.hyprlock = { };
   # ── OpenLogi ──
   programs.openlogi.enable = true;
-
   # ── System Misc ──
   system.stateVersion = "26.05";
 
-# ── Imports ──
+  # ── Modules ──
   imports = [
 
     # Configuration
@@ -68,11 +78,11 @@
     ./locale-fonts.nix
     ./programs-packages.nix
     ./services-security.nix
-    ./ssh.nix 
-    # Programs 
+    ./ssh.nix
+    # Programs
     ./cisco.nix
     ./eden.nix
-    # Home-Manager                     
+    # Home-Manager
     ../../modules/system/nvidia.nix
     ../../modules/system/sddm.nix
     ../../modules/home/gaming/steam.nix
