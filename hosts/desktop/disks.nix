@@ -1,9 +1,13 @@
-{ config, pkgs, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+{ pkgs, ... }:
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▄ ▀█▀ █▀▀ █ █
 # █  ▓  ▓░ ▄▀▄    █ ▓  ▓░ ▀▀▓ ▓▀▄
 # ▀  ▀ ▀▀▀ ▀ ▀    ▀▀  ▀▀▀ ▀▀▀ ▀ ▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
+let
+  gamesUuid = "DCD8E915D8E8EEA8";
+  gamesDevice = "/dev/disk/by-uuid/${gamesUuid}";
+in
 
 {
   # ── Support additional file systems ──
@@ -12,12 +16,9 @@
   # ── Disks ──
   # Games
   fileSystems."/mnt/games" = {
-    device = "/dev/disk/by-uuid/DCD8E915D8E8EEA8";
+    device = gamesDevice;
     fsType = "ntfs-3g";
-    options = [
-      "nofail" "uid=1000" "gid=100" "rw" "exec"
-      "dmask=000" "fmask=000" "windows_names" "force"
-    ];
+    options = [ "nofail" "uid=1000" "gid=100" "rw" "exec" "dmask=000" "fmask=000" "force" ];
   };
 
   # Windows
@@ -26,10 +27,18 @@
     fsType = "ntfs-3g";
     options = [ "nofail" "uid=1000" "gid=100" "rw" ];
   };
-  fileSystems."/mnt/windows-extra" = {
-    device = "/dev/disk/by-uuid/2E40BA8840BA5675";
-    fsType = "ntfs-3g";
-    options = [ "nofail" "uid=1000" "gid=100" "rw" ];
+
+  # ── Clean flag ──
+  systemd.services."ntfsfix-games" = {
+    description = "Limpiar flag sucio NTFS del disco Games";
+    wantedBy = [ "mnt-games.mount" ];
+    before = [ "mnt-games.mount" ];
+    requires = [ "dev-disk-by\\x2duuid-${gamesUuid}.device" ];
+    after = [ "dev-disk-by\\x2duuid-${gamesUuid}.device" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.ntfs3g}/bin/ntfsfix ${gamesDevice}";
+    };
   };
 
   systemd.tmpfiles.rules = [
