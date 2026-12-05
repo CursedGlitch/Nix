@@ -1,9 +1,9 @@
-{ config, pkgs, inputs, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+{ inputs, ... }:
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █ █ █▀█ █▀█▀█ █▀▀
 # █  ▓  ▓░ ▄▀▄    █▀▓ █ ▓ █   ▓ ▓▀
 # ▀  ▀ ▀▀▀ ▀ ▀    ▀ ▀ ▀▀▀ ▀   ▀ ▀▀▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # ── User ──
   home.username = "crow";
@@ -11,12 +11,8 @@
   home.stateVersion = "26.05";
 
   # ── Hyprland ──
-  wayland.windowManager.hyprland = {
-    enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-  };
   services.hyprpolkitagent.enable = true;
- 
+
   # ── Idle ──
   services.hypridle = {
     enable = true;
@@ -27,11 +23,12 @@
         after_sleep_cmd = "hyprctl dispatch dpms on";
       };
       listener = [
-        { 
-          timeout = 300; 
-          on-timeout = "loginctl lock-session"; }
         {
-          timeout = 600;
+          timeout = 1000;
+          on-timeout = "loginctl lock-session";
+        }
+        {
+          timeout = 2000;
           on-timeout = "hyprctl dispatch dpms off";
           on-resume = "hyprctl dispatch dpms on";
         }
@@ -41,13 +38,17 @@
 
   # ── Session Variables ──
   home.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = "1";    # Enable Wayland support for Firefox
-    MOZ_DBUS_REMOTE = "1";       # Enable D-Bus remote for Firefox
+    MOZ_ENABLE_WAYLAND = "1";   # Enable Wayland support for Firefox
+    MOZ_DBUS_REMOTE = "1";      # Enable D-Bus remote for Firefox
   };
+
+  # ── nix-index ──
+  programs.nix-index.enable = true;
 
   # ── Modules ──
   imports = [
     inputs.sops-nix.homeManagerModules.sops
+    inputs.nix-index-database.homeModules.default
     ../../modules/home/cli
     ../../modules/home/dev
     ../../modules/home/gaming
