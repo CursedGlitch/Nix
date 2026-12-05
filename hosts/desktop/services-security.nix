@@ -1,12 +1,11 @@
 { config, pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▀ █▀▀ █▀█ █ █ ▀█▀ █▀▀ █▀▀ █▀▀    █▀▀ █▀▀ █▀▀ █ █ █▀█ ▀█▀ ▀█▀ ▓ ▓
 # █  ▓  ▓░ ▄▀▄    ▀▀▓ ▓▀  ▓▀▄ █ ▓  ▓░ ▓░  ▓▀  ▀▀▓    ▀▀▓ ▓▀  ▓░  █ ▓ ▓▀▄  ▓░  ▓░ ▀█▀
 # ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀ ▀▀  ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀  ▀   ▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   # ── Network ──
-  networking.networkmanager.enable = false;
   networking.wireless.iwd = {
     enable = true;
     settings = {
@@ -21,6 +20,8 @@
     enable = true;
     allowPing = true;
     checkReversePath = "loose";
+    allowedTCPPorts = [ 53317 ];
+    allowedUDPPorts = [ 53317 ];
   };
 
   # ── Docker ──
@@ -35,9 +36,10 @@
   # ── Postgre ──
   services.postgresql = {
     enable = true;
-    package = pkgs.postgresql_17;
+    package = pkgs.postgresql_18;
     ensureDatabases = [ "crow" ];
-    ensureUsers = [{
+    ensureUsers = [
+      {
         name = "crow";
         ensureDBOwnership = true;
       }
@@ -80,16 +82,13 @@
   # ── Authentication & Keyrings ──
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
-
   # ── FUSE Support ──
   programs.fuse.userAllowOther = true;
 
   # ── Desktop Portals (XDG) ──
   xdg.portal = {
     enable = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-gtk
-    ];
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
     config = {
       common.default = [ "gtk" ];
       hyprland.default = [ "hyprland" "gtk" ];
