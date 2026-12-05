@@ -1,9 +1,9 @@
 { pkgs, lib, ... }:
-# ─────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▀ ▀█▀ █▀▀ █▀▀ █▀█
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    ▓░   ▓░ ▀▀▓ ▓░  █ ▓
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
-# ─────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 let
   runtimeLibs = with pkgs; [
     alsa-lib
@@ -91,14 +91,15 @@ let
       unset LD_LIBRARY_PATH
 
       mkdir -p "$out/bin" "$out/opt" "$out/share/applications" \
-        "$out/share/icons/hicolor/48x48/apps"
+        "$out/share/icons/hicolor/48x48/apps" \
+        "$out/share/icons/hicolor/48x48/mimetypes" \
+        "$out/share/mime/packages"
       mv squashfs-root "$out/opt/packettracer"
 
       appdir="$out/opt/packettracer"
 
-      rm -rf "$appdir/DEBIAN"
+      # Limpiar scripts de backup que trae el paquete
       rm -f "$appdir"/*.orig "$appdir"/*.bak-*
-      find "$appdir" -name '*.AppImage' -delete
 
       makeWrapper "$appdir/AppRun" "$out/bin/packettracer" \
         --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
@@ -115,6 +116,12 @@ let
 
       install -Dm644 "$appdir/app.png" \
         "$out/share/icons/hicolor/48x48/apps/packettracer.png"
+
+      # ── MIME types ──
+      install -m644 "$appdir"/usr/share/mime/packages/cisco-*.xml \
+        "$out/share/mime/packages/"
+      install -m644 "$appdir"/usr/share/icons/gnome/48x48/mimetypes/*.png \
+        "$out/share/icons/hicolor/48x48/mimetypes/"
 
       runHook postInstall
     '';
