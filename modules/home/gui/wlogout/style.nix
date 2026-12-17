@@ -1,14 +1,10 @@
 { lib, imgs, ... }:
+
 let
-  icons = [
-    "lock"
-    "logout"
-    "shutdown"
-    "reboot"
-    "suspend"
-    "hibernate"
-  ];
+  palette = import ../../palette.nix;
+  icons = [ "lock" "logout" "shutdown" "reboot" "suspend" "hibernate" ];
 in
+
 ''
   * {
     background-image: none;
@@ -17,13 +13,13 @@ in
   }
 
   window {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(${palette.rgb palette.bg}, 0.75);
   }
 
   button {
     border: none;
     border-radius: 0;
-    color: #c0caf5;
+    color: ${palette.fg};
     background-color: rgba(0, 0, 0, 0.0);
     background-repeat: no-repeat;
     background-position: center;
@@ -36,24 +32,19 @@ in
 
   button:hover {
     outline-style: none;
-    background-color: rgba(59, 66, 97, 0.55);
-    color: #7dcfff;
+    background-color: rgba(${palette.rgb palette.search}, 0.55);
+    color: ${palette.cyan};
   }
 
   button:focus {
     outline-style: none;
-    background-color: rgba(59, 66, 97, 0.85);
-    color: #7dcfff;
+    background-color: rgba(${palette.rgb palette.search}, 0.85);
+    color: ${palette.cyan};
   }
 
   button:active {
     outline-style: none;
-    background-color: rgba(122, 162, 247, 0.35);
-  }
-
-  label {
-    margin-top: 4px;
-    letter-spacing: 0.5px;
+    background-color: rgba(${palette.rgb palette.blue}, 0.35);
   }
 
   ${lib.concatMapStrings (icon: ''
