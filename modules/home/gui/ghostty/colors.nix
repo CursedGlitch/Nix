@@ -7,6 +7,7 @@
 let
   palette = import ../../palette.nix;
 in
+
 {
   programs.ghostty.settings = {
     background = palette.bg;
