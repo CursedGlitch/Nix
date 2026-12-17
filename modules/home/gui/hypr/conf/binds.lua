@@ -1,8 +1,8 @@
--- ──────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀▓ ▀█▀ █▀▄█ █▀▄ █▀▀
 -- ▓▀▄  ▓░ █  ▓ █ ▓ ▀▀▓
 -- ▀▀  ▀▀▀ ▀  ▀ ▀▀  ▀▀▀
--- ──────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 local vars = require("conf.vars")
 local mainMod = "SUPER"
@@ -20,6 +20,8 @@ hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen"))
 
 -- ── Dock ──
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -SIGRTMIN+1 -f '^(/[^ ]*/)?nwg-dock-hyprland'"))
+-- Reinicia el dock (el watchdog de nwg-dock.sh lo relanza en 2 s)
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("pkill -f '^nwg-dock-hyprland'"))
 
 -- ── Window Management ──
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -57,10 +59,10 @@ hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("pkill -USR1 waybar"))
 
 -- ── Screenshots & Clipboard ──
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(string.format([[
-  if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch closewindow class:cliphist-popup; else kitty --class cliphist-popup %s/cliphist-picker.sh; fi
+  if hyprctl clients | grep -q 'cliphist-popup'; then hyprctl dispatch 'hl.dsp.window.close({ window = "class:cliphist-popup" })'; else kitty --class cliphist-popup %s/cliphist-picker.sh; fi
 ]], vars.scripts)))
 hl.bind(mainMod .. " + J", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.exec_cmd("grim ~/Imágenes/captura_$(date +'%Y-%m-%d_%H-%M-%S').png"))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.exec_cmd("grim ~/Pictures/captura_$(date +'%Y-%m-%d_%H-%M-%S').png"))
 
 -- ── Hardware Keys ──
 -- Volume
