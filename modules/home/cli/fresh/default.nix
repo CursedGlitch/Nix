@@ -5,9 +5,7 @@
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
-  home.packages = with pkgs; [
-    fresh-editor   # Modern Terminal
-  ];
+  home.packages = with pkgs; [ fresh-editor ];   # Moder Terminal 
 
   xdg.configFile."fresh/config.json".source = ./config.json;
 }
