@@ -1,9 +1,9 @@
 { pkgs, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ ▀█▀ █ █    ▀█▀ █ █ █ █ █▀▄█ █▀█ █▀█
 # ▓░█  ▓░ ▓▀▄     ▓░ █▀▓ █ ▓ █  ▓ █▀▓ ▓▀▄
 # ▀▀▀  ▀  ▀ ▀     ▀  ▀ ▀ ▀▀▀ ▀  ▀ ▀ ▀ ▀ ▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   gtk.gtk3.extraCss = ''
     window.thunar separator {
@@ -12,20 +12,20 @@
         min-height: 0px;
         min-width: 0px;
     }
-    
-    window.thunar toolbar, 
-    window.thunar .toolbar, 
-    window.thunar headerbar, 
+
+    window.thunar toolbar,
+    window.thunar .toolbar,
+    window.thunar headerbar,
     window.thunar .headerbar {
         border-bottom: none;
     }
-    
+
     window.thunar .sidebar {
         border-right: none;
-        background-color: transparent; 
+        background-color: transparent;
     }
-    
-    window.thunar statusbar, 
+
+    window.thunar statusbar,
     window.thunar .statusbar {
         border-top: none;
     }
