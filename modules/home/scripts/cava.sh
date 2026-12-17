@@ -10,7 +10,7 @@ HOLD_FRAMES=40
 ATTACK_STEP=4
 
 host=$(hostname -s 2>/dev/null || hostname)
-base_config="$HOME/Nix/modules/home/gui/waybar/cava.config"
+base_config="${CAVA_CONFIG:-$HOME/Nix/modules/home/gui/waybar/cava.config}"
 config="$base_config"
 
 case "$host" in
@@ -96,7 +96,7 @@ main() {
         shown[i]=$s
       done
       emit_levels
-      continue 
+      continue
     fi
 
     # ── Silent ──
