@@ -1,0 +1,88 @@
+configuration {
+    show-icons:         true;
+    display-drun:       "";
+    disable-history:    false;
+    sidebar-mode:       false;
+}
+
+* {
+    background:     @bg@cc;
+    foreground:     @fg@FF;
+    selected:       @selection_alt@80;
+    active:         @blue@FF;
+    comment:        @comment@FF;
+
+    background-color: transparent;
+    text-color:       @foreground;
+    font:             "Hack Nerd Font 10";
+}
+
+window {
+    transparency:     "real";
+    background-color: @background;
+    border:           1px;
+    border-color:     @bright_black@4d;
+    border-radius:    16px;
+    width:            949px;
+    height:           582px;
+    location:         center;
+    anchor:           center;
+    enabled:          true;
+}
+
+mainbox {
+    padding:          16px;
+    spacing:          12px;
+    children:         [ inputbar, listview ];
+}
+
+inputbar {
+    enabled:          false;
+    padding:          0px;
+    margin:           0px;
+    children:         [ entry ];
+}
+
+entry {
+    enabled:          true;
+    text-color:       transparent;
+    background-color: transparent;
+    cursor:           text;
+}
+
+listview {
+    columns:          3;
+    lines:            3;
+    cycle:            true;
+    dynamic:          false;
+    fixed-columns:    true;
+    layout:           vertical;
+    spacing:          12px;
+}
+
+element {
+    orientation:      vertical;
+    padding:          5px;
+    border:           2px;
+    border-color:     transparent;
+    border-radius:    10px;
+    background-color: @bg@33;
+    cursor:           pointer;
+    children:         [ element-icon ];
+}
+
+element selected.normal {
+    background-color: @selected;
+    border-color:     @active;
+}
+
+element-icon {
+    size:             160px;
+    cursor:           inherit;
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+}
+
+element-text {
+    enabled:          false;
+}
