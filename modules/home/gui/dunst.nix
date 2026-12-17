@@ -1,9 +1,13 @@
 { config, pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▄ █ █ █▀▄█ █▀▀ ▀█▀
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    █ ▓ █ ▓ █  ▓ ▀▀▓  ▓░
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀  ▀▀▀ ▀  ▀ ▀▀▀  ▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
+let
+  palette = import ../palette.nix;
+in
+
 {
   services.dunst = {
     enable = true;
@@ -66,20 +70,20 @@
       # ── Notifications ──
       # Low Urgency
       urgency_low = {
-        background = "#1a1b26";
-        foreground = "#a9b1d6";
+        background = palette.bg;
+        foreground = palette.white;
         timeout = 5;
       };
       # Normal Urgency
       urgency_normal = {
-        background = "#1a1b26";
-        foreground = "#c0caf5";
+        background = palette.bg;
+        foreground = palette.fg;
         timeout = 4;
       };
       # Critical Urgency
       urgency_critical = {
-        background = "#1a1b26";
-        foreground = "#f7768e";
+        background = palette.bg;
+        foreground = palette.red;
         timeout = 0;
       };
     };
