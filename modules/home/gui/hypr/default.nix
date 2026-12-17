@@ -1,9 +1,14 @@
-{ config, ... }:
+{ config, inputs, osConfig, pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █ █ ▓ ▓ █▀█ █▀█ █   █▀█ █▀▄█ █▀▄
 # █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █▀▓ █  ▓ █ ▓
 # ▀ ▀  ▀  ▀   ▀ ▀ ▀▀▀ ▀ ▀ ▀  ▀ ▀▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
+let
+  isLaptop = osConfig.networking.hostName == "crowy";
+  palette = import ../../palette.nix;
+in
+
 {
   # ── Module ──
   imports = [
@@ -12,6 +17,8 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    portalPackage = null;
     configType = "lua";
 
     # ── Config ──
@@ -21,9 +28,19 @@
       "conf.binds" = ./conf/binds.lua;
       "conf.envs" = ./conf/envs.lua;
       "conf.execs" = ./conf/execs.lua;
-      "conf.general" = ./conf/general.lua;
+      "conf.general" = {
+        content =
+          builtins.replaceStrings
+            [ "@bg@" "@blue@" "@magenta@" ]
+            [
+              (palette.bare palette.bg)
+              (palette.bare palette.blue)
+              (palette.bare palette.magenta)
+            ]
+            (builtins.readFile ./conf/general.lua);
+      };
       "conf.input" = ./conf/input.lua;
-      "conf.monitors" = ./conf/monitors.lua;
+      "conf.monitors" = if isLaptop then ./conf/monitors-laptop.lua else ./conf/monitors-desktop.lua;
       "conf.window-rules" = ./conf/window-rules.lua;
 
       "conf.vars" = {
