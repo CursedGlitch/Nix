@@ -1,12 +1,12 @@
 * {
-    background:          #1a1b2666;
-    background-alt:      #1a1b2633;
-    foreground:          #c0caf5FF;
-    selected:            #33467c80;
-    active:              #7aa2f7FF;
-    urgent:              #f7768eFF;
-    comment:             #565f89FF;
-    border-color:        #4148684d;
+    background:          @bg@66;
+    background-alt:      @bg@33;
+    foreground:          @fg@FF;
+    selected:            @selection_alt@80;
+    active:              @blue@FF;
+    urgent:              @red@FF;
+    comment:             @comment@FF;
+    border-color:        @bright_black@4d;
 
     normal-foreground:           @foreground;
     normal-background:           @background-alt;
@@ -38,7 +38,6 @@ window {
     border-color:     @border-color;
     border-radius:    16px;
     width:            900px;
-    height:           520px;
     location:         center;
     anchor:           center;
     fullscreen:       false;
@@ -85,7 +84,7 @@ right-box {
 inputbar {
     enabled:          true;
     padding:          12px 16px;
-    background-color: #1a1b264d;
+    background-color: @bg@4d;
     text-color:       @foreground;
     border-radius:    10px;
     spacing:          10px;
@@ -114,7 +113,7 @@ case-indicator {
 listview {
     enabled:          true;
     columns:          1;
-    lines:            7;
+    lines:            8;
     cycle:            true;
     dynamic:          true;
     scrollbar:        true;
@@ -179,21 +178,24 @@ scrollbar {
 
 mode-switcher {
     enabled:          true;
+    orientation:      vertical;
     spacing:          10px;
+    padding:          0 349px 0 0;
     background-color: transparent;
 }
 
 button {
-    padding:          10px;
-    background-color: #1a1b264d;
+    padding:          13px 8px 13px 0;
+    background-color: @surface@CC;
     text-color:       @comment;
     cursor:           pointer;
-    border-radius:    8px;
-    border:           0px;
-    font:             "Hack Nerd Font Bold 9";
+    border-radius:    50%;
+    border:           1px;
+    border-color:     @bright_black@66;
+    font:             "Hack Nerd Font 13";
 }
 
 button selected {
     background-color: @active;
-    text-color:       #1a1b26FF;
+    text-color:       @bg@FF;
 }
