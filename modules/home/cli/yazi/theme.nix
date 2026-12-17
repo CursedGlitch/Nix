@@ -6,6 +6,7 @@
 let
   palette = import ../../palette.nix;
 in
+
 {
   # ── Manager UI ──
   mgr = {
