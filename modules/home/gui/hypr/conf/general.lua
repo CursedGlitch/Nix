@@ -26,10 +26,8 @@ hl.config({
         column_width = 0.5,
         direction = "right",
         fullscreen_on_one_column = true,
-
         follow_focus = true,
         focus_fit_method = 1,
-
         follow_min_visible = 0.4,
         wrap_focus = true,
         explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
@@ -39,7 +37,6 @@ hl.config({
     dwindle = {
         preserve_split = true,
     },
-
     -- ── Master Layout ──
     master = {
         new_status = "master",
@@ -67,7 +64,6 @@ hl.config({
             vibrancy  = 0.1696,
         },
     },
-
     -- ── Misc & System ──
     misc = {
         force_default_wallpaper = -1,
