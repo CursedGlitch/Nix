@@ -6,7 +6,7 @@
 
 window#waybar {
     background-color: transparent;
-    color: #c0caf5;
+    color: @fg@;
     border-radius: 0px;
 }
 
@@ -17,118 +17,138 @@ window#waybar {
 }
 
 #custom-calendar {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 6px 0 10px;
     margin: 6px 0px 6px 3px;
     border-radius: 12px 0px 0px 12px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #clock {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 10px 0 6px;
     margin: 6px 3px 6px 0px;
     border-radius: 0px 12px 12px 0px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #pulseaudio {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 12px;
     margin: 6px 3px;
     border-radius: 12px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #battery {
     background-color: transparent;
     padding: 0;
     margin: 0;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #battery.charging,
 #battery.plugged {
-    color: #9ece6a;
+    color: @green@;
 }
 
 #battery.warning {
-    color: #e0af68;
+    color: @yellow@;
 }
 
 #battery.critical:not(.charging) {
-    color: #f7768e;
+    color: @red@;
+}
+
+#custom-battery-peripherals {
+    background-color: rgba(@bgRgb@, 0.75);
+    padding: 0 10px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    color: @blue@;
+}
+
+#custom-battery-peripherals.warning {
+    color: @yellow@;
+}
+
+#custom-battery-peripherals.critical {
+    color: @red@;
+}
+
+#custom-battery-peripherals.charging {
+    color: @green@;
 }
 
 #battery-mode {
-    background-color: #1a1b26;
+    background-color: @bg@;
     padding: 0 12px;
     margin: 6px 3px;
     border-radius: 12px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #custom-power-profile {
     background-color: transparent;
     padding: 0;
     margin: 0;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #custom-power-profile.power-saver {
-    color: #9ece6a;
+    color: @green@;
 }
 
 #custom-power-profile.performance {
-    color: #f7768e;
+    color: @red@;
 }
 
 #tray {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 12px;
     margin: 6px 3px;
     border-radius: 12px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #cpu {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 4px 0 10px;
     margin: 6px 0px 6px 3px;
     border-radius: 12px 0px 0px 12px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #temperature {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 4px;
     margin: 6px 0px;
     border-radius: 0px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #memory {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 4px;
     margin: 6px 0px;
     border-radius: 0px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #disk {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 10px 0 4px;
     margin: 6px 3px 6px 0px;
     border-radius: 0px 12px 12px 0px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #custom-spotify {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 10px;
     margin: 6px 3px;
     border-radius: 12px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #custom-spotify.empty {
@@ -139,11 +159,11 @@ window#waybar {
 }
 
 #custom-cava {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 8px;
     margin: 6px 3px;
     border-radius: 12px;
-    color: #7aa2f7;
+    color: @blue@;
     min-width: 30px;
 }
 
@@ -156,44 +176,44 @@ window#waybar {
 }
 
 #custom-net-icon {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 6px 0 10px;
     margin: 6px 0px 6px 3px;
     border-radius: 12px 0px 0px 12px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #custom-net-icon.disconnected {
-    color: #f7768e;
+    color: @red@;
 }
 
 #custom-net-icon.ethernet {
-    color: #9ece6a;
+    color: @green@;
 }
 
 #network {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 6px;
     margin: 6px 0px;
     border-radius: 0px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #network.disconnected,
 #network.linked {
-    color: #f7768e;
+    color: @red@;
 }
 
 #bluetooth {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 10px 0 6px;
     margin: 6px 3px 6px 0px;
     border-radius: 0px 12px 12px 0px;
-    color: #7aa2f7;
+    color: @blue@;
 }
 
 #workspaces {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 6px;
     margin: 6px 0px;
     border-radius: 12px;
@@ -201,7 +221,7 @@ window#waybar {
 
 #workspaces button {
     background: transparent;
-    color: #565f89;
+    color: @comment@;
     padding: 2px 8px;
     margin: 4px 2px;
     border-radius: 8px;
@@ -209,30 +229,30 @@ window#waybar {
 }
 
 #workspaces button.active {
-    background-color: #7aa2f7;
-    color: #1a1b26;
+    background-color: @blue@;
+    color: @bg@;
     font-weight: bold;
 }
 
 #workspaces button.visible {
-    color: #c0caf5;
+    color: @fg@;
 }
 
 #workspaces button:hover {
-    background-color: rgba(65, 72, 104, 0.5);
-    color: #7aa2f7;
+    background-color: rgba(@brightBlackRgb@, 0.5);
+    color: @blue@;
     border: none;
 }
 
 #custom-power {
-    background-color: rgba(26, 27, 38, 0.75);
+    background-color: rgba(@bgRgb@, 0.75);
     padding: 0 12px;
     margin: 6px 3px;
     border-radius: 12px;
-    color: #f7768e;
+    color: @red@;
 }
 
 #custom-power:hover {
-    background-color: #f7768e;
-    color: #1a1b26;
+    background-color: @red@;
+    color: @bg@;
 }
