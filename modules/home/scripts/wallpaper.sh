@@ -66,8 +66,8 @@ fi
 if awww img "$img"; then
     mkdir -p "$(dirname "$CACHE_FILE")"
     printf '%s\n' "$img" >"$CACHE_FILE"
-    notify-send "Wallpaper" "✅ $(basename "$img")"
+    notify-send " Wallpaper changed " " $(basename "$img")"
 else
     notify-send -u critical "Wallpaper" "No se pudo aplicar: $img"
     exit 1
-fi 
+fi
