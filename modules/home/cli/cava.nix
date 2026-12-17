@@ -20,12 +20,10 @@
         method = "pulse";
         source = "auto";
       };
-
       # ── Visualizer UI output ──
       output = {
         method = "ncurses";
       };
-
       # ── Frequency ──
       smoothing = {
         monstercat = 1;
