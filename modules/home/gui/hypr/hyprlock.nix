@@ -4,6 +4,10 @@
 # █▀▓ ▀█▀ ▓▀  ▓▀▄ ▓░  █ ▓ ▓░  ▓▀▄
 # ▀ ▀  ▀  ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
+let
+  palette = import ../../palette.nix;
+in
+
 {
   programs.hyprlock = {
     enable = true;
@@ -35,13 +39,13 @@
         dots_spacing = 0.15;
         dots_center = true;
         fade_on_empty = false;
-        font_color = "rgb(192, 202, 245)";
+        font_color = "rgb(${palette.rgb palette.fg})";
         inner_color = "rgba(0, 0, 0, 0.0)";
-        outer_color = "rgb(122, 162, 247)";
-        check_color = "rgb(224, 175, 104)";
-        fail_color = "rgb(247, 118, 142)";
+        outer_color = "rgb(${palette.rgb palette.blue})";
+        check_color = "rgb(${palette.rgb palette.yellow})";
+        fail_color = "rgb(${palette.rgb palette.red})";
         fail_text = "<i>($ATTEMPTS)</i>";
-        capslock_color = "rgb(224, 175, 104)";
+        capslock_color = "rgb(${palette.rgb palette.yellow})";
         placeholder_text = "<i></i>";
         position = "0, -20";
         halign = "center";
@@ -55,7 +59,7 @@
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(date +'%I:%M %p')\"";
-          color = "rgb(192, 202, 245)";
+          color = "rgb(${palette.rgb palette.fg})";
           font_size = 120;
           font_family = "Hack Nerd Font";
           position = "0, 160";
@@ -66,7 +70,7 @@
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(date +'%A, %d de %B')\"";
-          color = "rgb(65, 72, 104)";
+          color = "rgb(${palette.rgb palette.bright_black})";
           font_size = 24;
           font_family = "Hack Nerd Font";
           position = "0, 70";
@@ -77,7 +81,7 @@
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(playerctl --player=spotify metadata title 2>/dev/null || echo '')\"";
-          color = "rgb(122, 162, 247)";
+          color = "rgb(${palette.rgb palette.blue})";
           font_size = 14;
           font_family = "Hack Nerd Font";
           position = "0, -265";
@@ -88,7 +92,7 @@
         {
           monitor = "";
           text = "cmd[update:1000] echo \"$(playerctl --player=spotify metadata artist 2>/dev/null)\"";
-          color = "rgb(192, 202, 245)";
+          color = "rgb(${palette.rgb palette.fg})";
           font_size = 12;
           font_family = "Hack Nerd Font";
           position = "0, -290";
