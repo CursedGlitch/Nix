@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▀ █▀█ █▀▄█ █▀▀ ▀█▀ █▀▀ █ █ █▀█ █▀█ ▀█▀ ▀█▀ █▀█ █▀▄█
 # █  ▓  ▓░ ▄▀▄    ▓░  █ ▓ █  ▓ ▓▀   ▓░ ▓░█ █ ▓ ▓▀▄ █▀▓  ▓░  ▓░ █ ▓ █  ▓
@@ -22,13 +22,6 @@
     options = "--delete-older-than 3d";
   };
 
-  # ── TCP / Red ──
-  boot.kernelModules = [ "tcp_bbr" ];
-  boot.kernel.sysctl = {
-    "net.core.default_qdisc" = "fq";
-    "net.ipv4.tcp_congestion_control" = "bbr";
-  };
-
   # ── BootLoader ──
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -40,16 +33,16 @@
     description = "CursedGlitch";
     extraGroups = [ "wheel" "video" "audio" "storage" "docker" "wireshark" "lp" "i2c" "gamemode" ];
     shell = pkgs.fish;
+    # Hermes Agent
+    linger = true;
     # SSH Key
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXF7ywCDpdM9Irnc7HzFhQe2QqbK/bHMrV/RoVuZnKV crowy@laptop"
-    ];
+    openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXF7ywCDpdM9Irnc7HzFhQe2QqbK/bHMrV/RoVuZnKV crowy@laptop" ];
   };
 
   # ── Secrets ──
   sops = {
     defaultSopsFile = ../../secrets/crow.yaml;
-    age.sshKeyPaths = [ "${config.users.users.crow.home}/.ssh/id_ed25519" ];
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     secrets.tailscale_auth_key = {
       restartUnits = [ "tailscaled-autoconnect.service" ];
     };
@@ -57,10 +50,6 @@
 
   # ── Console Configuration ──
   console.useXkbConfig = true;
-  # ── Network ──
-  networking.hostName = "crow";
-  # ── Security ──
-  security.pam.services.hyprlock = { };
   # ── OpenLogi ──
   programs.openlogi.enable = true;
   # ── System Misc ──
@@ -76,11 +65,12 @@
     ./hardware-bluetooth.nix
     ./hardware-power.nix
     ./locale-fonts.nix
+    ./network.nix
+    ./printing.nix
     ./programs-packages.nix
-    ./services-security.nix
+    ./services.nix
     ./ssh.nix
     # Programs
-    ./cisco.nix
     ./eden.nix
     # Home-Manager
     ../../modules/system/nvidia.nix
