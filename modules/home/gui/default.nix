@@ -12,8 +12,10 @@
     grim
     hyprlock
     nwg-dock-hyprland
+    qpwgraph
     rofi
     slurp
+    upscayl
     waybar
   ];
 
@@ -23,6 +25,7 @@
     # Archive
     ./dunst.nix
     # Folders
+    ./easyeffects
     ./ghostty
     ./gtk
     ./hypr
