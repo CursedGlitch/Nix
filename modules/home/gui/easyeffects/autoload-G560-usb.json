@@ -1,0 +1,6 @@
+{
+  "device": "alsa_output.usb-Logitech_G560_Gaming_Speaker-00.analog-stereo",
+  "device-description": "G560 Gaming Speaker (USB)",
+  "device-profile": "Analog Output",
+  "preset-name": "G560"
+}
