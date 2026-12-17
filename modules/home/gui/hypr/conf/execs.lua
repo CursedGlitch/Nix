@@ -10,9 +10,18 @@ hl.on("hyprland.start", function()
     -- ── Daemons & Services ──
     -- Wallpaper
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("sleep 0.5 && if [ -f " .. vars.home .. "/.cache/current_wallpaper ]; then awww img \"$(cat " .. vars.home .. "/.cache/current_wallpaper)\"; fi")
-    -- UI & Notifications
-    hl.exec_cmd("systemctl --user start dunst")
+    hl.exec_cmd([[
+        i=0
+        while [ "$i" -lt 50 ] && ! awww query >/dev/null 2>&1; do
+            i=$((i + 1))
+            sleep 0.1
+        done
+        cache="${XDG_CACHE_HOME:-$HOME/.cache}/current_wallpaper"
+        if [ -s "$cache" ]; then
+            img="$(cat "$cache")"
+            [ -f "$img" ] && awww img "$img"
+        fi
+    ]])
 
     -- ── Dock ──
     hl.exec_cmd(vars.scripts .. "/nwg-dock.sh")
