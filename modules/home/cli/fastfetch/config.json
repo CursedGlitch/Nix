@@ -150,11 +150,6 @@
       "format": "{ipv4}"
     },
     {
-      "type": "datetime",
-      "key": "└ └󰃭 ",
-      "keyColor": "blue"
-    },
-    {
       "type": "custom",
       "format": "└────────────────────────────────────────────────┘",
       "outputColor": "bright_white"
