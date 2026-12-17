@@ -11,9 +11,7 @@ in
 
 {
   # ── Module ──
-  imports = [
-    ./hyprlock.nix
-  ];
+  imports = [ ./hyprlock.nix ];
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -49,6 +47,8 @@ in
           return {
             home = "${config.home.homeDirectory}",
             scripts = "${../../scripts}",
+            is_laptop = ${builtins.toJSON isLaptop},
+            kb_variant = ${builtins.toJSON osConfig.services.xserver.xkb.variant},
           }
         '';
       };
