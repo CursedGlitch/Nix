@@ -8,7 +8,6 @@
   # ── Audio ──
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
-
   security.pam.loginLimits = [
     {
       domain = "@audio";
@@ -34,11 +33,12 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # Low-latency Audio Settings 
+    # ── Low-latency Audio Settings ──
     extraConfig = {
+      # PipeWire clients
       pipewire."99-low-latency" = {
         "context.properties" = {
-          "default.clock.rate" = 48000;         # Default audio sample rate to 48kHz
+          "default.clock.rate" = 48000;
           "default.clock.allowed-rates" = [
             44100
             48000
@@ -58,7 +58,6 @@
           "pulse.min.quantum" = "256/48000";
         };
       };
-      # Resampling 
       pipewire."99-resample" = {
         "stream.properties" = {
           "resample.quality" = 10;
@@ -69,7 +68,6 @@
           "resample.quality" = 10;
         };
       };
-      # Jack
       jack."99-jack" = {
         "jack.properties" = {
           "jack.show-midi" = true;
