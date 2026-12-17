@@ -10,6 +10,7 @@ let
     package = pkgs.tokyonight-gtk-theme;
   };
 in
+
 {
   gtk = {
     enable = true;
