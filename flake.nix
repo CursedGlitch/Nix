@@ -1,8 +1,8 @@
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ █ █ █▀█ █▀▀ █▀▀ █▀▄    █▀█ █▀▀    █▀▀ █   █▀█ █ █ █▀▀ █▀▀
 # ▓░  █ ▓ ▓▀▄ ▀▀▓ ▓▀  █ ▓    █ ▓ ▀▀▓    ▓▀  ▓░  █▀▓ ▓▀▄ ▓▀  ▀▀▓
 # ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀     ▀▀▀ ▀▀▀    ▀   ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   description = "Cursed OS — NixOS Flakes";
 
@@ -17,13 +17,13 @@
   inputs = {
 
     # Nix
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884";
     # Home-Manager
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Hardware profiles 
+    # Hardware profiles
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,6 +32,15 @@
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Nix-index
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Agente
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
     };
 
     # Browsers
@@ -72,8 +81,10 @@
 
   # Outputs
   outputs = inputs: {
+    formatter.x86_64-linux = inputs.nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
+
     nixosConfigurations = {
-# ── PC ───────────────────────────────────────────────────────────────────────────────────────────────────
+      # ── PC ────────────────────────────────────────────────────────────────────────────────────────
       # Main system configuration
       crow = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
@@ -96,7 +107,7 @@
           }
         ];
       };
- # ── Laptop ───────────────────────────────────────────────────────────────────────────────────────────────     
+      # ── Laptop ────────────────────────────────────────────────────────────────────────────────────
       # Main system configuration
       crowy = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
@@ -108,7 +119,7 @@
           inputs.nixos-hardware.nixosModules.common-pc-ssd
           # Secrets management
           inputs.sops-nix.nixosModules.sops
-          # Integrate Home-Manager 
+          # Integrate Home-Manager
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -119,7 +130,7 @@
           }
         ];
       };
-# ── Server ───────────────────────────────────────────────────────────────────────────────────────────────
+      # ── Server ────────────────────────────────────────────────────────────────────────────────────
       # Main system configuration
       # server = inputs.nixpkgs.lib.nixosSystem {
       #   specialArgs = { inherit inputs; };
