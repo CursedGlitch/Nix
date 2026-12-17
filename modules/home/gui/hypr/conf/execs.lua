@@ -1,8 +1,8 @@
--- ──────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- █▀▀ ▓░█ █▀▀ █▀▀ █▀▀
 -- ▓▀  ▄▀▄ ▓▀  ▓░  ▀▀▓
 -- ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀
--- ──────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 local vars = require("conf.vars")
 
@@ -15,7 +15,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start dunst")
 
     -- ── Dock ──
-    hl.exec_cmd("nwg-dock-hyprland -d -hd 0 -i 32 -a center -c 'rofi -show drun' -ico " .. vars.home .. "/.config/nwg-dock-hyprland/launcher.svg")
+    hl.exec_cmd(vars.scripts .. "/nwg-dock.sh")
 
     -- ── Clipboard ──
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
