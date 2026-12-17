@@ -1,9 +1,9 @@
-{ config, pkgs, ... }:
-# ─────────────────────────────────────────────────────────────────────────
+{ pkgs, ... }:
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀▀ █▀▀ █ █
 # █  ▓  ▓░ ▄▀▄    ▀▀▓ ▀▀▓ █▀▓
 # ▀  ▀ ▀▀▀ ▀ ▀    ▀▀▀ ▀▀▀ ▀ ▀
-# ─────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   services.openssh = {
     enable = true;
@@ -17,7 +17,7 @@
       X11Forwarding = false;
       MaxAuthTries = 3;
       LoginGraceTime = 30;
-      AllowTcpForwarding = false;
+      AllowTcpForwarding = "local";
       AllowAgentForwarding = false;
       # Only allow the interactive user to log in
       AllowUsers = [ "crow" ];
@@ -44,34 +44,13 @@
           User crowy
     '';
   };
-
   # ── Disable GCR SSH agent ──
   services.gnome.gcr-ssh-agent.enable = false;
 
-  # ── Tailscale ──
-  services.tailscale = {
-    enable = true;
-    openFirewall = true;
-    authKeyFile = config.sops.secrets.tailscale_auth_key.path;
-    extraUpFlags = [ "--operator=crow" "--ssh" ];
-    extraSetFlags = [ "--operator=crow" "--ssh" ];
-  };
-
-  # ── Firewall ──
-  networking.firewall.interfaces."tailscale0" = {
-    allowedUDPPortRanges = [
-      {
-        from = 60000;
-        to = 61000;
-      }
-    ];
-  };
-
   # ── Programs ──
   environment.systemPackages = with pkgs; [
-    openssh     # OpenSSH client and server utilities
-    sshfs       # Filesystem client based on the SSH File Transfer Protocol
-    mosh        # Mobile Shell tool & remote terminal connections over UDP
-    tailscale   # Tailscale mesh VPN command-line client tooling
+    openssh   # OpenSSH client and server utilities
+    sshfs     # Filesystem client based on the SSH File Transfer Protocol
+    mosh      # Mobile Shell tool & remote terminal connections over UDP
   ];
 }
