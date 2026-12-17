@@ -73,6 +73,7 @@
     },
     "lua": {
       "command": "lua-language-server",
+      "except_features": ["semantic_tokens"],
       "auto_start": true
     },
     "css": {
