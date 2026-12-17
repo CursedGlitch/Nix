@@ -17,7 +17,7 @@
     linemode = "size";
   };
 
-  # ── Preview ── 
+  # ── Preview ──
   preview = {
     wrap = "yes";
     tab_size = 2;
@@ -55,7 +55,7 @@
   tasks = {
     process_workers = 5;
     preload_workers = 4;
-    image_alloc = 1073741824; 
+    image_alloc = 1073741824;
   };
 
   # ── Which-Key Menu ──
