@@ -1,20 +1,20 @@
--- ──────────────────────────────────────────────────────────────────────────────────────────────────────
--- █▀▀ █▀▀ █▀▄█ █▀▀ █▀█ █▀█ █  
--- ▓░█ ▓▀  █  ▓ ▓▀  ▓▀▄ █▀▓ ▓░ 
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- █▀▀ █▀▀ █▀▄█ █▀▀ █▀█ █▀█ █
+-- ▓░█ ▓▀  █  ▓ ▓▀  ▓▀▄ █▀▓ ▓░
 -- ▀▀▀ ▀▀▀ ▀  ▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀
--- ──────────────────────────────────────────────────────────────────────────────────────────────────────
+-- ───────────────────────────────────────────────────────────────────────────────────────────────────
 hl.config({
     -- ── General Settings ──
     general = {
         gaps_in  = 5,
-        gaps_out = 5,  
+        gaps_out = 5,
         border_size = 2,
 
         col = {
             -- Gradient border for active window
-            active_border   = { colors = {"rgba(7aa2f7ee)", "rgba(bb9af7ee)"}, angle = 45 },
+            active_border   = { colors = {"rgba(@blue@ee)", "rgba(@magenta@ee)"}, angle = 45 },
             -- Solid border for inactive windows
-            inactive_border = "rgba(1a1b26aa)",
+            inactive_border = "rgba(@bg@aa)",
         },
         resize_on_border = false,
         allow_tearing = false,
@@ -57,7 +57,7 @@ hl.config({
             enabled      = true,
             range        = 6,
             render_power = 3,
-            color        = "rgba(1a1b2666)",
+            color        = "rgba(@bg@66)",
         },
      -- Blur
         blur = {
