@@ -14,9 +14,9 @@ window {
 }
 
 #box {
-    background-color: transparent; 
+    background-color: transparent;
     border-radius: 0;
-    padding: 2px; 
+    padding: 2px;
     border: none;
 }
 
@@ -33,7 +33,7 @@ button:hover {
 }
 
 #active {
-    border-bottom: 3px solid #89b4fa;
+    border-bottom: 3px solid @blue@;
     border-radius: 8px;
     margin-bottom: 2px;
 }
