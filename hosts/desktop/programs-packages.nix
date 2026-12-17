@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ pkgs, inputs, ... }:
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▄█ ▀█▀ ▓░█    █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█ █▀▀    █▀█ █▀█ █▀▀ █ █ █▀█ █▀▀ █▀▀ █▀▀
 # █  ▓  ▓░ ▄▀▄    ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓ ▀▀▓    ▓▀  █▀▓ ▓░  ▓▀▄ █▀▓ ▓░█ ▓▀  ▀▀▓
@@ -13,11 +13,11 @@
     nix-ld = {
       enable = true;
       libraries = with pkgs; [
-        stdenv.cc.cc
+        stdenv.cc.cc.lib
         zlib
-        openssl
-        curl
-        glib
+        openssl.out
+        curl.out
+        glib.out
       ];
     };
 
@@ -37,7 +37,7 @@
 
   # ── Packages ──
   environment.systemPackages = with pkgs; [
- 
+
     # Hardware Control & System Diagnostics
     brightnessctl              # Control device screen brightness
     gnome-disk-utility         # SMART and mounts GUI
@@ -46,9 +46,10 @@
     pciutils                   # PCI bus configuration inspection
     smartmontools              # SSD health
     usbutils                   # USB device inspection
+    vulkan-tools               # Vulkan support
     # Secrets
     sops                       # Secure secrets management
-    age                        # Modern encryption tool 
+    age                        # Modern encryption tool
     ssh-to-age                 # Convert SSH keys to age keys
     # Archiving & Compression
     p7zip                      # Handles 7z and other high-compression formats
