@@ -4,6 +4,7 @@ set -uo pipefail
 
 iface="${1:-}"
 if [ -z "$iface" ]; then
+
   iface="$(ls /sys/class/net 2>/dev/null | grep -m1 '^wl' || true)"
 fi
 state="disconnected"
