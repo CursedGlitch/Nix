@@ -1,18 +1,18 @@
 { pkgs, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀█ █▀▓ █▀▀    █▀▀ ▀█▀ █ █ █▀▄ ▀█▀ █▀█
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    █ ▓ ▓▀▄ ▀▀▓    ▀▀▓  ▓░ █ ▓ █ ▓  ▓░ █ ▓
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀  ▀▀▀    ▀▀▀  ▀  ▀▀▀ ▀▀  ▀▀▀ ▀▀▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   programs.obs-studio = {
     enable = true;
     plugins = with pkgs.obs-studio-plugins; [
       # ── Capture Wayland / Hyprland ──
-      wlrobs                                                
-      obs-wayland-hotkeys                                               
+      wlrobs
+      obs-wayland-hotkeys
 
-      # ── Audio y vídeo ──
+      # ── Audio & vídeo ──
       obs-pipewire-audio-capture
       obs-vkcapture
       obs-vaapi
@@ -21,7 +21,7 @@
       input-overlay
 
       # ── Opcional ──
-      # obs-vertical-canvas # Vertical                               
+      # obs-vertical-canvas # Vertical
       # obs-multi-rtmp      # Multistream
     ];
   };
