@@ -6,6 +6,7 @@
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 let
+  palette = import ../palette.nix;
   shortVersion = "v\${major}.\${minor}";
 in
 {
@@ -16,44 +17,43 @@ in
     settings = {
       # ── Global ──
       add_newline = true;
-      command_timeout = 500; 
+      command_timeout = 500;
       palette = "tokyonight";
 
       palettes.tokyonight = {
-        bg = "#1a1b26";
-        fg = "#c0caf5";
-        black = "#15161e";
-        red = "#f7768e";
-        green = "#9ece6a";
-        yellow = "#e0af68";
-        blue = "#7aa2f7";
-        magenta = "#bb9af7";
-        cyan = "#7dcfff";
-        white = "#a9b1d6";
-        dim = "#414868";
+        inherit (palette)
+          red
+          green
+          yellow
+          blue
+          magenta
+          cyan
+          white
+          ;
+        dim = palette.bright_black;
       };
       format = "$username$hostname$directory$git_branch$git_status$cmd_duration$jobs$nodejs$python$rust$golang$c$cpp$java$php$lua$zig$bun$docker_context$nix_shell\n$character";
 
       # ── User / host ──
       username = {
-        show_always = false; 
-        style_user = "bold blue";
+        show_always = false;
+        style_user = "bold green";
         style_root = "bold red";
         format = "[$user]($style) ";
       };
       hostname = {
         ssh_only = true;
         trim_at = ".";
-        style = "bold red";
+        style = "bold green";
         format = "[$hostname]($style) ";
       };
 
       # ── Directory ──
       directory = {
-        style = "cyan";
+        style = "blue";
         format = "[\\[$path\\]]($style) ";
         truncation_length = 3;
-        truncate_to_repo = false; 
+        truncate_to_repo = false;
         truncation_symbol = "…/";
         home_symbol = "󰉋 ~";
         read_only = " [󰌾]";
@@ -93,7 +93,6 @@ in
         renamed = "[󰁕 $count](magenta) ";
         deleted = "[󰆴 $count](red) ";
       };
-
       # ── Command feedback ──
       cmd_duration = {
         min_time = 2000;
