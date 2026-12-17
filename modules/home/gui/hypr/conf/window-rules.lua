@@ -1,16 +1,14 @@
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- ────────────────────────────────────────────────────────────────────────────────────────────────
 -- █   █ ▀█▀ █▀▄█ █▀▄ █▀█ █   █    █▀█ █ █ █   █▀▀ █▀▀
 -- █ █ ▓  ▓░ █  ▓ █ ▓ █ ▓ █ █ ▓    ▓▀▄ █ ▓ ▓░  ▓▀  ▀▀▓
 -- ▀▀▀▀▀ ▀▀▀ ▀  ▀ ▀▀  ▀▀▀ ▀▀▀▀▀    ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
--- ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- ────────────────────────────────────────────────────────────────────────────────────────────────
 
 -- ── Terminal ──
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, opacity = "0.85 override 0.85 override" })
 hl.window_rule({ match = { class = "kitty" }, opacity = "0.85 override 0.85 override" })
 
 -- ── File Manager ──
--- TUI
-hl.window_rule({ match = { class = "yazi" }, opacity = "0.85 override 0.85 override" })
 -- GUI
 hl.window_rule({ match = { class = "hyprfm" }, opacity = "0.85 override 0.85 override" })
 hl.window_rule({ match = { class = "thunar" }, opacity = "0.85 override 0.85 override" })
