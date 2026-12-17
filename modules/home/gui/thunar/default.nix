@@ -1,24 +1,24 @@
 { pkgs, ... }:
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    ▀█▀ █ █ █ █ █▀▄█ █▀█ █▀█
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓     ▓░ █▀▓ █ ▓ █  ▓ █▀▓ ▓▀▄
 # ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀     ▀  ▀ ▀ ▀▀▀ ▀  ▀ ▀ ▀ ▀ ▀
-# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   home.packages = with pkgs; [
     (thunar.override {
       thunarPlugins = [
-        thunar-archive-plugin                                             
-        thunar-media-tags-plugin                           
-        thunar-vcs-plugin                      
+        thunar-archive-plugin
+        thunar-media-tags-plugin
+        thunar-vcs-plugin
       ];
-    })  
+    })
 
-    thunar-volman                # Volume manager                  
+    thunar-volman                # Volume manager
     ristretto                    # Image viewer
-    file-roller                  # Archive manager 
+    file-roller                  # Archive manager
     ffmpegthumbnailer            # Video thumbnail generator
-    webp-pixbuf-loader           # WebP image support 
-    perlPackages.ImageExifTool   # Metadata management         
+    webp-pixbuf-loader           # WebP image support
+    perlPackages.ImageExifTool   # Metadata management
   ];
 }
