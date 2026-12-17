@@ -1,35 +1,36 @@
 { ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀▀ █ █ █▀█ █▀▀ ▀█▀ ▀█▀ ▓ ▓    █▀▀ █▀█ █   █▀█ █▀█ █▀▀
 # ▓░█ █▀▓ █ ▓ ▀▀▓  ▓░  ▓░ ▀█▀    ▓░  █ ▓ ▓░  █ ▓ ▓▀▄ ▀▀▓
 # ▀▀▀ ▀ ▀ ▀▀▀ ▀▀▀  ▀   ▀   ▀     ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀▀▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ────────────────────────────────────────────────────────────────────────────────────────────────────
+let
+  palette = import ../../palette.nix;
+in
 {
   programs.ghostty.settings = {
-    background = "#1a1b26";
-    foreground = "#c0caf5";
-    cursor-color = "#c0caf5";
-    cursor-text = "#1a1b26";
-    selection-background = "#283457";
-    selection-foreground = "#c0caf5";
+    background = palette.bg;
+    foreground = palette.fg;
+    selection-background = palette.selection;
+    selection-foreground = palette.fg;
 
     palette = [
-      "0=#15161e"
-      "1=#f7768e"
-      "2=#9ece6a"
-      "3=#e0af68"
-      "4=#7aa2f7"
-      "5=#bb9af7"
-      "6=#7dcfff"
-      "7=#a9b1d6"
-      "8=#414868"
-      "9=#f7768e"
-      "10=#9ece6a"
-      "11=#e0af68"
-      "12=#7aa2f7"
-      "13=#bb9af7"
-      "14=#7dcfff"
-      "15=#c0caf5"
+      "0=${palette.black}"
+      "1=${palette.red}"
+      "2=${palette.green}"
+      "3=${palette.yellow}"
+      "4=${palette.blue}"
+      "5=${palette.magenta}"
+      "6=${palette.cyan}"
+      "7=${palette.white}"
+      "8=${palette.bright_black}"
+      "9=${palette.red}"
+      "10=${palette.green}"
+      "11=${palette.yellow}"
+      "12=${palette.blue}"
+      "13=${palette.magenta}"
+      "14=${palette.cyan}"
+      "15=${palette.bright_white}"
     ];
   };
 }
