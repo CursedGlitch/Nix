@@ -6,7 +6,7 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
 {
   home.packages = with pkgs; [
-    fresh-editor   # Modern Terminal 
+    fresh-editor   # Modern Terminal
   ];
 
   xdg.configFile."fresh/config.json".source = ./config.json;
