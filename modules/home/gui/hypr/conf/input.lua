@@ -4,10 +4,12 @@
 -- ▀▀▀ ▀  ▀ ▀   ▀▀▀  ▀  ▀▀▀
 -- ───────────────────────────────────────────────────────────────────────────────────────────────────
 
+local vars = require("conf.vars")
+
 hl.config({
     input = {
         kb_layout  = "us",
-        kb_variant = "intl",
+        kb_variant = vars.kb_variant,
         kb_model   = "pc105",
         follow_mouse = 1,
         sensitivity = 0,
