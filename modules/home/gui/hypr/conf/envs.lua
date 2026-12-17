@@ -4,16 +4,20 @@
 -- ▀▀▀ ▀  ▀ ▀▀  ▀▀▀
 -- ───────────────────────────────────────────────────────────────────────────────────────────────────
 
+local vars = require("conf.vars")
+
 -- ── Cursor & Icons ──
 hl.env("XCURSOR_SIZE", "30")
 hl.env("HYPRCURSOR_SIZE", "30")
 hl.env("XCURSOR_THEME", "catppuccin-mocha-dark-cursors")
-hl.env("GTK_ICON_THEME", "Tela-circle-black")
+hl.env("GTK_ICON_THEME", "Tela-dark")
 
--- ── NVIDIA / Wayland ──
-hl.env("NVD_BACKEND", "direct")
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("MOZ_DISABLE_RDD_SANDBOX", "1")
+-- ── NVIDIA / Wayland (solo desktop) ──
+if not vars.is_laptop then
+    hl.env("NVD_BACKEND", "direct")
+    hl.env("LIBVA_DRIVER_NAME", "nvidia")
+    hl.env("MOZ_DISABLE_RDD_SANDBOX", "1")
+end
 
 -- ── Wayland / Electron Scaling & Performance ──
 hl.env("MOZ_ENABLE_WAYLAND", "1")
