@@ -2,8 +2,12 @@
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 # █▀█ █▀█ █▀█ █▀▀ █▀█ █▀█ █▀█▀█    █▀▀ ▀█▀ ▀█▀
 # ▓▀  ▓▀▄ █ ▓ ▓░█ ▓▀▄ █▀▓ █   ▓    ▓░█  ▓░  ▓░
-# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀▀  ▀ 
+# ▀   ▀ ▀ ▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀   ▀    ▀▀▀ ▀▀▀  ▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+let
+  palette = import ../palette.nix;
+in
+
 {
   programs.git = {
     enable = true;
@@ -14,7 +18,7 @@
         name = "CursedGlitch";
         email = "user@example.com";
       };
-      # Repository 
+      # Repository
       init = {
         defaultBranch = "main";
       };
@@ -42,23 +46,23 @@
     settings = {
       gui = {
         theme = {
-          activeBorderColor = [ "#7aa2f7" "bold" ]; 
-          inactiveBorderColor = [ "#565f89" ];      
-          optionsTextColor = [ "#7aa2f7" ];
-          selectedLineBgColor = [ "#292e42" ];      
-          selectedRangeBgColor = [ "#292e42" ];
-          cherryPickedCommitBgColor = [ "#bb9af7" ]; 
-          cherryPickedCommitFgColor = [ "#1a1b26" ];
-          unstagedChangesColor = [ "#f7768e" ];     
+          activeBorderColor = [ palette.blue "bold" ];
+          inactiveBorderColor = [ palette.comment ];
+          optionsTextColor = [ palette.blue ];
+          selectedLineBgColor = [ palette.bg_highlight ];
+          selectedRangeBgColor = [ palette.bg_highlight ];
+          cherryPickedCommitBgColor = [ palette.magenta ];
+          cherryPickedCommitFgColor = [ palette.bg ];
+          unstagedChangesColor = [ palette.red ];
         };
-        nerdFontsVersion = "3"; 
+        nerdFontsVersion = "3";
       };
     };
   };
 
-  # ── Delta ── 
+  # ── Delta ──
   programs.delta = {
     enable = true;
-    enableGitIntegration = true;    
+    enableGitIntegration = true;
   };
 }
