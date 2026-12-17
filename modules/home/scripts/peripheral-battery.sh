@@ -26,7 +26,7 @@ label_for() {
   esac
 }
 
-# ── Logitech HID ──
+# ── Logitech HID++ ──
 load_logi() {
   command -v openlogi >/dev/null 2>&1 || return 1
   local logi kind name pct level status
@@ -37,7 +37,7 @@ load_logi() {
   while IFS=$'\t' read -r kind name pct level status; do
     [ -n "${kind:-}" ] || continue
     [ -n "${pct:-}" ] || continue
-    
+
     [ "$kind" = "headset" ] && [ -n "${PCT[headset]:-}" ] && continue
     PCT["$kind"]="$pct"
     NAME["$kind"]="$name"
@@ -78,7 +78,6 @@ load_headset() {
   have_any=1
 }
 
-# ── Cache ──
 save_cache() {
   local kind
   : >"$CACHE_FILE" 2>/dev/null || return 0
@@ -87,7 +86,6 @@ save_cache() {
     printf '%s\t%s\t%s\n' "$kind" "${PCT[$kind]}" "${NAME[$kind]:-}" >>"$CACHE_FILE"
   done
 }
-
 load_cache() {
   [ -r "$CACHE_FILE" ] || return 1
   local kind pct name
@@ -103,6 +101,7 @@ load_cache() {
   [ "$have_any" -eq 1 ]
 }
 
+# ── Recollect ──
 load_headset || true
 for _ in $(seq 1 10); do
   load_logi && break
