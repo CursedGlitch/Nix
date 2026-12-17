@@ -4,7 +4,6 @@
 # █ ▓ ▓▀  ▓▀  █  ▓    ▓░  █ ▓ █ ▓ ▓▀
 # ▀▀▀ ▀   ▀▀▀ ▀  ▀    ▀▀▀ ▀▀▀ ▀▀  ▀▀▀
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-
 let
   # Main configuration
   opencodeConfig = {
@@ -74,7 +73,7 @@ let
 
 in
 {
-  home.packages = [ pkgs.opencode ]; 
+  home.packages = [ pkgs.opencode ];
   
   # ── Configuration Directory ──
   xdg.configFile = {
