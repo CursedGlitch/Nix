@@ -24,7 +24,7 @@ hl.on("hyprland.start", function()
     ]])
 
     -- ── Dock ──
-    hl.exec_cmd(vars.scripts .. "/nwg-dock.sh")
+    hl.exec_cmd(vars.scripts .. "/quickshell-dock.sh")
 
     -- ── Clipboard ──
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
