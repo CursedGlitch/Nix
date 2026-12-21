@@ -115,7 +115,7 @@
           # Path to the specific host's system
           ./hosts/laptop/configuration.nix
           # Hardware profiles
-          inputs.nixos-hardware.nixosModules.common-cpu-intel
+          inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
           inputs.nixos-hardware.nixosModules.common-pc-ssd
           # Secrets management
           inputs.sops-nix.nixosModules.sops
