@@ -9,9 +9,7 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    extraPackages = with pkgs; [
-      nvidia-vaapi-driver
-    ];
+    extraPackages = with pkgs; [ nvidia-vaapi-driver ];
   };
 
   # ── Load Proprietary NVIDIA Driver ──
