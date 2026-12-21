@@ -11,10 +11,6 @@
   home.stateVersion = "26.05";
 
   # ── Hyprland ──
-  wayland.windowManager.hyprland = {
-    enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-  };
   services.hyprpolkitagent.enable = true;
 
   # ── Idle ──
@@ -24,15 +20,15 @@
       general = {
         lock_cmd = "pidof hyprlock || hyprlock";
         before_sleep_cmd = "pidof hyprlock || hyprlock";
-        after_sleep_cmd = "hyprctl dispatch dpms on";
+        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms(\"on\")'";
         ignore_dbus_inhibit = false;
       };
 
       listener = [
         {
           timeout = 300;
-          "on-timeout" = "hyprctl dispatch dpms off";
-          "on-resume" = "hyprctl dispatch dpms on";
+          "on-timeout" = "hyprctl dispatch 'hl.dsp.dpms(\"off\")'";
+          "on-resume" = "hyprctl dispatch 'hl.dsp.dpms(\"on\")'";
         }
         {
           timeout = 600;
@@ -41,7 +37,7 @@
         {
           timeout = 1200;
           "on-timeout" = ''
-            [ "$(cat /sys/class/power_supply/ADP1/online)" = "0" ] && systemctl suspend-then-hibernate
+            [ "$(cat /sys/class/power_supply/A*/online 2>/dev/null | head -n1)" = "0" ] && systemctl suspend-then-hibernate
           '';
         }
       ];
@@ -50,8 +46,8 @@
 
   # ── Session Variables ──
   home.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = "1";   # Enable Wayland support for Firefox
-    MOZ_DBUS_REMOTE = "1";      # Enable D-Bus remote for Firefox
+    MOZ_ENABLE_WAYLAND = "1"; # Enable Wayland support for Firefox
+    MOZ_DBUS_REMOTE = "1"; # Enable D-Bus remote for Firefox
   };
 
   # ── nix-index ──
