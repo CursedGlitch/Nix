@@ -5,18 +5,18 @@
     "spacing": 8,
     "modules-left": [ "group/stats", "group/clock-cal", "custom/spotify", "custom/cava" ],
     "modules-center": [ "hyprland/workspaces" ],
-    "modules-right": [ "pulseaudio", "group/connectivity", "tray", "custom/power" ],
+    "modules-right": [ "group/connectivity", "tray", "custom/power" ],
     "group/stats": {
         "orientation": "horizontal",
         "modules": ["cpu", "temperature", "memory", "disk"]
     },
     "group/connectivity": {
         "orientation": "horizontal",
-        "modules": ["custom/net-icon", "network", "bluetooth"]
+        "modules": ["custom/net-icon", "pulseaudio", "bluetooth"]
     },
     "group/clock-cal": {
         "orientation": "horizontal",
-        "modules": ["custom/calendar", "clock"]
+        "modules": ["custom/calendar", "clock", "custom/weather"]
     },
     "hyprland/workspaces": {
         "format": "{icon}",
@@ -24,12 +24,12 @@
         "on-click": "activate",
         "sort-by-number": true,
         "format-icons": {
-            "1": "  ",
-            "2": " 󰆍 ",
-            "3": " 󰝚 ",
-            "4": " 󰊴 ",
-            "5": " 󱋊 ",
-            "default": ""
+            "1": "󰚌",
+            "2": "󰆍",
+            "3": "󰝚",
+            "4": "󰊗",
+            "5": "󰭹",
+            "default": "󰍺"
         }
     },
     "cpu": {
@@ -59,9 +59,9 @@
     },
     "custom/spotify": {
         "format": "{}",
-        "escape": true,
+        "escape": false,
         "return-type": "json",
-        "exec": "if playerctl -p spotify status &>/dev/null; then playerctl -p spotify metadata --format '{\"text\": \" {{ artist }} - {{ title }}\", \"alt\": \"{{ status }}\", \"tooltip\": \"{{ player }} : {{ markup_escape(title) }}\"}'; else echo '{\"text\": \"\", \"class\": \"empty\"}'; fi",
+        "exec": "if playerctl -p spotify status &>/dev/null; then playerctl -p spotify metadata --format \"{\\\"text\\\": \\\"<span foreground='#1db954'></span> {{ markup_escape(artist) }} - {{ markup_escape(title) }}\\\", \\\"alt\\\": \\\"{{ status }}\\\", \\\"tooltip\\\": \\\"{{ player }} : {{ markup_escape(title) }}\\\"}\"; else echo '{\"text\": \"\", \"class\": \"empty\"}'; fi",
         "on-click": "playerctl -p spotify play-pause",
         "max-length": 35,
         "interval": 2
@@ -73,7 +73,7 @@
         "restart-interval": 1
     },
     "custom/calendar": {
-        "format": "  {}",
+        "format": " {}",
         "exec": "date +'%d %b'",
         "interval": 60,
         "on-click": "kitty --class float-calcure -e calcure",
@@ -83,23 +83,13 @@
         "format": "{:%I:%M %p}",
         "on-click": "kitty --class float-calcure -e calcure"
     },
-    "custom/net-icon": {
-        "format": "",
-        "on-click": "kitty --class float-impala -e impala",
-        "tooltip": false
-    },
-    "network": {
-        "format-wifi": " {bandwidthDownBytes}  {bandwidthUpBytes}",
-        "format-ethernet": " {bandwidthDownBytes}  {bandwidthUpBytes}",
-        "format-disconnected": "Disconnected",
-        "interval": 2,
-        "on-click": "kitty --class float-impala -e impala"
-    },
     "pulseaudio": {
-        "format": "{volume}% {icon}",
-        "format-muted": "  Muted",
-        "format-icons": { "default": ["", ""] },
-        "on-click": "pavucontrol"
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Silencio",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "bluetooth": {
         "format": "",
