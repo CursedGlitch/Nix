@@ -2,28 +2,66 @@
 # ────────────────────────────────────────────────────────────────────────────────────────────────────
 set -uo pipefail
 
-iface="${1:-}"
-if [ -z "$iface" ]; then
+icon_disconnected="󰤭"
+icon_wifi="󰤨"
+icon_ethernet="󱂇"
 
-  iface="$(ls /sys/class/net 2>/dev/null | grep -m1 '^wl' || true)"
-fi
-state="disconnected"
-icon="󰤭"
+link_up() {
+  local iface="$1"
+  [ -e "/sys/class/net/$iface" ] || return 1
+  [ "$(cat "/sys/class/net/$iface/operstate" 2>/dev/null)" = "up" ]
+}
 
-operstate() { cat "/sys/class/net/$1/operstate" 2>/dev/null || echo down; }
+has_ipv4() {
+  ip -4 -o addr show dev "$1" 2>/dev/null | grep -q ' inet '
+}
 
-if [ -n "$iface" ] && [ "$(operstate "$iface")" = "up" ]; then
-  state="wifi"
-  icon="󰤨"
-else
-  for e in /sys/class/net/e*; do
-    [ -e "$e" ] || continue
-    if [ "$(operstate "$(basename "$e")")" = "up" ]; then
-      state="ethernet"
-      icon="󰈀"
-      break
-    fi
-  done
-fi
+has_connection() {
+  link_up "$1" && has_ipv4 "$1"
+}
 
-printf '{"text":"%s","class":"%s"}\n' "$icon" "$state"
+ipv4_of() {
+  ip -4 -o addr show dev "$1" 2>/dev/null | awk '{print $4; exit}'
+}
+
+# ── Prioridad: Ethernet ──
+for path in /sys/class/net/e*; do
+  [ -e "$path" ] || continue
+  iface="${path##*/}"
+  if has_connection "$iface"; then
+    addr="$(ipv4_of "$iface")"
+    tooltip="Ethernet · ${iface}${addr:+ · $addr}"
+    jq -cn --arg text "$icon_ethernet" --arg tooltip "$tooltip" \
+      '{text: $text, class: "ethernet", tooltip: $tooltip}'
+    exit 0
+  fi
+done
+
+# ── Fallback: WiFi ──
+for path in /sys/class/net/wl*; do
+  [ -e "$path" ] || continue
+  iface="${path##*/}"
+  if has_connection "$iface"; then
+    addr="$(ipv4_of "$iface")"
+    ssid="$(iw dev "$iface" link 2>/dev/null | sed -n 's/^[[:space:]]*SSID: //p' | head -n1 || true)"
+    tooltip="WiFi${ssid:+ · $ssid}${addr:+ · $addr}"
+    jq -cn --arg text "$icon_wifi" --arg tooltip "$tooltip" \
+      '{text: $text, class: "wifi", tooltip: $tooltip}'
+    exit 0
+  fi
+done
+
+# ── Enlace activo pero sin IPv4 (sin IP) ──
+for path in /sys/class/net/e* /sys/class/net/wl*; do
+  [ -e "$path" ] || continue
+  iface="${path##*/}"
+  if link_up "$iface"; then
+    jq -cn --arg text "$icon_disconnected" \
+      '{text: $text, class: "disconnected", tooltip: "Sin IP"}'
+    exit 0
+  fi
+done
+
+# ── Sin conexión ──
+jq -cn --arg text "$icon_disconnected" \
+  '{text: $text, class: "disconnected", tooltip: "Sin conexión"}'
