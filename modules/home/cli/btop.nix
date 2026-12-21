@@ -17,20 +17,15 @@
       vim_keys = true;
       update_ms = 1000;
       save_config_on_exit = false;
-
       # ── CPU ──
       freq_mode = "range";
-
       # ── GPU ──
-      shown_gpus = "nvidia intel";
-
+      shown_gpus = "nvidia amd intel";
       # ── Battery ──
       show_battery = true;
       show_battery_watts = true;
-
       # ── Mem/Dis ──
       show_disks = false;
-
       # ── Process ──
       proc_filter_kernel = true;
     };
