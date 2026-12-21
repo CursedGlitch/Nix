@@ -16,28 +16,79 @@ window#waybar {
     margin: 0px;
 }
 
-#custom-calendar {
+#stats,
+#stats *,
+#clock-cal,
+#clock-cal * {
+    font-family: "Hack Nerd Font Propo", "Hack Nerd Font", monospace;
+    font-weight: bold;
+}
+
+#clock-cal {
     background-color: rgba(@bgRgb@, 0.75);
+    margin: 6px 3px;
+    padding: 0px;
+    border-radius: 12px;
+}
+
+#connectivity {
+    background-color: rgba(@bgRgb@, 0.75);
+    margin: 6px 3px;
+    padding: 0px;
+    border-radius: 12px;
+}
+
+#custom-calendar {
+    background-color: transparent;
     padding: 0 6px 0 10px;
-    margin: 6px 0px 6px 3px;
-    border-radius: 12px 0px 0px 12px;
-    color: @blue@;
+    margin: 0px;
+    border-radius: 0px;
+    color: @magenta@;
+    transition: color 0.2s ease;
+}
+
+box:hover #custom-calendar,
+#custom-calendar:hover {
+    color: @fg@;
 }
 
 #clock {
-    background-color: rgba(@bgRgb@, 0.75);
+    background-color: @blue@;
+    padding: 0 8px;
+    margin: 0px;
+    border-radius: 12px;
+    color: @bg@;
+}
+
+#custom-weather {
+    background-color: transparent;
     padding: 0 10px 0 6px;
-    margin: 6px 3px 6px 0px;
-    border-radius: 0px 12px 12px 0px;
-    color: @blue@;
+    margin: 0px;
+    border-radius: 0px;
+    color: @fg@;
+}
+
+#pulseaudio,
+#pulseaudio * {
+    font-family: "Hack Nerd Font Propo", "Hack Nerd Font", monospace;
+    font-weight: bold;
 }
 
 #pulseaudio {
-    background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 12px;
-    margin: 6px 3px;
-    border-radius: 12px;
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+    border-radius: 8px;
     color: @blue@;
+    transition: color 0.2s ease;
+}
+
+#pulseaudio:hover {
+    color: @fg@;
+}
+
+#pulseaudio.muted {
+    color: @red@;
 }
 
 #battery {
@@ -60,24 +111,18 @@ window#waybar {
     color: @red@;
 }
 
+#custom-battery-peripherals,
+#custom-battery-peripherals * {
+    font-family: "Hack Nerd Font Propo", "Hack Nerd Font", monospace;
+    font-weight: bold;
+}
+
 #custom-battery-peripherals {
     background-color: rgba(@bgRgb@, 0.75);
     padding: 0 10px;
     margin: 6px 3px;
     border-radius: 12px;
     color: @blue@;
-}
-
-#custom-battery-peripherals.warning {
-    color: @yellow@;
-}
-
-#custom-battery-peripherals.critical {
-    color: @red@;
-}
-
-#custom-battery-peripherals.charging {
-    color: @green@;
 }
 
 #battery-mode {
@@ -113,34 +158,51 @@ window#waybar {
 
 #cpu {
     background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 4px 0 10px;
+    padding: 0 0 0 10px;
     margin: 6px 0px 6px 3px;
     border-radius: 12px 0px 0px 12px;
     color: @blue@;
+    transition: color 0.2s ease;
 }
 
 #temperature {
     background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 4px;
+    padding: 0px;
     margin: 6px 0px;
     border-radius: 0px;
     color: @blue@;
+    transition: color 0.2s ease;
 }
 
 #memory {
     background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 4px;
+    padding: 0px;
     margin: 6px 0px;
     border-radius: 0px;
     color: @blue@;
+    transition: color 0.2s ease;
 }
 
 #disk {
     background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 10px 0 4px;
+    padding: 0 10px 0 0;
     margin: 6px 3px 6px 0px;
     border-radius: 0px 12px 12px 0px;
     color: @blue@;
+    transition: color 0.2s ease;
+}
+
+#cpu:hover,
+#temperature:hover,
+#memory:hover,
+#disk:hover {
+    color: @fg@;
+}
+
+#custom-spotify,
+#custom-spotify * {
+    font-family: "Hack Nerd Font Propo", "Hack Nerd Font", monospace;
+    font-weight: bold;
 }
 
 #custom-spotify {
@@ -148,7 +210,7 @@ window#waybar {
     padding: 0 10px;
     margin: 6px 3px;
     border-radius: 12px;
-    color: @blue@;
+    color: @magenta@;
 }
 
 #custom-spotify.empty {
@@ -176,54 +238,92 @@ window#waybar {
 }
 
 #custom-net-icon {
-    background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 6px 0 10px;
-    margin: 6px 0px 6px 3px;
-    border-radius: 12px 0px 0px 12px;
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+    border-radius: 0px;
     color: @blue@;
-}
-
-#custom-net-icon.disconnected {
-    color: @red@;
 }
 
 #custom-net-icon.ethernet {
     color: @green@;
 }
 
-#network {
-    background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 6px;
-    margin: 6px 0px;
-    border-radius: 0px;
-    color: @blue@;
-}
-
-#network.disconnected,
-#network.linked {
+#custom-net-icon.disconnected {
     color: @red@;
 }
 
 #bluetooth {
-    background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 10px 0 6px;
-    margin: 6px 3px 6px 0px;
-    border-radius: 0px 12px 12px 0px;
+    background-color: transparent;
+    padding: 0 10px 0 0;
+    margin: 0px;
+    border-radius: 0px;
     color: @blue@;
+    transition: color 0.2s ease;
+}
+
+#bluetooth.connected {
+    color: @magenta@;
+}
+
+#bluetooth:hover {
+    color: @fg@;
+}
+
+#custom-performance {
+    background-color: transparent;
+    padding: 0 0 0 10px;
+    margin: 0px;
+    border-radius: 0px;
+    color: @blue@;
+    transition: color 0.2s ease;
+}
+
+#custom-performance.power-saver {
+    color: @green@;
+}
+
+#custom-performance.performance {
+    color: @red@;
+}
+
+#custom-gamemode {
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+    border-radius: 0px;
+    color: @blue@;
+    transition: color 0.2s ease;
+}
+
+#custom-gamemode.active {
+    color: @magenta@;
+}
+
+box:hover #custom-gamemode,
+#custom-gamemode:hover {
+    color: @fg@;
 }
 
 #workspaces {
     background-color: rgba(@bgRgb@, 0.75);
-    padding: 0 6px;
+    padding: 0 2px;
     margin: 6px 0px;
     border-radius: 12px;
+}
+
+#workspaces button,
+#workspaces button label {
+    font-family: "Hack Nerd Font Propo", "Hack Nerd Font", monospace;
 }
 
 #workspaces button {
     background: transparent;
     color: @comment@;
-    padding: 2px 8px;
+    padding: 0px;
     margin: 4px 2px;
+    min-width: 22px;
+    min-height: 22px;
     border-radius: 8px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -244,7 +344,58 @@ window#waybar {
     border: none;
 }
 
+#workspaces button.ws-1:hover,
+#workspaces button.ws-1.workspace-hover {
+    color: @fg@;
+}
+
+#workspaces button.ws-2:hover,
+#workspaces button.ws-2.workspace-hover {
+    color: @blue@;
+}
+
+#workspaces button.ws-3:hover,
+#workspaces button.ws-3.workspace-hover {
+    color: @green@;
+}
+
+#workspaces button.ws-4:hover,
+#workspaces button.ws-4.workspace-hover {
+    color: @magenta@;
+}
+
+#workspaces button.ws-5:hover,
+#workspaces button.ws-5.workspace-hover {
+    color: @comment@;
+}
+
+#workspaces button.active.ws-1 {
+    background-color: @fg@;
+    color: @bg@;
+}
+
+#workspaces button.active.ws-2 {
+    background-color: @blue@;
+    color: @bg@;
+}
+
+#workspaces button.active.ws-3 {
+    background-color: @green@;
+    color: @bg@;
+}
+
+#workspaces button.active.ws-4 {
+    background-color: @magenta@;
+    color: @bg@;
+}
+
+#workspaces button.active.ws-5 {
+    background-color: @comment@;
+    color: @fg@;
+}
+
 #custom-power {
+    font-family: "Hack Nerd Font Propo", "Hack Nerd Font", monospace;
     background-color: rgba(@bgRgb@, 0.75);
     padding: 0 12px;
     margin: 6px 3px;
@@ -252,7 +403,9 @@ window#waybar {
     color: @red@;
 }
 
+/* Waybar 0.16 aplica :hover a la caja contenedora del módulo custom */
+box:hover #custom-power,
 #custom-power:hover {
     background-color: @red@;
-    color: @bg@;
+    color: #000000;
 }
