@@ -1,0 +1,21 @@
+# Tema Tokyo Night para HyprFM, generado desde modules/home/palette.nix.
+
+[colors]
+base    = "@bg@"            # file view background
+mantle  = "@bg_dark@"       # toolbar, dialogs, breadcrumb
+crust   = "@black@"         # deepest layer: title bar, sidebar
+surface = "@bg_highlight@"  # cards, inputs, hovered rows
+overlay = "@bright_black@"  # borders, separators, inactive marks
+text    = "@fg@"            # primary text
+subtext = "@white@"         # secondary text
+muted   = "@fg_muted@"      # icons, disabled text
+accent  = "@blue@"          # selection, focus ring, links
+success = "@green@"         # completed operations
+warning = "@yellow@"        # warnings
+error   = "@red@"           # errors, destructive actions
+
+[terminal]
+palette = [
+    "@black@", "@red@", "@green@", "@yellow@", "@blue@", "@magenta@", "@cyan@", "@white@",
+    "@bright_black@", "@red@", "@green@", "@yellow@", "@blue@", "@magenta@", "@cyan@", "@fg@",
+]
