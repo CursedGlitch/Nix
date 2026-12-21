@@ -65,6 +65,9 @@ fi
 
 mime=$(file -b --mime-type "$tmp")
 
+# wl-copy se queda en segundo plano sirviendo el portapapeles. Si hereda la
+# terminal, kitty no cierra la ventana (close_on_child_death no). Le quitamos
+# stdout/stderr para que no retenga el pty.
 if [[ $mime == image/* ]]; then
     wl-copy --type "$mime" <"$tmp" >/dev/null 2>&1
 else
