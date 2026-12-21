@@ -19,9 +19,9 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen"))
 
 -- ── Dock ──
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -SIGRTMIN+1 -f '^(/[^ ]*/)?nwg-dock-hyprland'"))
--- Reinicia el dock (el watchdog de nwg-dock.sh lo relanza en 2 s)
-hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("pkill -f '^nwg-dock-hyprland'"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs -c dock ipc call dock toggle"))
+-- Reinicia el dock (el watchdog de quickshell-dock.sh lo relanza en 2 s)
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("pkill -f '^(/[^ ]*/)?quickshell( .*)? -c dock( |$)'"))
 
 -- ── Window Management ──
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
