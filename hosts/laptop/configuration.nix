@@ -34,9 +34,7 @@
     extraGroups = [ "wheel" "video" "audio" "storage" "docker" "wireshark" "lp" "i2c" "gamemode" ];
     shell = pkgs.fish;
     # SSH Key
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHee+6dXm/I8la39mQtsctBX2tkf2cD1pdglqO+RLGx/ crow@pc"
-    ];
+    openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHee+6dXm/I8la39mQtsctBX2tkf2cD1pdglqO+RLGx/ crow@pc" ];
   };
 
   # ── Console Configuration ──
@@ -51,7 +49,9 @@
   sops = {
     defaultSopsFile = ../../secrets/crowy.yaml;
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
-    secrets.tailscale_auth_key = { };
+    secrets.tailscale_auth_key = {
+      restartUnits = [ "tailscaled-autoconnect.service" ];
+    };
   };
   # ── System Misc ──
   system.stateVersion = "26.05";
@@ -69,11 +69,11 @@
     ./services-security.nix
     ./ssh.nix
     # Programs
-    ./cisco.nix
     ./eden.nix
     # Home-Manager
-    ../../modules/system/intel.nix
+    ../../modules/system/amd.nix
     ../../modules/system/sddm.nix
+    ../../modules/system/rtc-sync.nix
     ../../modules/home/gaming/steam.nix
   ];
 }
