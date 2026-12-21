@@ -10,6 +10,7 @@
     # ── Programs ──
     bruno
     godot_4                                      # Videogame development motor
+    warp-terminal
     # ── Core Languages ──
     gcc                                          # GNU Compiler Collection
     (zulu25.override { enableJavaFX = true; })   # Java Development Kit
