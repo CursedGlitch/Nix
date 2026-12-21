@@ -54,4 +54,19 @@ in
       };
     };
   };
+
+  # ── Hyprtoolkit (file picker) ──
+  xdg.configFile."hypr/hyprtoolkit.conf" = {
+    source = pkgs.replaceVars ./hyprtoolkit.conf {
+      background = "0xFF${palette.bare palette.bg}";
+      base = "0xFF${palette.bare palette.bg_alt}";
+      text = "0xFF${palette.bare palette.fg}";
+      alternate_base = "0xFF${palette.bare palette.bg_highlight}";
+      bright_text = "0xFF${palette.bare palette.fg}";
+      link_text = "0xFF${palette.bare palette.blue}";
+      accent = "0xFF${palette.bare palette.blue}";
+      accent_secondary = "0xFF${palette.bare palette.magenta}";
+    };
+    force = true;
+  };
 }
