@@ -11,8 +11,8 @@
     dunst
     grim
     hyprlock
-    nwg-dock-hyprland
     qpwgraph
+    quickshell
     rofi
     slurp
     upscayl
@@ -29,8 +29,9 @@
     ./ghostty
     ./gtk
     ./hypr
+    ./hyprfm
     ./kitty
-    ./nwg-dock-hyprland
+    ./quickshell-dock
     ./rofi
     ./thunar
     ./waybar
