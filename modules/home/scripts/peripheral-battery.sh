@@ -26,7 +26,22 @@ label_for() {
   esac
 }
 
-# ── Logitech HID++ ──
+color_for() {
+  local pct="$1"
+  if [ "$pct" -le 15 ]; then
+    printf '%s' "${PERIPHERAL_RED:-#f7768e}"
+  elif [ "$pct" -le 30 ]; then
+    printf '%s' "${PERIPHERAL_ORANGE:-#ff9e64}"
+  elif [ "$pct" -le 50 ]; then
+    printf '%s' "${PERIPHERAL_YELLOW:-#e0af68}"
+  elif [ "$pct" -le 75 ]; then
+    printf '%s' "${PERIPHERAL_GREEN:-#9ece6a}"
+  else
+    printf '%s' "${PERIPHERAL_BLUE:-#7aa2f7}"
+  fi
+}
+
+# ── Logitech HID++ (teclado + mouse; headset solo como fallback) ──
 load_logi() {
   command -v openlogi >/dev/null 2>&1 || return 1
   local logi kind name pct level status
@@ -37,7 +52,7 @@ load_logi() {
   while IFS=$'\t' read -r kind name pct level status; do
     [ -n "${kind:-}" ] || continue
     [ -n "${pct:-}" ] || continue
-
+    # Los cascos se leen mejor con headsetcontrol; no pisar esa lectura
     [ "$kind" = "headset" ] && [ -n "${PCT[headset]:-}" ] && continue
     PCT["$kind"]="$pct"
     NAME["$kind"]="$name"
@@ -55,7 +70,7 @@ load_logi() {
   )
 }
 
-# ── Headset ──
+# ── Cascos USB ──
 load_headset() {
   command -v headsetcontrol >/dev/null 2>&1 || return 1
   local hs name pct tte
@@ -78,6 +93,7 @@ load_headset() {
   have_any=1
 }
 
+# ── Caché de la última lectura buena (solo se usa si el poll actual no dio nada) ──
 save_cache() {
   local kind
   : >"$CACHE_FILE" 2>/dev/null || return 0
@@ -86,6 +102,7 @@ save_cache() {
     printf '%s\t%s\t%s\n' "$kind" "${PCT[$kind]}" "${NAME[$kind]:-}" >>"$CACHE_FILE"
   done
 }
+
 load_cache() {
   [ -r "$CACHE_FILE" ] || return 1
   local kind pct name
@@ -101,7 +118,7 @@ load_cache() {
   [ "$have_any" -eq 1 ]
 }
 
-# ── Recollect ──
+# ── Recolección: reintenta al inicio por si OpenLogi aún no está listo ──
 load_headset || true
 for _ in $(seq 1 10); do
   load_logi && break
@@ -112,11 +129,10 @@ if [ "$have_any" -eq 0 ]; then
   load_cache || true
 fi
 
-# ── Render ──
+# ── Render: siempre los 3 slots, en orden fijo ──
 segments=()
 lines=()
-severity=0
-charging=0
+separator=" <span foreground=\"${PERIPHERAL_GRAY:-#565f89}\">│</span> "
 
 for kind in "${ORDER[@]}"; do
   icon="$(icon_for "$kind")"
@@ -142,31 +158,25 @@ for kind in "${ORDER[@]}"; do
 
   if [ "$status" = "charging" ]; then
     icon="󰂄"
-    charging=1
-  elif [ "$pct" -le 15 ]; then
-    [ "$severity" -lt 2 ] && severity=2
-  elif [ "$pct" -le 30 ]; then
-    [ "$severity" -lt 1 ] && severity=1
   fi
 
-  segments+=("$icon $pct%")
+  color="$(color_for "$pct")"
+  segments+=("<span foreground=\"$color\">$icon</span> $pct%")
   lines+=("$name · $detail")
 done
 
 [ "$have_any" -eq 1 ] && save_cache
 
-class=""
-case "$severity" in
-  2) class="critical" ;;
-  1) class="warning" ;;
-  *) [ "$charging" -eq 1 ] && class="charging" ;;
-esac
-
 tooltip="$(printf '%s\n' "${lines[@]}")"
 tooltip="${tooltip%$'\n'}"
 
+text=""
+for segment in "${segments[@]}"; do
+  [ -n "$text" ] && text+="$separator"
+  text+="$segment"
+done
+
 jq -nc \
-  --arg text "${segments[*]}" \
+  --arg text "$text" \
   --arg tooltip "$tooltip" \
-  --arg class "$class" \
-  '{text: $text, tooltip: $tooltip, class: $class}'
+  '{text: $text, tooltip: $tooltip}'
