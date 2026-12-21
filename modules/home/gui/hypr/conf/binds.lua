@@ -20,7 +20,6 @@ hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen"))
 
 -- ── Dock ──
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs -c dock ipc call dock toggle"))
--- Reinicia el dock (el watchdog de quickshell-dock.sh lo relanza en 2 s)
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("pkill -f '^(/[^ ]*/)?quickshell( .*)? -c dock( |$)'"))
 
 -- ── Window Management ──
