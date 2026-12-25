@@ -1,12 +1,10 @@
 { pkgs, ... }:
-# ────────────────────────────────────────────────────────────────────────────────────────────────────
-# █▀█ ▀█▀ █▀▀    █▀▀ █ █ █▀█ █▀▀
-# █▀▄  █  █      ▀▀█ █▄█ █ █ █
-# ▀ ▀  ▀  ▀▀▀    ▀▀▀ ▀ ▀ ▀ ▀ ▀▀▀
-# ────────────────────────────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
+# █▀█ ▀█▀ █▀▀      █▀▀ ▓ ▓ █▀▄█ █▀▀
+# ▓▀▄  ▓░ ▓░       ▀▀▓ ▀█▀ █  ▓ ▓░ 
+# ▀ ▀  ▀  ▀▀▀      ▀▀▀  ▀  ▀  ▀ ▀▀▀
+# ─────────────────────────────────────────────────────────────────────────
 {
-  # Sincroniza el reloj de hardware (RTC) con el reloj del sistema, que ya
-  # está sincronizado por NTP. NixOS/systemd no lo actualiza por sí solo.
   systemd.services.rtc-sync = {
     description = "Sincronizar el RTC con el reloj del sistema";
     unitConfig.ConditionPathExists = "/dev/rtc";
@@ -15,7 +13,6 @@
       ExecStart = "${pkgs.writeShellScript "rtc-sync" ''
         set -eu
         i=0
-        # Esperar hasta 5 minutos a que systemd-timesyncd sincronice el reloj.
         while [ ! -e /run/systemd/timesync/synchronized ] && [ "$i" -lt 150 ]; do
           ${pkgs.coreutils}/bin/sleep 2
           i=$((i + 1))
@@ -28,7 +25,6 @@
       ''}";
     };
   };
-
   systemd.timers.rtc-sync = {
     description = "Actualizar el RTC tras el arranque y cada hora";
     wantedBy = [ "timers.target" ];
