@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Cursed SDDM
+Description=Tema SDDM propio: paleta Tokyo Night, reloj estilo hyprlock y acentos de wlogout
+Author=crowy
+License=MIT
+Type=sddm-theme
+Version=1.0
+ConfigFile=theme.conf
+MainScript=Main.qml
+Theme-Id=cursed-sddm
+Theme-API=2.0
+QtVersion=6
