@@ -34,7 +34,7 @@ window#waybar {
 #connectivity {
     background-color: rgba(@bgRgb@, 0.75);
     margin: 6px 3px;
-    padding: 0px;
+    padding: 0 6px;
     border-radius: 12px;
 }
 
@@ -68,47 +68,47 @@ box:hover #custom-calendar,
     color: @fg@;
 }
 
-#pulseaudio,
-#pulseaudio * {
-    font-family: "Hack Nerd Font Propo", "Hack Nerd Font", monospace;
-    font-weight: bold;
+#custom-volume {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px 14px;
+    min-width: 18px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0;
 }
 
-#pulseaudio {
+#backlight {
     background-color: transparent;
-    padding: 0px;
-    margin: 0px;
-    border-radius: 8px;
-    color: @blue@;
+    min-width: 18px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0;
+    color: @fg@;
     transition: color 0.2s ease;
 }
 
-#pulseaudio:hover {
-    color: @fg@;
-}
-
-#pulseaudio.muted {
-    color: @red@;
-}
-
-#battery {
+#custom-separator {
     background-color: transparent;
+    min-width: 9px;
+    min-height: 30px;
     padding: 0;
     margin: 0;
-    color: @blue@;
+    color: @comment@;
 }
 
-#battery.charging,
-#battery.plugged {
-    color: @green@;
-}
-
-#battery.warning {
-    color: @yellow@;
-}
-
-#battery.critical:not(.charging) {
-    color: @red@;
+#custom-battery {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    min-width: 36px;
+    padding: 0 4px;
+    margin: 6px 3px;
+    color: @fg@;
+    font-weight: bold;
+    font-size: 8px;
 }
 
 #custom-battery-peripherals,
@@ -123,29 +123,6 @@ box:hover #custom-calendar,
     margin: 6px 3px;
     border-radius: 12px;
     color: @blue@;
-}
-
-#battery-mode {
-    background-color: @bg@;
-    padding: 0 12px;
-    margin: 6px 3px;
-    border-radius: 12px;
-    color: @blue@;
-}
-
-#custom-power-profile {
-    background-color: transparent;
-    padding: 0;
-    margin: 0;
-    color: @blue@;
-}
-
-#custom-power-profile.power-saver {
-    color: @green@;
-}
-
-#custom-power-profile.performance {
-    color: @red@;
 }
 
 #tray {
@@ -239,8 +216,10 @@ box:hover #custom-calendar,
 
 #custom-net-icon {
     background-color: transparent;
-    padding: 0px;
-    margin: 0px;
+    min-width: 18px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0;
     border-radius: 0px;
     color: @blue@;
 }
@@ -255,8 +234,10 @@ box:hover #custom-calendar,
 
 #bluetooth {
     background-color: transparent;
-    padding: 0 10px 0 0;
-    margin: 0px;
+    min-width: 18px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0;
     border-radius: 0px;
     color: @blue@;
     transition: color 0.2s ease;
@@ -272,8 +253,10 @@ box:hover #custom-calendar,
 
 #custom-performance {
     background-color: transparent;
-    padding: 0 0 0 10px;
-    margin: 0px;
+    min-width: 18px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0;
     border-radius: 0px;
     color: @blue@;
     transition: color 0.2s ease;
@@ -289,8 +272,10 @@ box:hover #custom-calendar,
 
 #custom-gamemode {
     background-color: transparent;
-    padding: 0px;
-    margin: 0px;
+    min-width: 18px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0;
     border-radius: 0px;
     color: @blue@;
     transition: color 0.2s ease;
@@ -300,8 +285,8 @@ box:hover #custom-calendar,
     color: @magenta@;
 }
 
-box:hover #custom-gamemode,
-#custom-gamemode:hover {
+/* Solo la caja propia del módulo: evita que #connectivity active el hover */
+box:hover > #custom-gamemode {
     color: @fg@;
 }
 
@@ -403,9 +388,11 @@ box:hover #custom-gamemode,
     color: @red@;
 }
 
-/* Waybar 0.16 aplica :hover a la caja contenedora del módulo custom */
 box:hover #custom-power,
 #custom-power:hover {
     background-color: @red@;
     color: #000000;
 }
+
+@batteryLevels@
+@volumeLevels@
