@@ -5,11 +5,9 @@
 -- ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 -- ── Laptop ──
--- "preferred" usa la resolución nativa del panel. Si quieres fijarla,
--- cambia el modo por el que reporte `hyprctl monitors`.
 hl.monitor({
     output   = "eDP-1",
-    mode     = "preferred",
+    mode     = "1920x1080@59.99700",
     position = "0x0",
     scale    = 1
 })
