@@ -27,7 +27,6 @@ let
       if [[ -n "$dims" ]]; then
         read -r width height <<< "$dims"
 
-        # Botones al 11% del alto, sin superar el 90% del ancho.
         tile=$((height * 11 / 100))
         gap=$((tile / 6))
         max_tile=$(((width * 90 / 100) * 6 / 41))
@@ -72,7 +71,7 @@ in
       }
       {
         label = "logout";
-        action = "loginctl terminate-session \"\"";
+        action = "loginctl terminate-user $USER";
         text = "";
         keybind = "e";
       }
