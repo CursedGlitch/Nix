@@ -16,11 +16,10 @@
     criticalPowerAction = "PowerOff";
   };
   # ── Kernel Memory ──
-  boot.kernel.sysctl."vm.swappiness" = 10; # RAM over swap space
+  boot.kernel.sysctl."vm.swappiness" = 10;   # RAM over swap space
   # ── Hibernate ──
   boot.kernelParams = [ "mem_sleep_default=s2idle" ];
-  # TODO: al reinstalar, descomentar y poner el UUID de la swap nueva
-  # (el que genere nixos-generate-config en hardware-configuration.nix).
-  # boot.resumeDevice = "/dev/disk/by-uuid/REEMPLAZAR";
+  # ── Swap ── 
+  boot.resumeDevice = "/dev/disk/by-uuid/0bfff265-75d1-4933-9291-2fbc8480b686";
   systemd.sleep.settings.Sleep.HibernateDelaySec = "1h";
 }
