@@ -9,7 +9,6 @@
   home.username = "crowy";
   home.homeDirectory = "/home/crowy";
   home.stateVersion = "26.05";
-
   # ── Hyprland ──
   services.hyprpolkitagent.enable = true;
 
@@ -44,12 +43,29 @@
     };
   };
 
-  # ── Session Variables ──
-  home.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = "1"; # Enable Wayland support for Firefox
-    MOZ_DBUS_REMOTE = "1"; # Enable D-Bus remote for Firefox
+  # ── Battery notifications ──
+  systemd.user.services.battery-notify = {
+    Unit.Description = "Notifica cuando la batería baja de los umbrales";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${../../modules/home/scripts/battery-notify.sh}";
+    };
+  };
+  systemd.user.timers.battery-notify = {
+    Unit.Description = "Comprueba el nivel de batería cada 30 segundos";
+    Timer = {
+      OnBootSec = "30s";
+      OnUnitActiveSec = "30s";
+      AccuracySec = "5s";
+    };
+    Install.WantedBy = [ "timers.target" ];
   };
 
+  # ── Session Variables ──
+  home.sessionVariables = {
+    MOZ_ENABLE_WAYLAND = "1";   # Enable Wayland support for Firefox
+    MOZ_DBUS_REMOTE = "1";      # Enable D-Bus remote for Firefox
+  };
   # ── nix-index ──
   programs.nix-index.enable = true;
 
