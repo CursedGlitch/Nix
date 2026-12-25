@@ -11,7 +11,6 @@
 
   # ── System locale ──
   i18n.defaultLocale = "en_US.UTF-8";
-
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "es_VE.UTF-8";          # Address formats
     LC_IDENTIFICATION = "es_VE.UTF-8";   # Metadata identification
