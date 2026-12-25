@@ -45,7 +45,7 @@
   systemd.oomd.enable = true;
   # ── Security ──
   security.pam.services.hyprlock = { };
-  # ── Secrets (sops-nix) ──
+  # ── Secrets ──
   sops = {
     defaultSopsFile = ../../secrets/crowy.yaml;
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
